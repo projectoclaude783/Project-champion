@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -25,6 +25,7 @@
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     background: var(--bg);
     background-image: radial-gradient(900px 420px at 85% -5%, rgba(40, 70, 150, .35), transparent 70%);
@@ -117,7 +118,7 @@
   .bug .tm.b { background: var(--red); color: #fff; }
   .bug b { padding: .15rem .6rem; font-size: 1.5rem; font-variant-numeric: tabular-nums; display: flex; align-items: center; }
   .bug .clk { padding: .15rem .7rem; font-size: 1.1rem; font-style: normal; color: var(--gold-hi); display: flex; align-items: center; font-variant-numeric: tabular-nums; border-left: 1px solid var(--line); }
-  .posbar { top: 46px; left: 10px; width: 190px; height: 4px; background: var(--red); border-radius: 2px; overflow: hidden; }
+  .posbar-unused { top: 46px; left: 10px; width: 190px; height: 4px; background: var(--red); border-radius: 2px; overflow: hidden; }
   .posbar i { display: block; height: 100%; width: 50%; background: var(--gold); }
   .lvltag { top: 56px; left: 10px; font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; color: var(--muted); }
   #radar { bottom: 10px; left: 10px; width: min(190px, 30%); aspect-ratio: 3 / 2; border: 1px solid var(--line); border-radius: 4px; background: rgba(11, 20, 44, .6); }
@@ -161,6 +162,56 @@
     .wm b { font-size: .7rem; }
   }
   @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  /* ---- 1.0.4 clean UI ---- */
+  .bug { border-radius: 6px; background: rgba(8, 14, 32, .78); border-color: rgba(255, 255, 255, .12); backdrop-filter: blur(4px); }
+  .bug .tm { font-size: 1rem; padding: .1rem .55rem; } .bug b { font-size: 1.35rem; } .bug .clk { font-size: 1rem; }
+  #radar { width: min(150px, 24%); opacity: .6; border-color: rgba(255, 255, 255, .12); background: rgba(8, 14, 32, .4); transition: opacity .2s; }
+  #radar:hover { opacity: 1; }
+  .stam { transition: opacity .4s; opacity: 0; width: min(200px, 36%); height: 4px; bottom: 30px; }
+  .power { width: min(200px, 36%); }
+  .pausebtn { position: absolute; top: 10px; right: 58px; z-index: 5; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .15); background: rgba(8, 14, 32, .6); color: var(--ink); cursor: pointer; opacity: .7; }
+  .pausebtn:hover { opacity: 1; border-color: var(--gold); }
+  .pausemenu { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: rgba(5, 9, 22, .72); backdrop-filter: blur(3px); padding: 1rem; overflow: auto; }
+  .pm-card { width: min(100%, 520px); text-align: center; }
+  .pm-card h3 { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 2.6rem; margin: 0 0 1rem; color: var(--gold-hi); }
+  .pm-btns { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+  .pm-card .keys { text-align: left; margin-top: 1.3rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); font-size: .9rem; }
+  .how { margin-top: 1.6rem; color: var(--muted); }
+  .how summary { cursor: pointer; font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .9rem; width: max-content; }
+  .how summary:hover { color: var(--gold-hi); }
+  .how .keys { margin-top: 1rem; }
+  .hero { min-height: min(70vh, 560px); }
+  .car-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; padding: 1rem 0 1.2rem; }
+  .car-head h2 { font-size: clamp(2.4rem, 7vw, 3.6rem); }
+  .car-meta { display: flex; gap: 1.4rem; color: var(--muted); font-family: var(--display); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .9rem; }
+  .car-meta b { color: var(--gold-hi); font-size: 1.3rem; margin-right: .3rem; }
+  .car-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 1rem; align-items: start; margin-bottom: 1rem; }
+  .card { background: linear-gradient(180deg, rgba(22, 38, 77, .85), rgba(11, 20, 44, .92)); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; min-width: 0; margin-bottom: 1rem; }
+  .car-grid .card { margin-bottom: 0; }
+  .card h3 { margin: 0 0 .8rem; font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: .04em; font-size: 1.3rem; color: var(--gold-hi); }
+  .card .big { font-size: 2.6rem; margin: .1rem 0 .6rem; line-height: 1; color: var(--ink); }
+  .muted { color: var(--muted); margin: .4rem 0; }
+  .fixture .btn { margin-top: .8rem; width: 100%; }
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: .6rem; align-items: center; margin: .8rem 0; }
+  .vs b { font-family: var(--display); font-style: italic; color: var(--muted); font-size: 1.2rem; }
+  .vs .side { display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.1; text-transform: uppercase; }
+  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: none; vertical-align: -2px; margin-right: .5rem; }
+  .vs .dot { width: 38px; height: 38px; margin: 0; }
+  .diff { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-hi); border-top: 1px solid var(--line); padding-top: .7rem; }
+  .tablewrap { overflow-x: auto; }
+  .lt { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .lt th { font-family: var(--display); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; text-align: center; padding: .25rem .4rem; border-bottom: 1px solid var(--line); }
+  .lt td { text-align: center; padding: .45rem .4rem; border-bottom: 1px solid rgba(42, 61, 109, .5); }
+  .lt .nm { text-align: left; white-space: nowrap; }
+  .lt tr.me td { background: rgba(227, 179, 65, .14); }
+  .lt tr.me td:first-child { box-shadow: inset 3px 0 var(--gold); }
+  .res { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+  .res li.muted { display: block; }
+  .res li { display: grid; grid-template-columns: 1.8rem 1fr auto; gap: .7rem; align-items: center; }
+  .badge { width: 1.6rem; height: 1.6rem; border-radius: 4px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: .95rem; color: #08101f; }
+  .badge.w { background: #4cc3a0; } .badge.d { background: #c6cde0; } .badge.l { background: #e5484d; color: #fff; }
+  .car-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-bottom: 2rem; }
+  @media (max-width: 760px) { .car-grid { grid-template-columns: 1fr; } .hide-s { display: none; } .pausebtn { right: 54px; } }
 </style>
 </head>
 <body>
@@ -185,10 +236,11 @@
   <section id="v-title" class="view">
     <div class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Eleven-a-side &middot; Full 3D match &middot; beta 1.0.3</p>
+        <p class="eyebrow">Football &middot; Full 3D &middot; beta 1.0.4</p>
         <h1>Project<br><span>Champion</span></h1>
-        <p class="lede">Eleven against eleven on a floodlit pitch with a broadcast camera. Build from the back, play the through ball, charge your shot and beat the keeper.</p>
-        <div class="actions"><button id="play" class="btn primary" type="button">Play now</button></div>
+        <p class="lede">Win the league in Career mode, or jump straight into a quick match.</p>
+        <div class="actions"><button id="playCareer" class="btn primary" type="button">Career</button><button id="play" class="btn" type="button">Quick match</button></div>
+        <details class="how"><summary>Controls</summary>
         <dl class="keys">
           <div><dt>Move</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dd></div>
           <div><dt>Sprint</dt><dd>Hold <kbd>Shift</kbd></dd></div>
@@ -197,10 +249,27 @@
           <div><dt>Lob &middot; Cross</dt><dd><kbd>L</kbd></dd></div>
           <div><dt>Shoot &middot; Slide</dt><dd><kbd>Space</kbd> hold to charge</dd></div>
           <div><dt>Switch player</dt><dd><kbd>Q</kbd></dd></div>
-          <div><dt>Pause</dt><dd><kbd>P</kbd></dd></div>
+          <div><dt>Pause &middot; Sound</dt><dd><kbd>P</kbd> &middot; <kbd>M</kbd></dd></div>
         </dl>
+        </details>
       </div>
       <svg class="emblem hero-emblem" viewBox="0 0 120 132" role="img" aria-label="Project Champion crest"><use href="#emblem"/></svg>
+    </div>
+  </section>
+
+  <section id="v-career" class="view" hidden>
+    <div class="car-head">
+      <div><p class="eyebrow" style="margin:0 0 .25rem">Career</p><h2 id="cSeason">Season 1</h2></div>
+      <div class="car-meta" id="cMeta"></div>
+    </div>
+    <div class="car-grid">
+      <div class="card fixture" id="cFix"></div>
+      <div class="card"><h3>League table</h3><div class="tablewrap"><table id="cTable" class="lt"></table></div></div>
+    </div>
+    <div class="card"><h3>Your results</h3><ul id="cRes" class="res"></ul></div>
+    <div class="car-foot">
+      <button id="cBack" class="btn ghost" type="button">Back</button>
+      <button id="cReset" class="btn ghost sm" type="button">New career</button>
     </div>
   </section>
 
@@ -224,7 +293,8 @@
     <div class="panel result">
       <p class="eyebrow" id="rLevel"></p>
       <h2 id="rVerdict">Full time</h2>
-      <div class="final"><span>PCH</span><b id="rA">0</b><i>&ndash;</i><b id="rB">0</b><span>CPU</span></div>
+      <div class="final"><span id="rTA">PCH</span><b id="rA">0</b><i>&ndash;</i><b id="rB">0</b><span id="rTB">CPU</span></div>
+      <p id="rExtra" class="note" hidden></p>
       <dl class="stats">
         <div><dt>Shots</dt><dd id="rShots"></dd></div>
         <div><dt>Possession</dt><dd id="rPoss"></dd></div>
@@ -239,15 +309,30 @@
   <section id="v-game" class="view" hidden>
     <div class="stage" id="stage">
       <div id="gl"></div>
-      <div class="hud bug" aria-live="polite"><span class="tm a">PCH</span><b id="sA">0</b><b id="sB">0</b><span class="tm b">CPU</span><span class="clk" id="clk">0'</span></div>
-      <div class="hud posbar" title="Possession"><i id="posFill"></i></div>
-      <div class="hud lvltag" id="lvl"></div>
-      <div class="hud wm"><span>Project Champion</span><b>beta 1.0.3</b></div>
+      <div class="hud bug" aria-live="polite"><span class="tm a" id="tA">PCH</span><b id="sA">0</b><b id="sB">0</b><span class="tm b" id="tB">CPU</span><span class="clk" id="clk">0'</span></div>
+      <div class="hud wm"><span>Project Champion</span><b>beta 1.0.4</b></div>
       <div class="tag" id="tag" hidden></div>
       <canvas id="radar" class="hud" width="300" height="200"></canvas>
       <div class="hud stam"><i id="stamFill"></i></div>
       <div class="hud power" id="power"><i id="powerFill"></i></div>
+      <button id="pauseBtn" class="pausebtn" type="button" aria-label="Pause (P)" title="Pause (P)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
       <div id="banner" class="banner" hidden><b id="bT"></b><span id="bS"></span></div>
+      <div id="pauseMenu" class="pausemenu" hidden>
+        <div class="pm-card">
+          <h3>Paused</h3>
+          <div class="pm-btns"><button id="resume" class="btn primary" type="button">Resume</button><button id="quit" class="btn ghost" type="button">Quit match</button></div>
+          <dl class="keys">
+          <div><dt>Move</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dd></div>
+          <div><dt>Sprint</dt><dd>Hold <kbd>Shift</kbd></dd></div>
+          <div><dt>Pass &middot; Tackle</dt><dd><kbd>J</kbd></dd></div>
+          <div><dt>Through ball &middot; Press</dt><dd><kbd>K</kbd></dd></div>
+          <div><dt>Lob &middot; Cross</dt><dd><kbd>L</kbd></dd></div>
+          <div><dt>Shoot &middot; Slide</dt><dd><kbd>Space</kbd> hold to charge</dd></div>
+          <div><dt>Switch player</dt><dd><kbd>Q</kbd></dd></div>
+          <div><dt>Pause &middot; Sound</dt><dd><kbd>P</kbd> &middot; <kbd>M</kbd></dd></div>
+        </dl>
+        </div>
+      </div>
       <div id="loaderr" class="loaderr" hidden>The 3D engine could not load. Check your connection and reload the page.</div>
     </div>
     <div class="touch">
@@ -261,15 +346,13 @@
         <button class="tbtn shoot" id="tShoot" type="button">Shoot</button>
       </div>
     </div>
-    <p class="hint">Move <kbd>WASD</kbd> &middot; Sprint <kbd>Shift</kbd> &middot; Pass / tackle <kbd>J</kbd> &middot; Through / press <kbd>K</kbd> &middot; Lob <kbd>L</kbd> &middot; Shoot / slide <kbd>Space</kbd> &middot; Switch <kbd>Q</kbd> &middot; Pause <kbd>P</kbd></p>
-    <p style="margin:.8rem 0 0"><button id="quit" class="btn ghost sm" type="button">Quit match</button></p>
   </section>
 
 </div>
 
 <button id="mute" class="mutebtn" type="button" aria-label="Sound on/off (M)" aria-pressed="false" title="Sound on/off (M)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 
-<div class="wm wm-fixed" id="wmFixed"><span>Project Champion</span><b>beta 1.0.3</b></div>
+<div class="wm wm-fixed" id="wmFixed"><span>Project Champion</span><b>beta 1.0.4</b></div>
 
 <script src="lib/three.min.js"></script>
 <script>if(!window.THREE){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');}</script>
@@ -285,8 +368,8 @@
   const HL = 52.5, HW = 34, GHW = 3.66, GH = 2.44, BR = 0.11, G = 9.8, NETD = 2.2;
   const RUN = 6.1, SPRINT = 8.3;
   const teams = [
-    { dir: 1, goalX: HL, ownX: -HL, name: 'PCH', chaser: null, pressers: [], pressT: 0 },
-    { dir: -1, goalX: -HL, ownX: HL, name: 'CPU', chaser: null, pressers: [], pressT: 0 }
+    { dir: 1, goalX: HL, ownX: -HL, name: 'PCH', code: 'PCH', chaser: null, pressers: [], pressT: 0 },
+    { dir: -1, goalX: -HL, ownX: HL, name: 'CPU', code: 'CPU', chaser: null, pressers: [], pressT: 0 }
   ];
   // 4-4-2, written for a team attacking +x. [x, z, role, shirt]
   const FORM = [
@@ -312,7 +395,7 @@
   const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 
   /* ================= Views + menu ================= */
-  const views = { title: $('#v-title'), menu: $('#v-menu'), result: $('#v-result'), game: $('#v-game') };
+  const views = { title: $('#v-title'), career: $('#v-career'), menu: $('#v-menu'), result: $('#v-result'), game: $('#v-game') };
   let current = 'title';
   function show(n) {
     for (const k in views) views[k].hidden = k !== n;
@@ -322,6 +405,7 @@
     const b = n === 'title' ? $('#play') : n === 'menu' ? $('#kick') : n === 'result' ? $('#again') : null;
     if (b) b.focus({ preventScroll: true });
     $('#wmFixed').hidden = n === 'game';
+    if (n !== 'game') $('#pauseMenu').hidden = true;
     musicWant = n !== 'game'; applyMusic();
     if (n === 'game') { resize(); }
   }
@@ -688,7 +772,7 @@
       c.textBaseline = 'middle'; c.font = 'italic 800 38px "Barlow Condensed", Arial Narrow, sans-serif';
       c.fillStyle = '#ffd978'; c.fillText('PROJECT CHAMPION', 24, h / 2 + 1);
       c.fillStyle = '#eef2fb'; c.fillText('PLAY LIKE A LEGEND', 410, h / 2 + 1);
-      c.fillStyle = '#e5484d'; c.textAlign = 'right'; c.fillText('BETA 1.0.3', 1008, h / 2 + 1); c.textAlign = 'left';
+      c.fillStyle = '#e5484d'; c.textAlign = 'right'; c.fillText('BETA 1.0.4', 1008, h / 2 + 1); c.textAlign = 'left';
       c.fillStyle = '#ffd978';
       for (const x of [370, 830]) { c.beginPath(); c.moveTo(x, 18); c.lineTo(x + 14, 32); c.lineTo(x, 46); c.fill(); }
       c.fillStyle = 'rgba(255,255,255,.07)'; for (let y = 0; y < h; y += 4) c.fillRect(0, y, w, 1);
@@ -740,6 +824,24 @@
     return kitCache[key];
   }
 
+  const kitCacheK = {};
+  function kitTexK(kit) {
+    const key = kit.base + kit.trim + kit.pat;
+    if (kitCacheK[key]) return kitCacheK[key];
+    kitCacheK[key] = canvasTex(256, 128, (c, w, h) => {
+      c.fillStyle = kit.base; c.fillRect(0, 0, w, h);
+      c.fillStyle = kit.trim; c.globalAlpha = .55;
+      if (kit.pat === 'stripes') for (let i = 0; i < 8; i++) c.fillRect(i * 32 + 8, 0, 14, h);
+      else if (kit.pat === 'hoops') for (let j = 0; j < 4; j++) c.fillRect(0, j * 34 + 10, w, 16);
+      else if (kit.pat === 'band') c.fillRect(0, h * .4, w, 24);
+      else if (kit.pat === 'sash') { c.beginPath(); c.moveTo(0, h); c.lineTo(w * .45, 0); c.lineTo(w * .7, 0); c.lineTo(w * .25, h); c.fill(); c.beginPath(); c.moveTo(w * .5, h); c.lineTo(w * .95, 0); c.lineTo(w, 0); c.lineTo(w, h * .2); c.lineTo(w * .75, h); c.fill(); }
+      c.globalAlpha = 1;
+      const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(0,0,0,.18)');
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+    });
+    return kitCacheK[key];
+  }
+  const teamCol = ['#e3b341', '#e5484d'];
   const SKINS = ['#f0cfa8', '#d9a577', '#b47b50', '#8a5a3a', '#5e3b26'];
   const HAIRS = ['#1b1410', '#2d1c10', '#5a3a1c', '#c9a15a', '#111'];
   const KITS = {
@@ -806,7 +908,7 @@
     nm.position.set(0, .34, -.155); nm.rotation.y = Math.PI; torso.add(nm);
     g.traverse((o) => { if (o.isMesh && o !== nm) o.castShadow = true; });
     g.scale.setScalar(ref ? 1 : (gk ? 1.02 : .95 + (k % 5) * .018));
-    return { g, body, pelvis, torso, headG, thL: LL.th, knL: LL.kn, thR: LR.th, knR: LR.kn, shL: AL.sh, elL: AL.el, shR: AR.sh, elR: AR.el };
+    return { g, nm, mats: { jersey: jerseyMat, sleeve: sleeveMat, trim: trimMat, shorts: shortsMat, sock: sockMat }, body, pelvis, torso, headG, thL: LL.th, knL: LL.kn, thR: LR.th, knR: LR.kn, shL: AL.sh, elL: AL.el, shR: AR.sh, elR: AR.el };
   }
 
   function buildScene() {
@@ -1433,7 +1535,8 @@
     else if (state === 'restart' && setPiece) { small = true; t = setPiece.type === 'throw' ? 'Throw-in' : setPiece.type === 'corner' ? 'Corner' : 'Goal kick'; sub = teams[setPiece.team].name; }
     else if (state === 'ft') { t = 'Full time'; sub = score[0] + '–' + score[1]; }
     else if (state === 'paused') { t = 'Paused'; sub = 'Press P to resume'; }
-    banner.hidden = !t; banner.classList.toggle('small', small);
+    banner.hidden = !t || state === 'paused'; banner.classList.toggle('small', small);
+    $('#pauseMenu').hidden = state !== 'paused';
     $('#bT').textContent = t; $('#bS').textContent = sub;
   }
   function hud() {
@@ -1462,22 +1565,140 @@
   function startMatch() {
     audio();
     if (!renderer) { show('game'); $('#loaderr').hidden = false; return; }
-    D = LEVELS[levelIdx]; MATCH = matchMin * 60; half = 1; lastMin = -1;
+    const oc = matchCtx ? CLUBS[matchCtx.opp] : null;
+    D = LEVELS[matchCtx ? matchCtx.lvl : levelIdx]; MATCH = matchMin * 60; half = 1; lastMin = -1;
     score = [0, 0]; clock = 0; shots = [0, 0]; poss = [0, 0];
-    $('#lvl').textContent = D.name + ' · ' + matchMin + ' min';
+    teams[1].name = oc ? oc.name : 'CPU'; teams[1].code = oc ? oc.code : 'CPU';
+    $('#tA').textContent = teams[0].code; $('#tB').textContent = teams[1].code;
+    applyKit(1, oc ? oc.kit : KIT_AWAY);
+    $('#pauseMenu').hidden = true;
     show('game');
     hud(); startKickoff(0); sfx.whistle();
     camFocus.x = 0; camFocus.z = 0;
   }
   function showResult() {
     const a = score[0], b = score[1];
-    $('#rLevel').textContent = D.name + ' level';
+    const cm = matchCtx && matchCtx.career;
+    $('#rLevel').textContent = cm ? 'Matchday ' + (matchCtx.md + 1) + ' · ' + CLUBS[matchCtx.opp].name : D.name + ' level';
     $('#rVerdict').textContent = a > b ? 'You win' : a < b ? 'You lose' : 'All square';
+    $('#rTA').textContent = teams[0].code; $('#rTB').textContent = teams[1].code;
+    $('#again').textContent = cm ? 'Continue' : 'Rematch';
+    $('#change').hidden = !!cm;
+    if (cm) { careerFinish(a, b); const pos = standings().indexOf(0) + 1; $('#rExtra').hidden = false; $('#rExtra').textContent = career.done ? 'Season complete · finished ' + ord(pos) + ' · ' + career.table[0].Pts + ' pts' : 'League position: ' + ord(pos) + ' · ' + career.table[0].Pts + ' pts'; }
+    else $('#rExtra').hidden = true;
     $('#rA').textContent = a; $('#rB').textContent = b;
     $('#rShots').textContent = shots[0] + ' – ' + shots[1];
     const tot = poss[0] + poss[1] || 1, pa = Math.round(poss[0] / tot * 100);
     $('#rPoss').textContent = pa + '% – ' + (100 - pa) + '%';
     show('result');
+  }
+  /* ================= Career mode ================= */
+  const KIT_AWAY = { base: '#d6403f', trim: '#ffffff', shorts: '#f2f4f8', socks: '#d6403f', num: '#ffffff', pat: 'band' };
+  const CLUBS = [
+    { name: 'Project Champion', code: 'PCH', str: 0, kit: null },
+    { name: 'Harbor Reds', code: 'HAR', str: 0, kit: KIT_AWAY },
+    { name: 'Nordic Wolves', code: 'NOR', str: 1, kit: { base: '#e8edf7', trim: '#1d3d8f', shorts: '#1d3d8f', socks: '#e8edf7', num: '#1d3d8f', pat: 'hoops' } },
+    { name: 'Verde Rangers', code: 'VER', str: 2, kit: { base: '#1f9d55', trim: '#ffffff', shorts: '#ffffff', socks: '#1f9d55', num: '#ffffff', pat: 'plain' } },
+    { name: 'Sol de Plata', code: 'SOL', str: 3, kit: { base: '#ff7a1a', trim: '#15171c', shorts: '#15171c', socks: '#ff7a1a', num: '#15171c', pat: 'sash' } },
+    { name: 'Midnight FC', code: 'MID', str: 4, kit: { base: '#4b2a8f', trim: '#ffd24a', shorts: '#1a1030', socks: '#4b2a8f', num: '#ffd24a', pat: 'stripes' } }
+  ];
+  const CK = 'pc4-career';
+  let career = null, matchCtx = null;
+  const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)]);
+  const blankRow = () => ({ P: 0, W: 0, D: 0, L: 0, GF: 0, GA: 0, Pts: 0 });
+  function makeSched(n) {
+    const t = [...Array(n).keys()], rounds = [];
+    for (let r = 0; r < n - 1; r++) {
+      const m = [];
+      for (let i = 0; i < n / 2; i++) m.push([t[i], t[n - 1 - i]]);
+      rounds.push(m); t.splice(1, 0, t.pop());
+    }
+    return rounds;
+  }
+  const oppOf = (round) => { for (const [a, b] of round) { if (a === 0) return b; if (b === 0) return a; } return 1; };
+  function newCareer(prev) {
+    const sched = makeSched(CLUBS.length).sort((a, b) => CLUBS[oppOf(a)].str - CLUBS[oppOf(b)].str);
+    return {
+      v: 1, season: prev ? prev.season + 1 : 1, boost: prev ? Math.min(prev.boost + 1, 2) : 0, md: 0, sched,
+      table: CLUBS.map(blankRow), log: [], titles: prev ? prev.titles : 0, done: false, pos: 0,
+      rec: prev ? prev.rec : { w: 0, d: 0, l: 0 }
+    };
+  }
+  function saveCareer() { try { localStorage.setItem(CK, JSON.stringify(career)); } catch (e) {} }
+  function loadCareer() {
+    try { const c = JSON.parse(localStorage.getItem(CK)); if (c && c.v === 1 && c.sched && c.table && c.table.length === CLUBS.length) return c; } catch (e) {}
+    return null;
+  }
+  const clubLevel = (i) => clamp(Math.round(CLUBS[i].str * .75) + career.boost, 0, 4);
+  function poisson(l) { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= rnd(); } while (p > L); return k - 1; }
+  function applyResult(a, b, ga, gb) {
+    const A = career.table[a], B = career.table[b];
+    A.P++; B.P++; A.GF += ga; A.GA += gb; B.GF += gb; B.GA += ga;
+    if (ga > gb) { A.W++; B.L++; A.Pts += 3; } else if (ga < gb) { B.W++; A.L++; B.Pts += 3; } else { A.D++; B.D++; A.Pts++; B.Pts++; }
+  }
+  const rating = (i) => CLUBS[i].str + (i ? career.boost * .5 : 0);
+  function standings() {
+    const T = career.table;
+    return CLUBS.map((_, i) => i).sort((x, y) => (T[y].Pts - T[x].Pts) || ((T[y].GF - T[y].GA) - (T[x].GF - T[x].GA)) || (T[y].GF - T[x].GF) || (x - y));
+  }
+  function careerFinish(ga, gb) {
+    const round = career.sched[career.md], opp = oppOf(round);
+    applyResult(0, opp, ga, gb);
+    career.log.push({ md: career.md + 1, opp, ga, gb });
+    career.rec[ga > gb ? 'w' : ga < gb ? 'l' : 'd']++;
+    for (const [a, b] of round) {
+      if (a === 0 || b === 0) continue;
+      const d = rating(a) - rating(b);
+      applyResult(a, b, poisson(clamp(1.3 + .3 * d, .35, 3.2)), poisson(clamp(1.3 - .3 * d, .35, 3.2)));
+    }
+    career.md++;
+    if (career.md >= career.sched.length) { career.done = true; career.pos = standings().indexOf(0) + 1; if (career.pos === 1) career.titles++; }
+    saveCareer();
+  }
+  function dotHtml(i) { const k = CLUBS[i].kit || { base: '#e3b341', trim: '#0f1a38' }; return '<i class="dot" style="background:' + k.base + ';box-shadow:inset 0 0 0 2px ' + k.trim + '"></i>'; }
+  function renderCareer() {
+    if (!career) career = loadCareer() || newCareer(null);
+    $('#cSeason').textContent = 'Season ' + career.season;
+    $('#cMeta').innerHTML = '<span><b>' + career.titles + '</b> title' + (career.titles === 1 ? '' : 's') + '</span><span><b>' + career.rec.w + '-' + career.rec.d + '-' + career.rec.l + '</b> W-D-L</span>';
+    const fx = $('#cFix');
+    if (career.done) {
+      const champ = career.pos === 1;
+      fx.innerHTML = '<p class="eyebrow">Season complete</p><h3 class="big">' + (champ ? 'Champions!' : 'Finished ' + ord(career.pos)) + '</h3><p class="muted">' + (champ ? 'You won the league with ' + career.table[0].Pts + ' points.' : 'You ended on ' + career.table[0].Pts + ' points. Win the league next season.') + '</p><p class="muted">The next season brings tougher opponents.</p><button id="cNext" class="btn primary" type="button">Next season</button>';
+      $('#cNext').addEventListener('click', () => { career = newCareer(career); saveCareer(); renderCareer(); });
+    } else {
+      const opp = oppOf(career.sched[career.md]), L = LEVELS[clubLevel(opp)];
+      let pips = ''; for (let k = 0; k < 5; k++) pips += '<i class="' + (k <= clubLevel(opp) ? 'on' : '') + '"></i>';
+      fx.innerHTML = '<p class="eyebrow">Matchday ' + (career.md + 1) + ' of ' + career.sched.length + '</p>'
+        + '<div class="vs"><div class="side"><i class="dot" style="background:#e3b341;box-shadow:inset 0 0 0 2px #0f1a38"></i><span>Project Champion</span></div><b>vs</b><div class="side">' + dotHtml(opp) + '<span>' + CLUBS[opp].name + '</span></div></div>'
+        + '<div class="diff"><span>' + L.name + '</span><span class="pips" aria-hidden="true">' + pips + '</span></div>'
+        + '<p class="muted">' + matchMin + ' minute match</p><button id="cPlay" class="btn primary" type="button">Play match</button>';
+      $('#cPlay').addEventListener('click', startCareerMatch);
+    }
+    const order = standings(), T = career.table;
+    let rows = '';
+    order.forEach((i, n) => {
+      const r = T[i], gd = r.GF - r.GA;
+      rows += '<tr class="' + (i === 0 ? 'me' : '') + '"><td>' + (n + 1) + '</td><td class="nm">' + dotHtml(i) + CLUBS[i].name + '</td><td>' + r.P + '</td><td>' + r.W + '</td><td>' + r.D + '</td><td>' + r.L + '</td><td class="hide-s">' + (gd > 0 ? '+' : '') + gd + '</td><td><b>' + r.Pts + '</b></td></tr>';
+    });
+    $('#cTable').innerHTML = '<thead><tr><th>#</th><th class="nm">Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th class="hide-s">GD</th><th>Pts</th></tr></thead><tbody>' + rows + '</tbody>';
+    $('#cRes').innerHTML = career.log.length ? career.log.slice().reverse().map((g) => '<li><span class="badge ' + (g.ga > g.gb ? 'w' : g.ga < g.gb ? 'l' : 'd') + '">' + (g.ga > g.gb ? 'W' : g.ga < g.gb ? 'L' : 'D') + '</span><span>MD' + g.md + ' · vs ' + CLUBS[g.opp].name + '</span><b>' + g.ga + '–' + g.gb + '</b></li>').join('') : '<li class="muted">No matches played yet.</li>';
+  }
+  function startCareerMatch() {
+    if (!career || career.done) return;
+    const opp = oppOf(career.sched[career.md]);
+    matchCtx = { career: true, opp, lvl: clubLevel(opp), md: career.md };
+    startMatch();
+  }
+  function applyKit(t, kit) {
+    teamCol[t] = kit.base;
+    for (const p of players) {
+      if (p.team !== t || p.role === 'GK') continue;
+      const M = p.m.mats;
+      M.jersey.map = kitTexK(kit); M.jersey.needsUpdate = true;
+      M.sleeve.color.copy(C(kit.base)); M.trim.color.copy(C(kit.trim)); M.shorts.color.copy(C(kit.shorts)); M.sock.color.copy(C(kit.socks));
+      p.m.nm.material.map = makeNumTex(p.num, p.name, kit.num); p.m.nm.material.needsUpdate = true;
+    }
+    const el = $(t ? '#tB' : '#tA'); if (el && t) { el.style.background = kit.base; el.style.color = kit.num; }
   }
   function togglePause() {
     if (state === 'paused') { state = prevState; updateBanner(); last = performance.now(); }
@@ -1610,7 +1831,7 @@
     rctx.strokeRect(X(-HL), Z(-20), X(-HL + 16.5) - X(-HL), Z(20) - Z(-20));
     rctx.strokeRect(X(HL - 16.5), Z(-20), X(HL) - X(HL - 16.5), Z(20) - Z(-20));
     for (const p of players) {
-      rctx.fillStyle = p.team ? '#e5484d' : '#e3b341';
+      rctx.fillStyle = teamCol[p.team];
       rctx.beginPath(); rctx.arc(X(p.x), Z(p.z), p === ctrl ? 7 : 5, 0, Math.PI * 2); rctx.fill();
       if (p === ctrl) { rctx.strokeStyle = '#fff'; rctx.lineWidth = 2; rctx.stroke(); }
     }
@@ -1815,6 +2036,7 @@
     tagEl.hidden = false;
   }
   const trail = [];
+  const stamWrap = $('.stam');
   function draw(dt, ts) {
     animatePlayers(dt, ts);
     ballMesh.position.set(ball.x, ball.y, ball.z);
@@ -1844,9 +2066,7 @@
     const pw = $('#power'), has = ctrl && owner === ctrl && charge > .02;
     pw.classList.toggle('on', !!has);
     if (has) $('#powerFill').style.width = (charge * 100) + '%';
-    if (ctrl) $('#stamFill').style.width = (ctrl.stam * 100) + '%';
-    const pp = Math.round(poss[0] / ((poss[0] + poss[1]) || 1) * 100);
-    if (pp !== lastPos) { lastPos = pp; $('#posFill').style.width = pp + '%'; }
+    if (ctrl) { $('#stamFill').style.width = (ctrl.stam * 100) + '%'; stamWrap.style.opacity = ctrl.stam < .97 ? '1' : '0'; }
   }
 
   /* ================= Loop ================= */
@@ -1868,6 +2088,7 @@
       else if (k === 'escape') show('title');
       return;
     }
+    if (current === 'career') { if (k === 'escape') show('title'); return; }
     if (current !== 'game') return;
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
     if (k === 'p' || k === 'escape') { if (!e.repeat) togglePause(); return; }
@@ -1919,10 +2140,19 @@
   setMuted(muted);
   $('#play').addEventListener('click', () => { audio(); renderMenu(); show('menu'); });
   $('#back').addEventListener('click', () => show('title'));
-  $('#kick').addEventListener('click', startMatch);
-  $('#again').addEventListener('click', startMatch);
+  $('#kick').addEventListener('click', () => { matchCtx = null; startMatch(); });
+  $('#again').addEventListener('click', () => { if (matchCtx && matchCtx.career) { renderCareer(); show('career'); } else startMatch(); });
+  $('#playCareer').addEventListener('click', () => { audio(); matchCtx = null; renderCareer(); show('career'); });
+  $('#cBack').addEventListener('click', () => show('title'));
+  let resetArm = 0;
+  $('#cReset').addEventListener('click', (e) => {
+    if (!resetArm) { resetArm = 1; e.currentTarget.textContent = 'Click again to confirm'; setTimeout(() => { resetArm = 0; $('#cReset').textContent = 'New career'; }, 3500); return; }
+    resetArm = 0; $('#cReset').textContent = 'New career'; career = newCareer(null); saveCareer(); renderCareer();
+  });
+  $('#resume').addEventListener('click', togglePause);
+  $('#pauseBtn').addEventListener('click', (e) => { audio(); togglePause(); e.currentTarget.blur(); });
   $('#change').addEventListener('click', () => { renderMenu(); show('menu'); });
-  $('#quit').addEventListener('click', () => { state = 'idle'; renderMenu(); show('menu'); });
+  $('#quit').addEventListener('click', () => { state = 'idle'; if (matchCtx && matchCtx.career) { renderCareer(); show('career'); } else { matchCtx = null; renderMenu(); show('menu'); } });
 
   /* ================= Boot ================= */
   renderMenu();
@@ -1943,7 +2173,7 @@
     }
   }
   window.__pc = {
-    startMatch, TEST, STATS,
+    startMatch, TEST, STATS, startCareerMatch, renderCareer, get career() { return career; }, get matchCtx() { return matchCtx; },
     get state() { return state; }, get score() { return score.slice(); }, get shots() { return shots.slice(); }, get clock() { return clock; },
     step(n, dt) { for (let i = 0; i < n; i++) { update(dt || 1 / 60); } },
     get restarts() { return setPiece; },

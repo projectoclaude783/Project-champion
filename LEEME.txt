@@ -1,0 +1,12 @@
+PROJECT CHAMPION - BETA 1.0.4
+=============================
+Novedades: modo Carrera (temporada de 5 fechas con tabla, rivales con sus colores, progreso guardado, nueva temporada mas dificil) e interfaz mas limpia (menu de pausa con controles, HUD reducido).
+
+ESTE ZIP SIRVE PARA TODO:
+ 1) ITCH.IO: sube este zip como proyecto HTML (index.html esta en la raiz). Marca "This file will be played in the browser". Viewport 1280x720 + boton de pantalla completa.
+ 2) GITHUB PAGES: descomprime, sube TODO el contenido (index.html, lib, etc.) al repositorio y activa Settings > Pages > rama main / (root). Pulsa "Commit changes".
+ 3) ESCRITORIO (sin Node.js): descomprime y abre JUGAR-windows.bat (Windows), JUGAR-mac.command (Mac) o jugar-linux.sh (Linux). Usa Edge/Chrome en ventana propia, sin barra de direcciones.
+
+SIN INTERNET (opcional): guarda https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js como lib/three.min.js. Si no, el juego lo carga de internet.
+
+CONTROLES: WASD/flechas | Shift sprint | J pase/entrada | K pase filtrado/presion | L pase largo | Espacio disparo/barrida | Q cambiar jugador | P pausa | M sonido
