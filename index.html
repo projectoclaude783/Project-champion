@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
 <style>
-  /* Project Champion 1.0.5 — matchday broadcast look: graphite surfaces, one gold accent, square corners, upright condensed type. */
+  /* Project Champion 1.0.7 — matchday broadcast look: graphite surfaces, one gold accent, square corners, upright condensed type. */
   :root {
     --bg: #0b0e13; --s1: #11161d; --s2: #171d26; --s3: #1f2733; --line: #2a3342; --line-2: #3a4558;
     --ink: #eef1f6; --muted: #8d98ab; --accent: #f2c14e; --accent-ink: #19130a; --green: #2fb36d; --red: #d9534f;
@@ -239,6 +239,18 @@
   .feed .cd.y { background: #ffd24a; } .feed .cd.r { background: #e5372f; }
   @keyframes feedin { from { transform: translateX(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
   @media (max-width: 640px) { .stg { grid-template-columns: 1fr; } .tgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; } .tcard { font-size: .62rem; padding: .4rem .1rem; } .tcard .shirt { width: 32px; height: 32px; } .tcard small { display: none; } .tdet { grid-template-columns: 64px 1fr; } .tdet .big { width: 60px; height: 60px; } .tdet h3 { font-size: 1.25rem; } .feed { top: 48px; } }
+  /* ---- Player Lab ---- */
+  .lab { position: fixed; top: 10px; right: 10px; z-index: 60; width: min(300px, 92vw); max-height: calc(100vh - 20px); overflow: auto; background: rgba(11, 14, 19, .94); border: 1px solid var(--line-2); border-top: 3px solid var(--accent); padding: .7rem .8rem .8rem; font-family: var(--body); font-size: .8rem; color: var(--ink); }
+  .lab h4 { margin: 0 0 .5rem; font-family: var(--display); font-style: italic; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
+  .lab h5 { margin: .75rem 0 .25rem; font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .72rem; color: var(--accent); }
+  .lab label { display: grid; grid-template-columns: 1fr 80px 34px; gap: .4rem; align-items: center; margin: .12rem 0; color: var(--mute); }
+  .lab label b { color: var(--ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .lab input[type=range] { width: 100%; accent-color: #f2c14e; }
+  .lab select, .lab button { font: inherit; background: var(--s2); color: var(--ink); border: 1px solid var(--line-2); padding: .25rem .4rem; }
+  .lab button { cursor: pointer; font-family: var(--display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .lab button.pri { background: var(--accent); color: #11161d; border-color: var(--accent); }
+  .lab .row { display: flex; gap: .35rem; flex-wrap: wrap; margin: .3rem 0; }
+  .lab .row select { flex: 1; min-width: 0; }
 </style>
 </head>
 <body>
@@ -270,7 +282,7 @@
         <div class="brand">
           <svg viewBox="0 0 120 132" role="img" aria-label="Project Champion crest"><use href="#emblem"/></svg>
           <img id="crestImg" src="assets/crest.png" alt="" hidden>
-          <span>Football &middot; beta 1.0.6</span>
+          <span>Football &middot; beta 1.0.7</span>
         </div>
         <h1>Project <em>Champion</em></h1>
         <div class="rule"></div>
@@ -360,7 +372,7 @@
     <div class="stage" id="stage">
       <div id="gl"></div>
       <div class="hud bug" aria-live="polite"><span class="tm a" id="tA">PCH</span><b id="sA">0</b><b id="sB">0</b><span class="tm b" id="tB">CPU</span><div class="time"><span class="clk" id="clk">00:00</span><span class="per" id="per">1st</span></div></div>
-      <div class="hud wm"><span>Project Champion</span><b>beta 1.0.6</b></div>
+      <div class="hud wm"><span>Project Champion</span><b>beta 1.0.7</b></div>
       <div class="tag" id="tag" hidden></div>
       <canvas id="radar" class="hud" width="300" height="200"></canvas>
       <div class="hud feed" id="feed"></div>
@@ -371,7 +383,7 @@
       <div id="pauseMenu" class="pausemenu" hidden>
         <div class="pm-card">
           <h3>Paused</h3>
-          <div class="pm-btns"><button id="resume" class="btn primary" type="button">Resume</button><button id="quit" class="btn ghost" type="button">Quit match</button></div>
+          <div class="pm-btns"><button id="resume" class="btn primary" type="button">Resume</button><button id="labBtn" class="btn ghost" type="button">Player Lab</button><button id="quit" class="btn ghost" type="button">Quit match</button></div>
           <dl class="keys">
           <div><dt>Move</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dd></div>
           <div><dt>Sprint</dt><dd>Hold <kbd>Shift</kbd></dd></div>
@@ -403,7 +415,7 @@
 
 <button id="mute" class="mutebtn" type="button" aria-label="Sound on/off (M)" aria-pressed="false" title="Sound on/off (M)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 
-<div class="wm wm-fixed" id="wmFixed"><span>Project Champion</span><b>beta 1.0.6</b></div>
+<div class="wm wm-fixed" id="wmFixed"><span>Project Champion</span><b>beta 1.0.7</b></div>
 
 <script src="lib/three.min.js"></script><script>if(!window.THREE){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');}</script>
 <script>
@@ -950,13 +962,218 @@
     ['Navarro', 'Costa', 'Rojas', 'Vega', 'Moreno', 'Duarte', 'Ortiz', 'Salas', 'Paredes', 'Silva', 'Torres'],
     ['Keller', 'Brandt', 'Novak', 'Weiss', 'Hartmann', 'Lindqvist', 'Moretti', 'Fischer', 'Becker', 'Kovac', 'Brandl']
   ];
+
+  /* ================= Player Lab: tuning, procedural PBR textures, hair ================= */
+  const TUNE_DEF = { hairScale: 1, hairBump: .7, hairShine: .5, skinBump: .45, fabricN: .9, clothRough: .82, skinR0: .75, skinR1: .15, clearMax: .85, sweatTime: .45, sweatFat: .7, sweatSpeed: .25, lean: 1, armSwing: 1, knee: 1, breath: 1, spring: 1 };
+  const TUNE = Object.assign({}, TUNE_DEF);
+  try { Object.assign(TUNE, JSON.parse(localStorage.getItem('pc6-tune') || '{}')); } catch (e) {}
+  const SKIN_MATS = [], CLOTH_MATS = [], TEX = {};
+  let HAIRMAT = null;
+  const LOOK = { style: 'random', color: 'random' };
+  const HAIR_STYLES = ['fade', 'crop', 'long', 'afro', 'mohawk'];
+  const HAIR_COLORS = { black: '#15110e', darkbrown: '#2a1a10', brown: '#4a2e1a', chestnut: '#7a4a24', blond: '#c9a15a', platinum: '#e6d9a0', ginger: '#8c3a1c', grey: '#9aa0a8', red: '#e5372f', cyan: '#2fe0c0' };
+  const hsm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const hh = (x, y, z) => { const q = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return q - Math.floor(q); };
+  const lp = (a, b, t) => a + (b - a) * t;
+  function vn(x, y, z) {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
+    return lp(lp(lp(hh(xi, yi, zi), hh(xi + 1, yi, zi), u), lp(hh(xi, yi + 1, zi), hh(xi + 1, yi + 1, zi), u), v),
+      lp(lp(hh(xi, yi, zi + 1), hh(xi + 1, yi, zi + 1), u), lp(hh(xi, yi + 1, zi + 1), hh(xi + 1, yi + 1, zi + 1), u), v), w);
+  }
+  function wrapRepeat(t, a, b) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(a, b); return t; }
+  function heightToNormal(cv, str) {
+    const w = cv.width, h = cv.height, d = cv.getContext('2d').getImageData(0, 0, w, h).data;
+    const out = document.createElement('canvas'); out.width = w; out.height = h;
+    const oc = out.getContext('2d'), od = oc.createImageData(w, h);
+    const H = (x, y) => d[(((y + h) % h) * w + ((x + w) % w)) * 4] / 255;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const dx = (H(x + 1, y) - H(x - 1, y)) * str, dy = (H(x, y + 1) - H(x, y - 1)) * str, l = Math.hypot(dx, dy, 1), i = (y * w + x) * 4;
+      od.data[i] = (-dx / l * .5 + .5) * 255; od.data[i + 1] = (-dy / l * .5 + .5) * 255; od.data[i + 2] = (1 / l * .5 + .5) * 255; od.data[i + 3] = 255;
+    }
+    oc.putImageData(od, 0, 0);
+    const t = new THREE.CanvasTexture(out); t.anisotropy = MAXANISO; return t;
+  }
+  function texPores() {
+    if (TEX.pores) return TEX.pores;
+    const t = canvasTex(256, 256, (c, w, h) => {
+      c.fillStyle = '#808080'; c.fillRect(0, 0, w, h);
+      const id = c.getImageData(0, 0, w, h);
+      for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (rnd() - .5) * 30; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; }
+      c.putImageData(id, 0, 0);
+      for (let i = 0; i < 2400; i++) {
+        const x = rnd() * w, y = rnd() * h, r = .7 + rnd() * 1.6, g = c.createRadialGradient(x, y, 0, x, y, r * 2);
+        g.addColorStop(0, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - r * 2, y - r * 2, r * 4, r * 4);
+      }
+    }, true);
+    return (TEX.pores = wrapRepeat(t, 5, 4));
+  }
+  function texWeave() {
+    if (TEX.weave) return TEX.weave;
+    const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+    const c = cv.getContext('2d'), id = c.createImageData(64, 64);
+    for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
+      const cx = x % 4, cy = y % 4, over = ((x >> 2) + (y >> 2)) & 1;
+      let v = over ? .5 + .5 * Math.sin((cx + .5) / 4 * Math.PI) : .5 + .5 * Math.sin((cy + .5) / 4 * Math.PI);
+      if ((x % 8 === 3 || x % 8 === 4) && (y % 8 === 3 || y % 8 === 4) && ((y >> 3) & 1)) v *= .2;
+      v = 255 * (.25 + .6 * v + (rnd() - .5) * .06); const i = (y * 64 + x) * 4; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255;
+    }
+    c.putImageData(id, 0, 0);
+    return (TEX.weave = wrapRepeat(heightToNormal(cv, 2.2), 9, 6));
+  }
+  function texHair() {
+    if (TEX.hair) return TEX.hair;
+    const t = canvasTex(128, 128, (c, w, h) => {
+      c.fillStyle = '#808080'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 500; i++) { const x = rnd() * w, y0 = rnd() * h, L = 20 + rnd() * 60, v = 60 + rnd() * 140; c.strokeStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; c.lineWidth = .6 + rnd(); c.beginPath(); c.moveTo(x, y0); c.lineTo(x + (rnd() - .5) * 6, y0 + L); c.stroke(); }
+    }, true);
+    return (TEX.hair = wrapRepeat(t, 4, 4));
+  }
+  function applyTune() {
+    for (const m of SKIN_MATS) m.bumpScale = TUNE.skinBump;
+    for (const c of CLOTH_MATS) { c.jersey.roughness = TUNE.clothRough; c.jersey.normalScale.set(TUNE.fabricN, TUNE.fabricN); c.shorts.normalScale.set(TUNE.fabricN, TUNE.fabricN); c.sleeve.normalScale.set(TUNE.fabricN, TUNE.fabricN); c.shorts.roughness = TUNE.clothRough + .05; }
+    if (HAIRMAT) { HAIRMAT.bumpScale = TUNE.hairBump; HAIRMAT.roughness = 1 - TUNE.hairShine * .55; }
+    for (const p of players) if (p.m && p.m.hairG) p.m.hairG.scale.setScalar(TUNE.hairScale);
+    try { localStorage.setItem('pc6-tune', JSON.stringify(TUNE)); } catch (e) {}
+  }
+  function hairMat() {
+    if (!HAIRMAT) HAIRMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .75, metalness: 0, bumpMap: texHair(), bumpScale: TUNE.hairBump, side: THREE.DoubleSide });
+    return HAIRMAT;
+  }
+  function cutIdx(g, pred) {
+    const idx = g.index.array, pos = g.attributes.position.array, out = [];
+    for (let i = 0; i < idx.length; i += 3) {
+      const a = idx[i] * 3, b = idx[i + 1] * 3, c = idx[i + 2] * 3;
+      if (!pred((pos[a] + pos[b] + pos[c]) / 3, (pos[a + 1] + pos[b + 1] + pos[c + 1]) / 3, (pos[a + 2] + pos[b + 2] + pos[c + 2]) / 3)) out.push(idx[i], idx[i + 1], idx[i + 2]);
+    }
+    g.setIndex(out);
+  }
+  function shellGeo(o) {
+    const sg = o.seg || 20, g = new THREE.SphereGeometry(1, sg, Math.round(sg * .7), 0, Math.PI * 2, 0, o.theta || Math.PI);
+    const pa = g.attributes.position, a = pa.array, n = pa.count, col = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const x = a[i * 3], y = a[i * 3 + 1], z = a[i * 3 + 2];
+      const d = 1 + o.amp * (vn(x * o.freq + o.seed, y * o.freq, z * o.freq) - .5) + (o.amp2 ? o.amp2 * (vn(x * o.freq * 3 + o.seed, y * o.freq * 3, z * o.freq * 3) - .5) : 0);
+      a[i * 3] = x * d; a[i * 3 + 1] = y * d; a[i * 3 + 2] = z * d;
+    }
+    if (o.cut) cutIdx(g, o.cut);
+    for (let i = 0; i < n; i++) { const c = o.col(a[i * 3], a[i * 3 + 1], a[i * 3 + 2]); col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2]; }
+    for (let i = 0; i < n; i++) { a[i * 3] *= o.rx; a[i * 3 + 1] *= o.ry; a[i * 3 + 2] *= o.rz; }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
+    return g;
+  }
+  function hairParts(style, H, S, seed) {
+    const parts = [], mixc = (A, B, t, k) => [lp(A[0], B[0], t) * k, lp(A[1], B[1], t) * k, lp(A[2], B[2], t) * k];
+    const strand = (x, y, z) => .78 + .44 * vn(x * 16 + seed, y * 16, z * 16);
+    const full = (x, y, z) => { const k = strand(x, y, z) * (.82 + .18 * y); return [H[0] * k, H[1] * k, H[2] * k]; };
+    const stub = [S[0] * .5 + H[0] * .35, S[1] * .5 + H[1] * .35, S[2] * .5 + H[2] * .35];
+    const fadeCol = (x, y, z) => mixc(stub, H, hsm(.3, .82, y + (vn(x * 12, y * 12, z * 12) - .5) * .3), strand(x, y, z));
+    const faceCut = (yy) => (x, y, z) => (z > .28 && y < yy) || y < -.18;
+    if (style === 'fade' || style === 'crop') {
+      const fade = style === 'fade';
+      parts.push({ g: shellGeo({ rx: .1, ry: .124, rz: .112, theta: 2.0, amp: .05, freq: 5, seed, cut: faceCut(.42), col: fade ? fadeCol : full }), p: [0, .075, -.006] });
+      if (fade) parts.push({ g: shellGeo({ rx: .066, ry: .036, rz: .085, theta: Math.PI, amp: .24, freq: 6, seed: seed + 3, col: full, seg: 14 }), p: [0, .178, .014] });
+    } else if (style === 'long') {
+      parts.push({ g: shellGeo({ rx: .104, ry: .128, rz: .115, theta: 2.05, amp: .05, freq: 5, seed, cut: faceCut(.4), col: full }), p: [0, .075, -.006] });
+      const cg = new THREE.CylinderGeometry(.106, .074, .3, 20, 7, true, .5, Math.PI * 2 - 1.0), pa = cg.attributes.position, a = pa.array, n = pa.count, col = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) {
+        const x = a[i * 3], y = a[i * 3 + 1], z = a[i * 3 + 2], ang = Math.atan2(x, z), r = Math.hypot(x, z), ty = (y + .15) / .3;
+        const nr = r + .014 * (vn(ang * 9 + seed, y * 4, 1) - .5), rag = (1 - ty) * .05 * vn(ang * 7 + seed, 3, 5);
+        a[i * 3] = Math.sin(ang) * nr; a[i * 3 + 2] = Math.cos(ang) * nr; a[i * 3 + 1] = y - rag;
+        const k = (.72 + .5 * vn(ang * 18 + seed, y * 3, 2)) * (.7 + .5 * ty); col[i * 3] = H[0] * k; col[i * 3 + 1] = H[1] * k; col[i * 3 + 2] = H[2] * k;
+      }
+      cg.setAttribute('color', new THREE.BufferAttribute(col, 3)); cg.computeVertexNormals();
+      parts.push({ g: cg, p: [0, -.055, -.014] });
+    } else if (style === 'afro') {
+      parts.push({ g: shellGeo({ rx: .158, ry: .145, rz: .16, theta: 2.5, amp: .2, amp2: .1, freq: 7, seed, seg: 26, cut: (x, y, z) => (z > .3 && y < .3) || y < -.25, col: full }), p: [0, .1, -.018] });
+    } else {
+      parts.push({ g: shellGeo({ rx: .1, ry: .124, rz: .112, theta: 2.0, amp: .04, freq: 5, seed, cut: faceCut(.42), col: (x, y, z) => mixc(stub, stub, 0, 1) }), p: [0, .075, -.006] });
+      parts.push({ g: shellGeo({ rx: .022, ry: .075, rz: .125, theta: Math.PI, amp: .38, freq: 4, seed, col: full, seg: 14 }), p: [0, .16, -.006] });
+    }
+    return parts;
+  }
+  function setHair(hairG, style, hex, skinHex, seed) {
+    while (hairG.children.length) { const o = hairG.children.pop(); if (o.geometry && o.geometry.dispose) o.geometry.dispose(); }
+    try {
+      const h = C(hex), sk = C(skinHex);
+      for (const pt of hairParts(style, [h.r, h.g, h.b], [sk.r, sk.g, sk.b], seed)) {
+        const m = new THREE.Mesh(pt.g, hairMat()); m.position.set(pt.p[0], pt.p[1], pt.p[2]); hairG.add(m);
+      }
+    } catch (e) { /* keep the head bare rather than break the match */ }
+    hairG.scale.setScalar(TUNE.hairScale);
+  }
+  function pickLook(style, color) {
+    const st = style && style !== 'random' ? style : (() => { const q = rnd(); return q < .3 ? 'fade' : q < .55 ? 'crop' : q < .72 ? 'long' : q < .88 ? 'afro' : 'mohawk'; })();
+    let hex;
+    if (color && color !== 'random') hex = HAIR_COLORS[color];
+    else if (st === 'mohawk' && rnd() < .45) hex = ['#e5372f', '#2fe0c0', '#ffd24a', '#8f6bff'][(rnd() * 4) | 0];
+    else { const q = rnd(); hex = q < .34 ? HAIR_COLORS.black : q < .55 ? HAIR_COLORS.darkbrown : q < .72 ? HAIR_COLORS.brown : q < .82 ? HAIR_COLORS.chestnut : q < .92 ? HAIR_COLORS.blond : q < .96 ? HAIR_COLORS.ginger : HAIR_COLORS.platinum; }
+    return [st, hex];
+  }
+  function styleOne(p, style, color) {
+    if (!p.m || !p.m.hairG) return;
+    const [st, hex] = pickLook(style, color);
+    p.hairStyle = st; setHair(p.m.hairG, st, hex, p.m.skinHex, rnd() * 50);
+  }
+  function randomizeLooks() { for (const p of players) styleOne(p, LOOK.style, LOOK.color); }
+  function sweatTick(p, dt, sp) {
+    if (!p.m.skin) return;
+    const prog = clamp(clock / MATCH, 0, 1), tgt = clamp(prog * TUNE.sweatTime + (1 - p.stam) * TUNE.sweatFat + clamp(sp / 8.3, 0, 1) * .12, 0, 1);
+    p.sweat = (p.sweat || 0) + (tgt - (p.sweat || 0)) * Math.min(1, dt * TUNE.sweatSpeed);
+    if (Math.abs(p.sweat - (p._sw || 0)) > .003) {
+      p._sw = p.sweat; const sk = p.m.skin;
+      sk.roughness = lp(TUNE.skinR0, TUNE.skinR1, p.sweat); sk.clearcoat = Math.max(.001, p.sweat * TUNE.clearMax);
+    }
+  }
+  // spring-damper for secondary motion
+  function spr(p, key, target, dt, k, c) {
+    const q = p.sec[key] || (p.sec[key] = { x: target, v: 0 });
+    q.v += ((target - q.x) * k - q.v * c) * dt; q.x += q.v * dt; return q.x;
+  }
+  // ---- Lab panel ----
+  const LAB_SCHEMA = [
+    ['Hair', 'hairScale', 'Hair volume', .6, 1.5, .01], ['Hair', 'hairBump', 'Strand relief', 0, 2, .01], ['Hair', 'hairShine', 'Hair shine', 0, 1, .01],
+    ['Skin and cloth (PBR)', 'skinBump', 'Pore relief', 0, 2, .01], ['Skin and cloth (PBR)', 'fabricN', 'Fabric weave', 0, 3, .01], ['Skin and cloth (PBR)', 'clothRough', 'Cloth roughness', .3, 1, .01],
+    ['Sweat', 'skinR0', 'Dry roughness', .3, 1, .01], ['Sweat', 'skinR1', 'Sweaty roughness', .02, .6, .01], ['Sweat', 'clearMax', 'Max clearcoat', 0, 1, .01],
+    ['Sweat', 'sweatTime', 'Match time weight', 0, 1, .01], ['Sweat', 'sweatFat', 'Fatigue weight', 0, 1, .01], ['Sweat', 'sweatSpeed', 'Build-up speed', .02, 2, .01],
+    ['Motion', 'lean', 'Torso lean', 0, 2, .01], ['Motion', 'armSwing', 'Arm swing', 0, 2, .01], ['Motion', 'knee', 'Knee flex', 0, 2, .01], ['Motion', 'breath', 'Breathing', 0, 3, .01], ['Motion', 'spring', 'Secondary motion', .2, 2, .01]
+  ];
+  let labEl = null;
+  function buildLab() {
+    labEl = document.createElement('div'); labEl.className = 'lab'; labEl.hidden = true;
+    const opts = (arr) => arr.map((x) => '<option value="' + x + '">' + x + '</option>').join('');
+    let h = '<h4>Player Lab <button type="button" id="labX" aria-label="Close">&times;</button></h4><h5>Hairstyle</h5>'
+      + '<div class="row"><select id="labStyle"><option value="random">random</option>' + opts(HAIR_STYLES) + '</select><select id="labColor"><option value="random">random</option>' + opts(Object.keys(HAIR_COLORS)) + '</select></div>'
+      + '<div class="row"><select id="labScope"><option value="all">all players</option><option value="ctrl">selected player</option></select><button type="button" id="labApply" class="pri">Apply</button><button type="button" id="labNext">Next style</button></div>';
+    let grp = '';
+    for (const [g, k, lab, mn, mx, st] of LAB_SCHEMA) {
+      if (g !== grp) { grp = g; h += '<h5>' + g + '</h5>'; }
+      h += '<label>' + lab + '<input type="range" data-k="' + k + '" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + TUNE[k] + '"><b>' + (+TUNE[k]).toFixed(2) + '</b></label>';
+    }
+    h += '<div class="row"><button type="button" id="labReset">Reset values</button></div>';
+    labEl.innerHTML = h; document.body.appendChild(labEl);
+    labEl.querySelectorAll('input[type=range]').forEach((el) => el.addEventListener('input', () => { TUNE[el.dataset.k] = +el.value; el.nextElementSibling.textContent = (+el.value).toFixed(2); applyTune(); }));
+    const apply = (st, co) => { const sc = $('#labScope').value; if (sc === 'ctrl') { if (ctrl) styleOne(ctrl, st, co); } else { LOOK.style = st; LOOK.color = co; randomizeLooks(); } };
+    $('#labApply').addEventListener('click', () => apply($('#labStyle').value, $('#labColor').value));
+    $('#labNext').addEventListener('click', () => { const sel = $('#labStyle'), i = (HAIR_STYLES.indexOf(sel.value) + 1) % HAIR_STYLES.length; sel.value = HAIR_STYLES[i]; apply(sel.value, $('#labColor').value); });
+    $('#labReset').addEventListener('click', () => { Object.assign(TUNE, TUNE_DEF); labEl.querySelectorAll('input[type=range]').forEach((el) => { el.value = TUNE[el.dataset.k]; el.nextElementSibling.textContent = (+el.value).toFixed(2); }); applyTune(); });
+    $('#labX').addEventListener('click', () => { labEl.hidden = true; });
+    labEl.addEventListener('keydown', (e) => e.stopPropagation());
+  }
+  function toggleLab(on) { if (!labEl) buildLab(); labEl.hidden = on == null ? !labEl.hidden : !on; }
+
   function buildPlayer(kitKey, role, num, name, k) {
     const kit = KITS[kitKey], gk = role === 'GK', ref = role === 'REF';
     const skin = SKINS[(k * 3 + 1) % SKINS.length], hairC = HAIRS[(k * 5 + 2) % HAIRS.length];
     const M = (c, r, m) => new THREE.MeshStandardMaterial({ color: C(c), roughness: r == null ? .78 : r, metalness: m || 0 });
-    const jerseyMat = new THREE.MeshStandardMaterial({ map: kitTex(kitKey), roughness: .82 });
-    const sleeveMat = M(kit.base), trimMat = M(kit.trim), skinMat = M(skin, .6), hairMat = M(hairC, .9);
-    const shortsMat = M(kit.shorts, .85), sockMat = M(kit.socks, .88);
+    const weave = texWeave(), fabric = (c, rr) => new THREE.MeshPhysicalMaterial({ color: C(c), roughness: rr, metalness: 0, normalMap: weave, normalScale: new THREE.Vector2(TUNE.fabricN, TUNE.fabricN) });
+    const jerseyMat = new THREE.MeshPhysicalMaterial({ map: kitTex(kitKey), roughness: TUNE.clothRough, metalness: 0, normalMap: weave, normalScale: new THREE.Vector2(TUNE.fabricN, TUNE.fabricN) });
+    const sleeveMat = fabric(kit.base, .85), trimMat = M(kit.trim);
+    const skinMat = new THREE.MeshPhysicalMaterial({ color: C(skin), roughness: TUNE.skinR0, metalness: 0, bumpMap: texPores(), bumpScale: TUNE.skinBump, clearcoat: .001, clearcoatRoughness: .22 });
+    SKIN_MATS.push(skinMat);
+    const hairMat = M(hairC, .9);
+    const shortsMat = fabric(kit.shorts, .88), sockMat = M(kit.socks, .88);
+    CLOTH_MATS.push({ jersey: jerseyMat, shorts: shortsMat, sleeve: sleeveMat });
     const BOOTS = ['#15181f', '#f2f4f8', '#ff7a1a', '#2fe0c0', '#ffd24a', '#e5484d'];
     const bootC = BOOTS[(k * 7 + 3) % 6], accC = BOOTS[(k * 5 + 1) % 6];
     const bootMat = M(ref ? '#111111' : bootC, .4, .18), soleMat = M('#0d0f13', .6), accMat = M(accC, .5), gloveMat = M('#d9ff3b', .7);
@@ -994,18 +1211,15 @@
     const headG = new THREE.Group(); headG.position.y = .72; torso.add(headG);
     const head = ell(.093, .118, .104, skinMat, 14, 10); head.position.y = .07; headG.add(head);
     const jaw = ell(.062, .05, .07, skinMat, 10, 6); jaw.position.set(0, -.002, .028); headG.add(jaw);
-    const hs = k % 5;
-    if (hs !== 3) {
-      const hair = ell(.099, hs === 1 ? .06 : .082, .109, hairMat, 14, 7); hair.position.set(0, hs === 1 ? .135 : .124, -.012); headG.add(hair);
-      if (hs === 2 || hs === 4) { const back = ell(.09, .075, .06, hairMat, 10, 6); back.position.set(0, .06, -.07); headG.add(back); }
-    }
+    const hairG = new THREE.Group(); headG.add(hairG);
+    { const [hst, hhx] = pickLook(ref ? 'crop' : null, ref ? HAIR_COLORS.black : null); setHair(hairG, hst, hhx, skin, k * 7.3); }
     for (const sx of [-1, 1]) {
       const ear = ell(.018, .028, .014, skinMat, 6, 5); ear.position.set(sx * .094, .07, 0); headG.add(ear);
       const eye = ell(.011, .009, .008, eyeMat, 6, 5); eye.position.set(sx * .036, .085, .098); headG.add(eye);
     }
     const nose = ell(.014, .018, .02, skinMat, 6, 5); nose.position.set(0, .06, .106); headG.add(nose);
     const mouth = ell(.022, .004, .007, lipMat, 6, 4); mouth.position.set(0, .018, .1); headG.add(mouth);
-    if (k % 4 === 1 && hs !== 3) { const st = ell(.088, .05, .09, hairMat, 10, 6); st.position.set(0, .0, .018); st.material = st.material.clone(); st.material.transparent = true; st.material.opacity = .32; headG.add(st); }
+    if (k % 4 === 1) { const st = ell(.088, .05, .09, hairMat, 10, 6); st.position.set(0, .0, .018); st.material = st.material.clone(); st.material.transparent = true; st.material.opacity = .32; headG.add(st); }
     const mkArm = (x, left) => {
       const sh = new THREE.Group(); sh.position.set(x, .5, 0); torso.add(sh);
       sh.add(ell(.062, .062, .062, sleeveMat, 10, 7));
@@ -1022,7 +1236,7 @@
     nm.position.set(0, .34, -.158); nm.rotation.y = Math.PI; torso.add(nm);
     g.traverse((o) => { if (o.isMesh && o !== nm) o.castShadow = true; });
     g.scale.setScalar(ref ? 1 : (gk ? 1.03 : .94 + (k % 6) * .018));
-    return { g, nm, mats: { jersey: jerseyMat, sleeve: sleeveMat, trim: trimMat, shorts: shortsMat, sock: sockMat }, body, pelvis, torso, headG, thL: LL.th, knL: LL.kn, thR: LR.th, knR: LR.kn, shL: AL.sh, elL: AL.el, shR: AR.sh, elR: AR.el };
+    return { g, nm, mats: { jersey: jerseyMat, sleeve: sleeveMat, trim: trimMat, shorts: shortsMat, sock: sockMat }, body, pelvis, torso, headG, thL: LL.th, knL: LL.kn, thR: LR.th, knR: LR.kn, shL: AL.sh, elL: AL.el, shR: AR.sh, elR: AR.el, skin: skinMat, hairG, skinHex: skin, tsx: torso.scale.x, tsz: torso.scale.z };
   }
 
   function buildScene() {
@@ -1901,6 +2115,8 @@
     addMin = [0, 0, 0]; addSet = [false, false, false]; stopMin = [0, 0]; subsLeft = [3, 3]; subSwept = false;
     foulsN = [0, 0]; yellowN = [0, 0]; redN = [0, 0]; offsN = [0, 0]; injN = [0, 0]; offs = null;
     $('#feed').innerHTML = '';
+    for (const p of players) { p.sweat = 0; p._sw = 0; p.bph = 0; }
+    randomizeLooks();
     if (oc) {
       configTeam(0, { name: 'Project Champion', code: 'PCH', kit: { base: KITS.home.base, trim: KITS.home.trim, shorts: KITS.home.shorts, socks: KITS.home.socks, num: KITS.home.num, pat: 'plain' }, form: '4-4-2', names: NAMES[0], st: null });
       configTeam(1, { name: oc.name, code: oc.code, kit: oc.kit || KIT_AWAY, form: '4-4-2', names: NAMES[1], st: null });
@@ -2261,15 +2477,16 @@
     const cycle = 1.9 + 1.4 * amp, swing = clamp(cycle / 5.3, .3, .72) * mv;
     o.thL = s * swing; o.thR = -s * swing;
     const kfl = (cc) => (.25 + 1.15 * amp) * Math.pow(Math.max(0, -cc), .8) + (.08 + .2 * amp) * Math.max(0, cc);
-    o.knL = kfl(c) * mv + .06 * (1 - mv); o.knR = kfl(-c) * mv + .06 * (1 - mv);
-    const armAmp = (.25 + .7 * amp) * mv;
+    const brake = clamp(-p.accel * .012, 0, .35) * TUNE.knee * mv;
+    o.knL = kfl(c) * mv * TUNE.knee + .06 * (1 - mv) + brake; o.knR = kfl(-c) * mv * TUNE.knee + .06 * (1 - mv) + brake;
+    const armAmp = (.25 + .7 * amp) * mv * TUNE.armSwing;
     o.shL = -s * armAmp; o.shR = s * armAmp;
     const elb = (.35 + .85 * amp) * mv + .15 * (1 - mv);
     o.elL = -elb - .3 * Math.max(0, -o.shL); o.elR = -elb - .3 * Math.max(0, -o.shR);
     o.zL = -(.07 + .05 * amp); o.zR = .07 + .05 * amp;
-    o.lean = .05 + .26 * amp * mv + clamp(p.accel * .012, -.22, .28);
+    o.lean = (.05 + .26 * amp * mv + clamp(p.accel * .012, -.22, .28)) * TUNE.lean;
     o.twist = s * (.1 + .14 * amp) * mv; o.pelvY = -s * (.06 + .09 * amp) * mv;
-    o.roll = c * amp * .05 * mv - clamp(p.angVel * .045 * Math.min(1, sp / 6), -.3, .3);
+    o.roll = c * amp * .05 * mv - clamp(p.angVel * .045 * Math.min(1, sp / 6), -.3, .3) * TUNE.lean;
     o.pelvZ = c * (.03 + .05 * amp) * mv + Math.sin(ts / 1500 + p.idx) * .025 * (1 - mv);
     const stanceReach = c > 0 ? reach(o.thL, o.knL) : reach(o.thR, o.knR);
     const ikS = clamp(stanceReach - .88, -.14, .02);
@@ -2308,6 +2525,7 @@
     if (jump) { o.by = j; o.ikw = 0; o.knL = o.knR = .2 + j * 2; }
     return o;
   }
+  const ref0 = (p) => p.team === 2;
   function animatePlayers(dt, ts) {
     const list = REF ? players.concat([REF]) : players;
     for (const p of list) {
@@ -2362,6 +2580,15 @@
       if (wCel > .003) blendInto(pose, ovCelebrate(p, ts, sp), wCel);
       if (wTRel > .003) blendInto(pose, ovThrowRel(p), wTRel);
 
+      const free = clamp(1 - (wGkr + wCarry + wTHold + wKick + wTackle + wStumble + wSlide + wDive + wCel + wTRel), 0, 1);
+      if (free > .03 && dt > 0) {
+        if (!p.sec) p.sec = {};
+        const kk = 120 * TUNE.spring, cc = 13;
+        const L = spr(p, 'lean', pose.lean, dt, kk, cc), R = spr(p, 'roll', pose.roll, dt, kk, cc), T = spr(p, 'twist', pose.twist, dt, kk, cc), A = spr(p, 'shL', pose.shL, dt, kk * .7, 9), B = spr(p, 'shR', pose.shR, dt, kk * .7, 9), Hx = spr(p, 'headX', pose.headX, dt, kk * .5, 8);
+        pose.lean += (L - pose.lean) * free; pose.roll += (R - pose.roll) * free; pose.twist += (T - pose.twist) * free;
+        pose.shL += (A - pose.shL) * free; pose.shR += (B - pose.shR) * free; pose.headX += (Hx - pose.headX) * free;
+      } else p.sec = null;
+      if (!ref0(p)) sweatTick(p, dt, sp);
       const ik = clamp(Math.max(reach(pose.thL, pose.knL), reach(pose.thR, pose.knR)) - .88, -.25, .02);
       const by = pose.by + pose.ikw * ik;
       m.g.rotation.set(0, p.ang, 0);
@@ -2374,7 +2601,13 @@
       m.pelvis.rotation.set(0, pose.pelvY, pose.pelvZ);
       m.headG.rotation.set(pose.headX - pose.lean * .5, pose.headY, -pose.roll * .6);
       m.body.position.y = by;
-      m.torso.scale.y = 1 + (p.mv < .2 ? Math.sin(ts / 650 + p.idx) * .012 : 0);
+      {
+        const idle = 1 - clamp(p.mv * 1.4, 0, 1), fr = .28 + (1 - p.stam) * .55 + (p.sweat || 0) * .15;
+        p.bph = (p.bph || 0) + dt * 6.283 * fr * (1 + (1 - idle) * 1.6);
+        const br = Math.sin(p.bph + p.idx) * ((.011 + (1 - p.stam) * .016) * (.35 + .65 * idle + (1 - p.stam) * .4)) * TUNE.breath;
+        m.torso.scale.set((m.tsx || 1) * (1 + br * .45), 1 + br, (m.tsz || 1) * (1 + br * .7));
+        m.headG.rotation.x += br * 1.1; m.shL.rotation.z += br * 1.5; m.shR.rotation.z -= br * 1.5;
+      }
       if (p.blob) p.blob.position.set(p.x, .02, p.z);
     }
   }
@@ -2489,6 +2722,7 @@
   addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
     audio();
+    if (k === 'f2') { e.preventDefault(); toggleLab(); return; }
     if (k === 'm' && !e.repeat) { setMuted(!muted); return; }
     if (current === 'menu') {
       if (k === 'arrowup') { e.preventDefault(); setLevel(levelIdx + 1); }
@@ -2552,6 +2786,7 @@
   $('#play').addEventListener('click', () => { audio(); renderTeams(); show('teams'); });
   $('#back').addEventListener('click', () => { renderTeams(); show('teams'); });
   $('#tBack').addEventListener('click', () => show('title'));
+  $('#labBtn').addEventListener('click', () => toggleLab(true));
   $('#tNext').addEventListener('click', () => { try { localStorage.setItem('pc6-team', JSON.stringify(sel)); } catch (e) {} renderMenu(); show('menu'); });
   $('#kick').addEventListener('click', () => { matchCtx = null; startMatch(); });
   $('#again').addEventListener('click', () => { if (matchCtx && matchCtx.career) { renderCareer(); show('career'); } else startMatch(); });
