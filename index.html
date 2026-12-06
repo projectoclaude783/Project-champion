@@ -9,224 +9,250 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
 <style>
-  /* Layout: broadcast-style navy shell. Title is a split (copy left, crest right); the match is a 3D pitch with a scorebug, radar and power bar laid over it. */
+  /* Project Champion 1.0.5 — matchday broadcast look: graphite surfaces, one gold accent, square corners, upright condensed type. */
   :root {
-    --bg: #070d1f;
-    --panel: #0f1a38;
-    --panel-2: #16264d;
-    --line: #2a3d6d;
-    --gold: #e3b341;
-    --gold-hi: #ffd978;
-    --ink: #eef2fb;
-    --muted: #93a3c7;
-    --red: #e5484d;
-    --display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+    --bg: #0b0e13; --s1: #11161d; --s2: #171d26; --s3: #1f2733; --line: #2a3342; --line-2: #3a4558;
+    --ink: #eef1f6; --muted: #8d98ab; --accent: #f2c14e; --accent-ink: #19130a; --green: #2fb36d; --red: #d9534f;
+    --display: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
     --body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body {
-    background: var(--bg);
-    background-image: radial-gradient(900px 420px at 85% -5%, rgba(40, 70, 150, .35), transparent 70%);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 16px;
-    line-height: 1.5;
-    padding-block: 16px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-    min-height: 100vh;
+    background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45;
+    padding-block: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); min-height: 100vh;
   }
-  .wrap { max-width: 1180px; margin: 0 auto; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-bottom: 44px; }
+  #rExtra { margin: -.2rem 0 1.1rem; }
   .view { min-width: 0; }
-  h1, h2 { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; margin: 0; line-height: .92; text-wrap: balance; }
-  .eyebrow { font-family: var(--display); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .95rem; color: var(--gold); margin: 0 0 .5rem; }
-  .emblem { display: block; }
+  h1, h2, h3 { font-family: var(--display); text-transform: uppercase; margin: 0; font-weight: 700; letter-spacing: .02em; }
+  .eyebrow { font-family: var(--display); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; font-size: .9rem; color: var(--muted); margin: 0 0 .4rem; }
+  .muted { color: var(--muted); margin: .35rem 0; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .btn {
-    font-family: var(--display); font-weight: 700; font-style: italic; text-transform: uppercase; letter-spacing: .06em;
-    font-size: 1.25rem; padding: .7rem 1.6rem; border-radius: 4px; cursor: pointer; border: 1px solid var(--line);
-    background: var(--panel-2); color: var(--ink); transition: transform .12s, background .12s, box-shadow .12s;
-  }
-  .btn:hover { background: #1d3262; }
+  .btn { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: 1.1rem; padding: .62rem 1.4rem; border-radius: 2px; cursor: pointer; border: 1px solid var(--line-2); background: transparent; color: var(--ink); transition: background .12s, border-color .12s; }
+  .btn:hover { background: var(--s3); border-color: var(--muted); }
   .btn:active { transform: translateY(1px); }
-  .btn.primary { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1a1405; border-color: var(--gold-hi); }
-  .btn.primary:hover { box-shadow: 0 0 24px rgba(227, 179, 65, .35); background: linear-gradient(180deg, #ffe39a, var(--gold)); }
-  .btn.ghost { background: transparent; }
-  .btn.sm { font-size: 1rem; padding: .35rem .9rem; }
-  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
-
-  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 2rem; align-items: center; padding-block: 2.5rem; }
-  .hero h1 { font-size: clamp(3.4rem, 10vw, 7rem); letter-spacing: -.01em; }
-  .hero h1 span { color: var(--gold); }
-  .lede { max-width: 34rem; color: #c6d1ea; font-size: 1.1rem; margin: 1.2rem 0 1.6rem; }
-  .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
-  .hero-emblem { width: min(100%, 300px); justify-self: center; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .55)); }
-  .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem 1.25rem; margin: 2.2rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { background: #f7cf72; border-color: #f7cf72; }
+  .btn.ghost { border-color: transparent; color: var(--muted); }
+  .btn.ghost:hover { color: var(--ink); background: var(--s2); }
+  .btn.sm { font-size: .95rem; padding: .35rem .8rem; }
+  kbd { font-family: var(--body); font-weight: 600; font-size: .78rem; background: var(--s3); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 3px; padding: .02rem .38rem; color: var(--ink); }
+  .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .8rem 1.4rem; margin: 0; }
   .keys div { min-width: 0; }
-  .keys dt { font-family: var(--display); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: .85rem; color: var(--muted); }
-  .keys dd { margin: .15rem 0 0; font-size: .95rem; }
-  kbd { font-family: var(--body); font-weight: 600; font-size: .8rem; background: var(--panel-2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: .05rem .4rem; }
+  .keys dt { font-family: var(--display); text-transform: uppercase; letter-spacing: .12em; font-weight: 600; font-size: .8rem; color: var(--muted); }
+  .keys dd { margin: .15rem 0 0; font-size: .92rem; }
 
-  .panel {
-    max-width: 520px; margin: 2rem auto; background: linear-gradient(180deg, rgba(22, 38, 77, .92), rgba(11, 20, 44, .96));
-    border: 1.5px solid var(--gold); border-radius: 10px; padding: 1.4rem; box-shadow: 0 24px 60px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 217, 120, .08);
-  }
-  .panel-head { display: flex; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: .75rem; }
-  .panel-head .emblem { width: 44px; flex: none; }
-  .panel-head h2 { font-size: 2rem; }
-  .levels { display: grid; gap: 2px; }
-  .lvl {
-    display: grid; grid-template-columns: 1.6rem 1fr auto; align-items: center; gap: .6rem; text-align: left; width: 100%;
-    background: rgba(255, 255, 255, .03); color: var(--ink); border: 1px solid transparent; border-radius: 4px; padding: .65rem .8rem;
-    font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: .03em; cursor: pointer;
-  }
-  .lvl:hover { background: rgba(255, 255, 255, .07); }
-  .lvl .tick { color: transparent; font-family: var(--body); font-size: 1.1rem; }
-  .lvl[aria-checked="true"] { background: linear-gradient(90deg, rgba(227, 179, 65, .28), rgba(227, 179, 65, .06)); border-color: var(--gold); box-shadow: 0 0 18px rgba(227, 179, 65, .25); }
-  .lvl[aria-checked="true"] .tick { color: var(--gold-hi); }
+  /* ---- Title ---- */
+  .hero { position: relative; min-height: min(78vh, 600px); display: grid; align-content: center; padding-block: 2rem; overflow: hidden; }
+  .hero-art { position: absolute; right: -4%; top: 50%; width: min(62vw, 620px); transform: translateY(-50%); color: var(--line); opacity: .8; pointer-events: none; }
+  .hero-copy { position: relative; max-width: 460px; }
+  .brand { display: flex; align-items: center; gap: .8rem; margin-bottom: 2.2rem; }
+  .brand svg { width: 44px; height: auto; flex: none; }
+  .brand img { width: 44px; height: auto; flex: none; }
+  .brand span { font-family: var(--display); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; font-size: .95rem; color: var(--muted); }
+  .hero h1 { font-size: clamp(3.6rem, 11vw, 6.6rem); line-height: .86; letter-spacing: 0; }
+  .hero h1 em { display: block; font-style: normal; color: var(--accent); }
+  .hero .rule { width: 72px; height: 4px; background: var(--accent); margin: 1.4rem 0 1.2rem; }
+  .menulist { list-style: none; margin: 1.4rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .menulist button { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; background: transparent; color: var(--ink); border: 0; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; padding: .85rem 1rem; cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 1.55rem; letter-spacing: .08em; text-transform: uppercase; }
+  .menulist button small { font-family: var(--body); text-transform: none; letter-spacing: 0; font-weight: 400; font-size: .85rem; color: var(--muted); }
+  .menulist button:hover, .menulist button:focus-visible { background: var(--s2); border-left-color: var(--accent); outline: none; }
+  .menulist button:hover small { color: var(--ink); }
+  .how { margin-top: 1.2rem; color: var(--muted); }
+  .how summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; font-size: .85rem; width: max-content; }
+  .how summary:hover { color: var(--ink); }
+  .how .keys { margin-top: 1rem; }
+
+  /* ---- Panels (menu / result) ---- */
+  .panel { max-width: 520px; margin: 2rem auto; background: var(--s1); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 2px; padding: 1.4rem; }
+  .panel-head { display: flex; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: .6rem; }
+  .panel-head svg { width: 34px; flex: none; }
+  .panel-head h2 { font-size: 1.9rem; }
+  .levels { display: grid; }
+  .lvl { display: grid; grid-template-columns: 1.2rem 1fr auto; align-items: center; gap: .6rem; text-align: left; width: 100%; background: transparent; color: var(--ink); border: 0; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; padding: .7rem .8rem; font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .lvl:hover { background: var(--s2); }
+  .lvl .tick { color: transparent; font-family: var(--body); font-size: 1rem; }
+  .lvl[aria-checked="true"] { background: var(--s2); border-left-color: var(--accent); }
+  .lvl[aria-checked="true"] .tick { color: var(--accent); }
   .pips { display: flex; gap: 3px; }
-  .pips i { width: 8px; height: 14px; border-radius: 1px; background: #2b3c68; transform: skewX(-14deg); }
-  .pips i.on { background: var(--gold); }
-  .note { color: var(--muted); font-size: .95rem; margin: .9rem 0 0; min-height: 1.5em; }
-  .lenrow { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
-  .lenrow > span { font-family: var(--display); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .9rem; color: var(--muted); margin-right: .3rem; }
-  .chip { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: .04em; padding: .25rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
-  .chip[aria-checked="true"] { background: var(--gold); border-color: var(--gold-hi); color: #1a1405; }
-  .panel-foot { display: flex; gap: .75rem; justify-content: space-between; margin-top: 1.2rem; flex-wrap: wrap; }
+  .pips i { width: 6px; height: 14px; background: var(--s3); }
+  .pips i.on { background: var(--accent); }
+  .note { color: var(--muted); font-size: .95rem; margin: .8rem 0 0; min-height: 1.4em; }
+  .lenrow { display: flex; align-items: center; gap: .4rem; margin-top: 1rem; flex-wrap: wrap; }
+  .lenrow > span { font-family: var(--display); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .85rem; color: var(--muted); margin-right: .5rem; }
+  .chip { font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: .06em; padding: .2rem .8rem; border-radius: 2px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; }
+  .chip[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .panel-foot { display: flex; gap: .6rem; justify-content: space-between; margin-top: 1.4rem; flex-wrap: wrap; }
   .panel-foot .btn { flex: 1 1 140px; }
 
-  .result h2 { font-size: 3rem; margin-bottom: .5rem; }
-  .final { display: flex; align-items: baseline; gap: .8rem; font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; margin: .3rem 0 1rem; }
-  .final span { font-size: 1.4rem; color: var(--muted); }
-  .final b { font-size: 4.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
-  .final i { font-size: 2.5rem; color: var(--gold); }
-  .stats { display: grid; gap: .4rem; margin: 0; padding: .8rem 0 0; border-top: 1px solid var(--line); }
-  .stats div { display: flex; justify-content: space-between; gap: 1rem; font-variant-numeric: tabular-nums; }
-  .stats dt { color: var(--muted); }
-  .stats dd { margin: 0; font-weight: 600; }
+  .result h2 { font-size: 2.6rem; margin-bottom: .8rem; }
+  .final { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; background: var(--s2); border: 1px solid var(--line); padding: 1rem; margin-bottom: 1rem; }
+  .final > span { font-family: var(--display); font-weight: 700; font-size: 1.6rem; letter-spacing: .08em; }
+  .final > span:first-child { text-align: right; } .final > span:last-child { text-align: left; }
+  .final .sc { display: flex; align-items: center; gap: .7rem; font-family: var(--display); font-weight: 700; font-size: 4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .final .sc i { font-style: normal; color: var(--muted); font-size: 2rem; }
+  .bars { display: grid; gap: .9rem; margin: 0; }
+  .bar .lab { display: flex; justify-content: space-between; font-family: var(--display); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: .9rem; color: var(--muted); }
+  .bar .lab b { color: var(--ink); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .bar .track { display: flex; height: 6px; margin-top: .25rem; background: var(--s3); }
+  .bar .track i { display: block; height: 100%; background: var(--accent); }
+  .bar .track i + i { background: var(--line-2); }
 
-  /* Match */
-  .stage { position: relative; width: 100%; height: clamp(320px, min(80vh, 56.25vw), 760px); border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #0b1328; touch-action: none; }
+  /* ---- Career ---- */
+  .car-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; padding: 1rem 0 1.1rem; border-bottom: 1px solid var(--line); margin-bottom: 1.2rem; }
+  .car-head h2 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: .95; }
+  .car-meta { display: flex; gap: 1.6rem; }
+  .car-meta span { font-family: var(--display); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; color: var(--muted); display: grid; }
+  .car-meta b { font-size: 1.7rem; color: var(--ink); letter-spacing: .02em; line-height: 1.1; }
+  .car-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr); gap: 1.2rem; align-items: start; }
+  .card { background: var(--s1); border: 1px solid var(--line); border-radius: 2px; padding: 1.1rem 1.2rem; min-width: 0; margin-bottom: 1.2rem; }
+  .car-grid .card { margin-bottom: 0; }
+  .card h3 { margin: 0 0 .8rem; font-size: 1rem; letter-spacing: .18em; color: var(--muted); font-weight: 600; }
+  .fixture { border-top: 3px solid var(--accent); }
+  .fixture .big { font-size: 2.4rem; line-height: 1; margin: .2rem 0 .6rem; }
+  .fixture .btn { margin-top: .9rem; width: 100%; }
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: .6rem; align-items: center; margin: 1rem 0; }
+  .vs > b { font-family: var(--display); font-weight: 600; color: var(--muted); letter-spacing: .12em; }
+  .vs .side { display: grid; justify-items: center; gap: .5rem; text-align: center; font-family: var(--display); font-weight: 700; font-size: 1.15rem; line-height: 1.05; text-transform: uppercase; letter-spacing: .04em; }
+  .shirt { width: 54px; height: 54px; display: block; }
+  .diff { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .95rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .7rem; }
+  .diff b { color: var(--ink); font-weight: 600; }
+  .dot { display: inline-block; width: 10px; height: 10px; flex: none; margin-right: .55rem; vertical-align: 0; }
+  .tablewrap { overflow-x: auto; }
+  .lt { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .lt th { font-family: var(--display); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; text-align: center; padding: .25rem .4rem .5rem; border-bottom: 1px solid var(--line-2); }
+  .lt td { text-align: center; padding: .5rem .4rem; border-bottom: 1px solid var(--line); font-size: .95rem; }
+  .lt .nm { text-align: left; white-space: nowrap; font-weight: 500; }
+  .lt th.nm { text-align: left; }
+  .lt td:first-child { color: var(--muted); width: 2rem; }
+  .lt td b { font-family: var(--display); font-size: 1.15rem; }
+  .lt tr.me td { background: var(--s2); }
+  .lt tr.me td:first-child { box-shadow: inset 3px 0 var(--accent); color: var(--accent); }
+  .lt tr.me .nm { font-weight: 700; }
+  .res { list-style: none; margin: 0; padding: 0; }
+  .res li { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: .8rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  .res li:last-child { border-bottom: 0; }
+  .res li.muted { display: block; }
+  .res .when { font-family: var(--display); font-weight: 600; letter-spacing: .08em; color: var(--muted); font-size: .9rem; }
+  .res .sc { font-family: var(--display); font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+  .res li.next { background: var(--s2); margin: 0 -.5rem; padding-inline: .5rem; }
+  .res li.todo { color: var(--muted); }
+  .badge { min-width: 1.5rem; height: 1.5rem; padding: 0 .3rem; display: inline-grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: .9rem; color: #0b0e13; }
+  .badge.w { background: var(--green); } .badge.d { background: #b8c0cf; } .badge.l { background: var(--red); color: #fff; }
+  .car-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-bottom: 2rem; }
+
+  /* ---- Match ---- */
+  .stage { position: relative; width: 100%; height: clamp(320px, min(80vh, 56.25vw), 760px); border-radius: 2px; overflow: hidden; border: 1px solid var(--line); background: #0b1328; touch-action: none; }
   #gl { position: absolute; inset: 0; }
   #gl canvas { display: block; }
   .hud { position: absolute; pointer-events: none; }
-  .bug { top: 10px; left: 10px; display: flex; align-items: stretch; font-family: var(--display); font-weight: 800; font-style: italic; background: rgba(11, 20, 44, .86); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-  .bug .tm { padding: .15rem .6rem; font-size: 1.15rem; letter-spacing: .05em; display: flex; align-items: center; }
-  .bug .tm.a { background: var(--gold); color: #1a1405; }
-  .bug .tm.b { background: var(--red); color: #fff; }
-  .bug b { padding: .15rem .6rem; font-size: 1.5rem; font-variant-numeric: tabular-nums; display: flex; align-items: center; }
-  .bug .clk { padding: .15rem .7rem; font-size: 1.1rem; font-style: normal; color: var(--gold-hi); display: flex; align-items: center; font-variant-numeric: tabular-nums; border-left: 1px solid var(--line); }
-  .posbar-unused { top: 46px; left: 10px; width: 190px; height: 4px; background: var(--red); border-radius: 2px; overflow: hidden; }
-  .posbar i { display: block; height: 100%; width: 50%; background: var(--gold); }
-  .lvltag { top: 56px; left: 10px; font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; color: var(--muted); }
-  #radar { bottom: 10px; left: 10px; width: min(190px, 30%); aspect-ratio: 3 / 2; border: 1px solid var(--line); border-radius: 4px; background: rgba(11, 20, 44, .6); }
-  .power { bottom: 14px; left: 50%; width: min(260px, 40%); height: 10px; transform: translateX(-50%); background: rgba(11, 20, 44, .75); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; opacity: 0; transition: opacity .1s; }
+  .bug { top: 12px; left: 12px; display: flex; align-items: stretch; height: 34px; font-family: var(--display); font-weight: 700; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+  .bug .tm { --c: var(--accent); display: flex; align-items: center; padding: 0 .7rem; background: rgba(11, 14, 19, .94); font-size: 1.15rem; letter-spacing: .08em; color: var(--ink); }
+  .bug .tm.a { border-left: 5px solid var(--c); }
+  .bug .tm.b { border-right: 5px solid var(--c); --c: #d9534f; }
+  .bug b { display: flex; align-items: center; justify-content: center; min-width: 2rem; padding: 0 .4rem; background: #eef1f6; color: #0b0e13; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+  .bug b + b { border-left: 1px solid #c3cad6; }
+  .bug .time { display: flex; align-items: center; gap: .5rem; padding: 0 .75rem; margin-left: 6px; background: rgba(11, 14, 19, .94); }
+  .bug .clk { font-size: 1.3rem; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--ink); min-width: 3.1rem; }
+  .bug .per { font-size: .72rem; letter-spacing: .16em; color: var(--accent); text-transform: uppercase; }
+  #radar { bottom: 12px; left: 12px; width: min(150px, 24%); aspect-ratio: 3 / 2; border: 1px solid rgba(255, 255, 255, .14); background: rgba(11, 14, 19, .45); opacity: .7; }
+  .power { bottom: 16px; left: 50%; width: min(220px, 36%); height: 6px; transform: translateX(-50%); background: rgba(11, 14, 19, .8); overflow: hidden; opacity: 0; transition: opacity .1s; }
   .power.on { opacity: 1; }
-  .power i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #ff6b57); }
-  .stam { bottom: 32px; left: 50%; width: min(260px, 40%); height: 5px; transform: translateX(-50%); background: rgba(11, 20, 44, .75); border-radius: 2px; overflow: hidden; }
-  .stam i { display: block; height: 100%; width: 100%; background: #4cc3a0; }
-  .banner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; pointer-events: none; background: radial-gradient(ellipse at center, rgba(7, 13, 31, .6), rgba(7, 13, 31, 0) 70%); }
-  .banner b { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: clamp(2.2rem, 8vw, 5.5rem); line-height: 1; color: var(--gold-hi); text-shadow: 0 4px 24px rgba(0, 0, 0, .6); }
-  .banner span { font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: clamp(1rem, 3vw, 1.6rem); }
-  .banner.small b { font-size: clamp(1.6rem, 5vw, 3rem); }
+  .power i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .stam { bottom: 30px; left: 50%; width: min(220px, 36%); height: 3px; transform: translateX(-50%); background: rgba(11, 14, 19, .7); overflow: hidden; transition: opacity .4s; opacity: 0; }
+  .stam i { display: block; height: 100%; width: 100%; background: #6fd3a8; }
+  .banner { position: absolute; left: 50%; bottom: 17%; transform: translateX(-50%); display: flex; flex-direction: column; gap: .05rem; min-width: min(300px, 86%); padding: .55rem 1.3rem .6rem; background: rgba(11, 14, 19, .94); border-left: 6px solid var(--tc, var(--accent)); pointer-events: none; box-shadow: 0 6px 24px rgba(0, 0, 0, .4); }
+  .banner b { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1; }
+  .banner span { font-family: var(--display); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; font-size: clamp(.85rem, 2.4vw, 1.05rem); color: var(--muted); }
+  .banner.goal { bottom: 50%; transform: translate(-50%, 50%); padding: 1rem 2.2rem 1.1rem; }
+  .banner.goal b { font-size: clamp(2.8rem, 9vw, 5rem); color: var(--accent); }
+  .banner.small { padding: .4rem 1rem; } .banner.small b { font-size: clamp(1.3rem, 4vw, 1.9rem); }
   .loaderr { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 2rem; text-align: center; color: var(--muted); }
-  .tag { position: absolute; left: 0; top: 0; pointer-events: none; font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; background: rgba(11, 20, 44, .88); border: 1px solid var(--gold); border-radius: 3px; padding: .02rem .5rem; font-size: .95rem; letter-spacing: .04em; white-space: nowrap; will-change: transform; z-index: 2; }
-  .tag::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--gold); border-bottom: 0; }
-  .tag b { color: var(--gold-hi); margin-right: .4rem; }
-  .wm { position: absolute; right: 12px; bottom: 10px; display: flex; align-items: center; gap: .5rem; font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: .2em; font-size: .9rem; color: rgba(238, 242, 251, .5); text-shadow: 0 1px 6px rgba(0, 0, 0, .6); pointer-events: none; user-select: none; z-index: 3; }
-  .wm b { font-style: normal; letter-spacing: .08em; color: rgba(255, 217, 120, .75); border: 1px solid rgba(255, 217, 120, .5); border-radius: 3px; padding: 0 .4rem; font-size: .85rem; }
-  .mutebtn { position: fixed; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); z-index: 30; width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: rgba(11, 20, 44, .75); color: var(--gold-hi); cursor: pointer; }
-  .mutebtn:hover { border-color: var(--gold); }
+  .tag { position: absolute; left: 0; top: 0; pointer-events: none; font-family: var(--display); font-weight: 700; text-transform: uppercase; background: rgba(11, 14, 19, .9); border-bottom: 2px solid var(--accent); padding: 0 .45rem; font-size: .9rem; letter-spacing: .06em; white-space: nowrap; transform: translate(-50%, -100%); }
+  .tag b { color: var(--accent); margin-right: .35rem; }
+  .wm { position: absolute; right: 12px; bottom: 10px; display: flex; align-items: center; gap: .5rem; font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; color: rgba(238, 241, 246, .5); pointer-events: none; }
+  .wm b { font-weight: 700; letter-spacing: .1em; color: var(--accent); border: 1px solid rgba(242, 193, 78, .55); padding: 0 .4rem; font-size: .78rem; }
+  .wm-fixed { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+  .mutebtn { position: fixed; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); z-index: 30; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border-radius: 2px; border: 1px solid var(--line-2); background: rgba(11, 14, 19, .8); color: var(--ink); cursor: pointer; }
+  .mutebtn:hover { border-color: var(--muted); }
   .mutebtn .x { display: none; }
   .mutebtn.off { color: var(--muted); } .mutebtn.off .x { display: block; } .mutebtn.off .w { display: none; }
-  .wm-fixed { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
-  .hint { color: var(--muted); font-size: .9rem; margin: .7rem 0 0; }
-  .hint kbd { margin-inline: .1rem; }
+  .pausebtn { position: absolute; top: 12px; right: 56px; z-index: 5; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border-radius: 2px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(11, 14, 19, .7); color: var(--ink); cursor: pointer; }
+  .pausebtn:hover { border-color: var(--accent); }
+  .pausemenu { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: rgba(8, 10, 14, .82); padding: 1rem; overflow: auto; }
+  .pm-card { width: min(100%, 520px); background: var(--s1); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 1.3rem; }
+  .pm-card h3 { font-size: 2rem; margin: 0 0 1rem; letter-spacing: .06em; color: var(--ink); }
+  .pm-btns { display: flex; gap: .6rem; flex-wrap: wrap; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); margin-bottom: 1.1rem; }
   .touch { display: none; justify-content: space-between; align-items: center; padding: 1rem .25rem .3rem; gap: 1rem; }
-  .pad { position: relative; width: 132px; height: 132px; border-radius: 50%; background: rgba(255, 255, 255, .06); border: 1.5px solid var(--line); touch-action: none; flex: none; }
-  .knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--panel-2); border: 1.5px solid var(--gold); pointer-events: none; }
+  .pad { position: relative; width: 128px; height: 128px; border-radius: 50%; background: rgba(255, 255, 255, .04); border: 1px solid var(--line-2); touch-action: none; flex: none; }
+  .knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: var(--s3); border: 1px solid var(--muted); pointer-events: none; }
   .tgrid { display: grid; grid-template-columns: repeat(3, auto); gap: .5rem; align-items: center; justify-items: center; }
-  .tbtn { width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel-2); color: var(--ink); font-family: var(--display); font-weight: 700; font-style: italic; text-transform: uppercase; font-size: .95rem; touch-action: none; user-select: none; -webkit-user-select: none; }
-  .tbtn.shoot { width: 76px; height: 76px; background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1a1405; border-color: var(--gold-hi); font-size: 1.1rem; }
-  .tbtn.on { background: var(--gold); color: #1a1405; }
+  .tbtn { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--s2); color: var(--ink); font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .95rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .tbtn.shoot { width: 74px; height: 74px; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-size: 1.05rem; }
+  .tbtn.on { background: var(--ink); color: var(--bg); }
   .tbtn:active { transform: scale(.95); }
-  @media (pointer: coarse), (max-width: 640px) { .touch { display: flex; } .hint { display: none; } }
+  @media (pointer: coarse), (max-width: 640px) { .touch { display: flex; } }
   @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; padding-block: 1rem; }
-    .hero-emblem { width: 150px; order: -1; justify-self: start; }
+    .car-grid { grid-template-columns: 1fr; } .hide-s { display: none; }
+    .hero-art { width: 120vw; right: -40%; opacity: .5; }
     .stage { height: clamp(300px, 62vh, 520px); }
-    #radar { width: 34%; }
-    .wm { font-size: .7rem; letter-spacing: .12em; bottom: 8px; right: 8px; }
-    .wm b { font-size: .7rem; }
+    #radar { width: 32%; }
+    .wm { font-size: .68rem; letter-spacing: .12em; bottom: 8px; right: 8px; }
+    .final .sc { font-size: 3rem; } .final > span { font-size: 1.2rem; }
+    .pausebtn { right: 54px; }
+    .bug { top: 10px; left: 10px; height: 32px; }
+    .bug .tm { padding: 0 .45rem; font-size: 1rem; } .bug b { min-width: 1.6rem; font-size: 1.25rem; }
+    .bug .time { padding: 0 .5rem; margin-left: 4px; } .bug .clk { font-size: 1.1rem; min-width: 2.7rem; } .bug .per { display: none; }
+    .lt td, .lt th { padding-inline: .2rem; } .lt td { font-size: .88rem; padding-block: .45rem; } .dot { margin-right: .4rem; }
+    .card { padding: 1rem .9rem; }
   }
   @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
-  /* ---- 1.0.4 clean UI ---- */
-  .bug { border-radius: 6px; background: rgba(8, 14, 32, .78); border-color: rgba(255, 255, 255, .12); backdrop-filter: blur(4px); }
-  .bug .tm { font-size: 1rem; padding: .1rem .55rem; } .bug b { font-size: 1.35rem; } .bug .clk { font-size: 1rem; }
-  #radar { width: min(150px, 24%); opacity: .6; border-color: rgba(255, 255, 255, .12); background: rgba(8, 14, 32, .4); transition: opacity .2s; }
-  #radar:hover { opacity: 1; }
-  .stam { transition: opacity .4s; opacity: 0; width: min(200px, 36%); height: 4px; bottom: 30px; }
-  .power { width: min(200px, 36%); }
-  .pausebtn { position: absolute; top: 10px; right: 58px; z-index: 5; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .15); background: rgba(8, 14, 32, .6); color: var(--ink); cursor: pointer; opacity: .7; }
-  .pausebtn:hover { opacity: 1; border-color: var(--gold); }
-  .pausemenu { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: rgba(5, 9, 22, .72); backdrop-filter: blur(3px); padding: 1rem; overflow: auto; }
-  .pm-card { width: min(100%, 520px); text-align: center; }
-  .pm-card h3 { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 2.6rem; margin: 0 0 1rem; color: var(--gold-hi); }
-  .pm-btns { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
-  .pm-card .keys { text-align: left; margin-top: 1.3rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); font-size: .9rem; }
-  .how { margin-top: 1.6rem; color: var(--muted); }
-  .how summary { cursor: pointer; font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .9rem; width: max-content; }
-  .how summary:hover { color: var(--gold-hi); }
-  .how .keys { margin-top: 1rem; }
-  .hero { min-height: min(70vh, 560px); }
-  .car-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; padding: 1rem 0 1.2rem; }
-  .car-head h2 { font-size: clamp(2.4rem, 7vw, 3.6rem); }
-  .car-meta { display: flex; gap: 1.4rem; color: var(--muted); font-family: var(--display); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .9rem; }
-  .car-meta b { color: var(--gold-hi); font-size: 1.3rem; margin-right: .3rem; }
-  .car-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 1rem; align-items: start; margin-bottom: 1rem; }
-  .card { background: linear-gradient(180deg, rgba(22, 38, 77, .85), rgba(11, 20, 44, .92)); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; min-width: 0; margin-bottom: 1rem; }
-  .car-grid .card { margin-bottom: 0; }
-  .card h3 { margin: 0 0 .8rem; font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: .04em; font-size: 1.3rem; color: var(--gold-hi); }
-  .card .big { font-size: 2.6rem; margin: .1rem 0 .6rem; line-height: 1; color: var(--ink); }
-  .muted { color: var(--muted); margin: .4rem 0; }
-  .fixture .btn { margin-top: .8rem; width: 100%; }
-  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: .6rem; align-items: center; margin: .8rem 0; }
-  .vs b { font-family: var(--display); font-style: italic; color: var(--muted); font-size: 1.2rem; }
-  .vs .side { display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.1; text-transform: uppercase; }
-  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: none; vertical-align: -2px; margin-right: .5rem; }
-  .vs .dot { width: 38px; height: 38px; margin: 0; }
-  .diff { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-hi); border-top: 1px solid var(--line); padding-top: .7rem; }
-  .tablewrap { overflow-x: auto; }
-  .lt { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  .lt th { font-family: var(--display); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; text-align: center; padding: .25rem .4rem; border-bottom: 1px solid var(--line); }
-  .lt td { text-align: center; padding: .45rem .4rem; border-bottom: 1px solid rgba(42, 61, 109, .5); }
-  .lt .nm { text-align: left; white-space: nowrap; }
-  .lt tr.me td { background: rgba(227, 179, 65, .14); }
-  .lt tr.me td:first-child { box-shadow: inset 3px 0 var(--gold); }
-  .res { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
-  .res li.muted { display: block; }
-  .res li { display: grid; grid-template-columns: 1.8rem 1fr auto; gap: .7rem; align-items: center; }
-  .badge { width: 1.6rem; height: 1.6rem; border-radius: 4px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: .95rem; color: #08101f; }
-  .badge.w { background: #4cc3a0; } .badge.d { background: #c6cde0; } .badge.l { background: #e5484d; color: #fff; }
-  .car-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-bottom: 2rem; }
-  @media (max-width: 760px) { .car-grid { grid-template-columns: 1fr; } .hide-s { display: none; } .pausebtn { right: 54px; } }
+  /* ---- 1.0.6 : teams, feed ---- */
+  .tgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; margin: .8rem 0 .6rem; }
+  .tcard { width: 100%; min-width: 0; text-align: center; position: relative; display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .55rem .3rem .5rem; background: var(--s2); border: 1px solid var(--line-2); color: var(--ink); cursor: pointer; font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 700; transition: transform .12s, border-color .12s, background .12s; }
+  .tcard:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .tcard[aria-checked="true"] { border-color: var(--accent); background: linear-gradient(180deg, rgba(242, 193, 78, .16), var(--s2)); box-shadow: inset 0 -3px 0 var(--accent); }
+  .tcard .shirt { width: 44px; height: 44px; }
+  .tcard .flag { width: 28px; height: 4px; }
+  .tcard small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; color: var(--mute); font-size: .66rem; letter-spacing: .12em; }
+  .tcard .ovr { position: absolute; top: 3px; right: 5px; font-size: .72rem; color: var(--accent); }
+  .tdet { display: grid; grid-template-columns: 96px 1fr; gap: 1rem; align-items: center; padding: .8rem; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .025); }
+  .tdet .big { width: 92px; height: 92px; }
+  .tdet h3 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.7rem; letter-spacing: .02em; text-transform: uppercase; line-height: 1; }
+  .tdet p { margin: .15rem 0 .5rem; color: var(--mute); font-size: .82rem; }
+  .stg { display: grid; grid-template-columns: 1fr 1fr; gap: .15rem .9rem; }
+  .st { display: grid; grid-template-columns: 30px 1fr 24px; align-items: center; gap: .4rem; font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .1em; color: var(--mute); }
+  .st i { display: block; height: 5px; background: rgba(255, 255, 255, .08); position: relative; }
+  .st i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 1%); background: linear-gradient(90deg, #b8892a, var(--accent)); }
+  .st b { color: var(--ink); text-align: right; }
+  .opprow { display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; margin-top: .7rem; }
+  .opprow > span { font-family: var(--display); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; color: var(--mute); margin-right: .3rem; }
+  .opprow button { font-family: var(--display); font-weight: 700; letter-spacing: .08em; font-size: .8rem; padding: .25rem .55rem; background: var(--s2); color: var(--ink); border: 1px solid var(--line-2); cursor: pointer; }
+  .opprow button[aria-checked="true"] { border-color: var(--accent); color: var(--accent); }
+  .feed { top: 54px; left: 12px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; max-width: min(300px, 60%); }
+  .feed div { display: flex; align-items: center; gap: .45rem; padding: .22rem .6rem .22rem .4rem; background: rgba(11, 14, 19, .82); border-left: 3px solid var(--accent); font-family: var(--display); font-weight: 600; letter-spacing: .06em; font-size: .82rem; text-transform: uppercase; color: var(--ink); animation: feedin .25s ease-out; }
+  .feed div.out { opacity: 0; transition: opacity .5s; }
+  .feed .cd { width: 10px; height: 14px; display: inline-block; flex: none; }
+  .feed .cd.y { background: #ffd24a; } .feed .cd.r { background: #e5372f; }
+  @keyframes feedin { from { transform: translateX(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (max-width: 640px) { .stg { grid-template-columns: 1fr; } .tgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; } .tcard { font-size: .62rem; padding: .4rem .1rem; } .tcard .shirt { width: 32px; height: 32px; } .tcard small { display: none; } .tdet { grid-template-columns: 64px 1fr; } .tdet .big { width: 60px; height: 60px; } .tdet h3 { font-size: 1.25rem; } .feed { top: 48px; } }
 </style>
 </head>
 <body>
 
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="emblem" viewBox="0 0 120 132">
-      <path d="M60 4 112 20v44c0 28-22 46-52 60C30 110 8 92 8 64V20Z" fill="#0f1a38" stroke="#e3b341" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M60 14 102 27v37c0 22-17 37-42 49C35 101 18 86 18 64V27Z" fill="none" stroke="#e3b341" stroke-opacity=".45" stroke-width="1.5"/>
-      <path d="M60 19l2.4 5 5.4.7-4 3.7 1 5.4L60 31.2l-4.8 2.6 1-5.4-4-3.7 5.4-.7Z" fill="#ffd978"/>
+      <path d="M60 4 112 20v44c0 28-22 46-52 60C30 110 8 92 8 64V20Z" fill="#11161d" stroke="#f2c14e" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M60 14 102 27v37c0 22-17 37-42 49C35 101 18 86 18 64V27Z" fill="none" stroke="#f2c14e" stroke-opacity=".4" stroke-width="1.5"/>
+      <path d="M60 19l2.4 5 5.4.7-4 3.7 1 5.4L60 31.2l-4.8 2.6 1-5.4-4-3.7 5.4-.7Z" fill="#f2c14e"/>
       <circle cx="60" cy="66" r="25" fill="#f4f6fb"/>
-      <path d="M60 52l11 8-4 13H53l-4-13Z" fill="#0f1a38"/>
-      <path d="M60 52V41M71 60l11-4M67 73l7 10M53 73l-7 10M49 60l-11-4" stroke="#0f1a38" stroke-width="3" stroke-linecap="round" fill="none"/>
-      <path d="M40 108c-14-6-22-17-24-32M80 108c14-6 22-17 24-32" stroke="#e3b341" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M60 52l11 8-4 13H53l-4-13Z" fill="#11161d"/>
+      <path d="M60 52V41M71 60l11-4M67 73l7 10M53 73l-7 10M49 60l-11-4" stroke="#11161d" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M40 108c-14-6-22-17-24-32M80 108c14-6 22-17 24-32" stroke="#f2c14e" stroke-width="3" fill="none" stroke-linecap="round"/>
     </symbol>
   </defs>
 </svg>
@@ -235,11 +261,23 @@
 
   <section id="v-title" class="view">
     <div class="hero">
+      <svg class="hero-art" viewBox="0 0 400 260" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="6" y="6" width="388" height="248"/><path d="M200 6v248"/><circle cx="200" cy="130" r="36"/><circle cx="200" cy="130" r="2.5" fill="currentColor"/>
+        <rect x="6" y="64" width="62" height="132"/><rect x="6" y="98" width="24" height="64"/><path d="M68 106a36 36 0 0 1 0 48"/>
+        <rect x="332" y="64" width="62" height="132"/><rect x="370" y="98" width="24" height="64"/><path d="M332 106a36 36 0 0 0 0 48"/>
+      </svg>
       <div class="hero-copy">
-        <p class="eyebrow">Football &middot; Full 3D &middot; beta 1.0.4</p>
-        <h1>Project<br><span>Champion</span></h1>
-        <p class="lede">Win the league in Career mode, or jump straight into a quick match.</p>
-        <div class="actions"><button id="playCareer" class="btn primary" type="button">Career</button><button id="play" class="btn" type="button">Quick match</button></div>
+        <div class="brand">
+          <svg viewBox="0 0 120 132" role="img" aria-label="Project Champion crest"><use href="#emblem"/></svg>
+          <img id="crestImg" src="assets/crest.png" alt="" hidden>
+          <span>Football &middot; beta 1.0.6</span>
+        </div>
+        <h1>Project <em>Champion</em></h1>
+        <div class="rule"></div>
+        <ul class="menulist">
+          <li><button id="playCareer" type="button">Career <small>Play a full season</small></button></li>
+          <li><button id="play" type="button">Quick match <small>Pick level and length</small></button></li>
+        </ul>
         <details class="how"><summary>Controls</summary>
         <dl class="keys">
           <div><dt>Move</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dd></div>
@@ -253,31 +291,46 @@
         </dl>
         </details>
       </div>
-      <svg class="emblem hero-emblem" viewBox="0 0 120 132" role="img" aria-label="Project Champion crest"><use href="#emblem"/></svg>
     </div>
   </section>
 
   <section id="v-career" class="view" hidden>
     <div class="car-head">
-      <div><p class="eyebrow" style="margin:0 0 .25rem">Career</p><h2 id="cSeason">Season 1</h2></div>
+      <div><p class="eyebrow" style="margin:0 0 .3rem">Career</p><h2 id="cSeason">Season 1</h2></div>
       <div class="car-meta" id="cMeta"></div>
     </div>
     <div class="car-grid">
       <div class="card fixture" id="cFix"></div>
       <div class="card"><h3>League table</h3><div class="tablewrap"><table id="cTable" class="lt"></table></div></div>
     </div>
-    <div class="card"><h3>Your results</h3><ul id="cRes" class="res"></ul></div>
+    <div class="card" style="margin-top:1.2rem"><h3>Fixtures</h3><ul id="cRes" class="res"></ul></div>
     <div class="car-foot">
       <button id="cBack" class="btn ghost" type="button">Back</button>
       <button id="cReset" class="btn ghost sm" type="button">New career</button>
     </div>
   </section>
 
+  <section id="v-teams" class="view" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <svg viewBox="0 0 120 132" aria-hidden="true"><use href="#emblem"/></svg>
+        <div><p class="eyebrow" style="margin:0 0 .2rem">Quick match</p><h2>Choose your nation</h2></div>
+      </div>
+      <div id="tgrid" class="tgrid" role="radiogroup" aria-label="Your national team"></div>
+      <div id="tdet" class="tdet"></div>
+      <div id="opprow" class="opprow" role="radiogroup" aria-label="Opponent"></div>
+      <div class="panel-foot">
+        <button id="tBack" class="btn ghost" type="button">Back</button>
+        <button id="tNext" class="btn primary" type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
   <section id="v-menu" class="view" hidden>
     <div class="panel">
       <div class="panel-head">
-        <svg class="emblem" viewBox="0 0 120 132" aria-hidden="true"><use href="#emblem"/></svg>
-        <div><p class="eyebrow" style="margin:0 0 .25rem">Project Champion</p><h2>Select difficulty level</h2></div>
+        <svg viewBox="0 0 120 132" aria-hidden="true"><use href="#emblem"/></svg>
+        <div><p class="eyebrow" style="margin:0 0 .2rem">Quick match</p><h2>Difficulty</h2></div>
       </div>
       <div id="levels" class="levels" role="radiogroup" aria-label="Difficulty level"></div>
       <p id="lvlNote" class="note"></p>
@@ -293,12 +346,9 @@
     <div class="panel result">
       <p class="eyebrow" id="rLevel"></p>
       <h2 id="rVerdict">Full time</h2>
-      <div class="final"><span id="rTA">PCH</span><b id="rA">0</b><i>&ndash;</i><b id="rB">0</b><span id="rTB">CPU</span></div>
+      <div class="final"><span id="rTA">PCH</span><div class="sc"><b id="rA">0</b><i>&ndash;</i><b id="rB">0</b></div><span id="rTB">CPU</span></div>
       <p id="rExtra" class="note" hidden></p>
-      <dl class="stats">
-        <div><dt>Shots</dt><dd id="rShots"></dd></div>
-        <div><dt>Possession</dt><dd id="rPoss"></dd></div>
-      </dl>
+      <div class="bars" id="rBars"></div>
       <div class="panel-foot">
         <button id="again" class="btn primary" type="button">Rematch</button>
         <button id="change" class="btn ghost" type="button">Change level</button>
@@ -309,10 +359,11 @@
   <section id="v-game" class="view" hidden>
     <div class="stage" id="stage">
       <div id="gl"></div>
-      <div class="hud bug" aria-live="polite"><span class="tm a" id="tA">PCH</span><b id="sA">0</b><b id="sB">0</b><span class="tm b" id="tB">CPU</span><span class="clk" id="clk">0'</span></div>
-      <div class="hud wm"><span>Project Champion</span><b>beta 1.0.4</b></div>
+      <div class="hud bug" aria-live="polite"><span class="tm a" id="tA">PCH</span><b id="sA">0</b><b id="sB">0</b><span class="tm b" id="tB">CPU</span><div class="time"><span class="clk" id="clk">00:00</span><span class="per" id="per">1st</span></div></div>
+      <div class="hud wm"><span>Project Champion</span><b>beta 1.0.6</b></div>
       <div class="tag" id="tag" hidden></div>
       <canvas id="radar" class="hud" width="300" height="200"></canvas>
+      <div class="hud feed" id="feed"></div>
       <div class="hud stam"><i id="stamFill"></i></div>
       <div class="hud power" id="power"><i id="powerFill"></i></div>
       <button id="pauseBtn" class="pausebtn" type="button" aria-label="Pause (P)" title="Pause (P)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
@@ -352,10 +403,9 @@
 
 <button id="mute" class="mutebtn" type="button" aria-label="Sound on/off (M)" aria-pressed="false" title="Sound on/off (M)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 
-<div class="wm wm-fixed" id="wmFixed"><span>Project Champion</span><b>beta 1.0.4</b></div>
+<div class="wm wm-fixed" id="wmFixed"><span>Project Champion</span><b>beta 1.0.6</b></div>
 
-<script src="lib/three.min.js"></script>
-<script>if(!window.THREE){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');}</script>
+<script src="lib/three.min.js"></script><script>if(!window.THREE){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');}</script>
 <script>
 (() => {
   'use strict';
@@ -394,15 +444,59 @@
   let D = LEVELS[levelIdx];
   const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 
+
+  /* ================= 1.0.6 data: national teams, formations ================= */
+  const NUMS = [1, 2, 3, 4, 5, 8, 6, 7, 10, 9, 11];
+  const FORMS = {
+    '4-4-2': [[-50, 0, 'GK'], [-34, -24, 'DF'], [-36, -8, 'DF'], [-36, 8, 'DF'], [-34, 24, 'DF'], [-12, -25, 'MF'], [-14, -8, 'MF'], [-14, 8, 'MF'], [-12, 25, 'MF'], [8, -8, 'FW'], [8, 8, 'FW']],
+    '4-3-3': [[-50, 0, 'GK'], [-34, -24, 'DF'], [-36, -8, 'DF'], [-36, 8, 'DF'], [-34, 24, 'DF'], [-15, -13, 'MF'], [-18, 0, 'MF'], [-15, 13, 'MF'], [6, -22, 'FW'], [10, 0, 'FW'], [6, 22, 'FW']],
+    '4-2-3-1': [[-50, 0, 'GK'], [-34, -24, 'DF'], [-36, -8, 'DF'], [-36, 8, 'DF'], [-34, 24, 'DF'], [-19, -7, 'MF'], [-19, 7, 'MF'], [-5, -24, 'MF'], [-3, 0, 'MF'], [-5, 24, 'MF'], [10, 0, 'FW']],
+    '3-5-2': [[-50, 0, 'GK'], [-36, -14, 'DF'], [-38, 0, 'DF'], [-36, 14, 'DF'], [-14, -31, 'MF'], [-17, -10, 'MF'], [-19, 0, 'MF'], [-17, 10, 'MF'], [-14, 31, 'MF'], [8, -8, 'FW'], [8, 8, 'FW']]
+  };
+  const hexRGB = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const kc = (base, trim, shorts, socks, num, pat) => ({ base, trim, shorts, socks, num, pat });
+  const TEAMS = [
+    { code: 'ARG', name: 'Argentina', flag: 'linear-gradient(#74acdf 33%,#fff 33% 66%,#74acdf 66%)', kit: kc('#7ec8f2', '#ffffff', '#15171c', '#f2f4f8', '#0c2a4a', 'stripes'), form: '4-3-3', st: { ATT: 88, DEF: 86, PAC: 82, STA: 85, PAS: 89, GK: 87 },
+      names: ['Martínez', 'Molina', 'Romero', 'Otamendi', 'Tagliafico', 'De Paul', 'Mac Allister', 'Fernández', 'Álvarez', 'Messi', 'Di María', 'Paredes', 'Lautaro', 'Acuña', 'Lo Celso'] },
+    { code: 'BRA', name: 'Brasil', flag: 'linear-gradient(#009c3b 38%,#ffdf00 38% 62%,#009c3b 62%)', kit: kc('#f7d31b', '#1f8a3b', '#1d3f9a', '#f2f4f8', '#1f8a3b', 'plain'), form: '4-2-3-1', st: { ATT: 91, DEF: 83, PAC: 89, STA: 83, PAS: 86, GK: 86 },
+      names: ['Alisson', 'Danilo', 'Marquinhos', 'Militão', 'Wendell', 'Casemiro', 'Guimarães', 'Raphinha', 'Paquetá', 'Vinícius', 'Rodrygo', 'Bremer', 'Endrick', 'Martinelli', 'Ederson'] },
+    { code: 'FRA', name: 'Francia', flag: 'linear-gradient(90deg,#0055a4 33%,#fff 33% 66%,#ef4135 66%)', kit: kc('#1b3a93', '#e8edf7', '#f2f4f8', '#d6403f', '#f2f4f8', 'plain'), form: '4-3-3', st: { ATT: 90, DEF: 87, PAC: 91, STA: 86, PAS: 85, GK: 88 },
+      names: ['Maignan', 'Koundé', 'Upamecano', 'Saliba', 'Hernández', 'Tchouaméni', 'Rabiot', 'Griezmann', 'Dembélé', 'Mbappé', 'Thuram', 'Konaté', 'Kolo Muani', 'Camavinga', 'Areola'] },
+    { code: 'ESP', name: 'España', flag: 'linear-gradient(#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)', kit: kc('#d6403f', '#f7d31b', '#14246b', '#14246b', '#f7d31b', 'plain'), form: '4-3-3', st: { ATT: 86, DEF: 85, PAC: 83, STA: 88, PAS: 92, GK: 84 },
+      names: ['Simón', 'Carvajal', 'Le Normand', 'Laporte', 'Cucurella', 'Rodri', 'Pedri', 'Fabián', 'Yamal', 'Morata', 'Williams', 'Olmo', 'Oyarzabal', 'Zubimendi', 'Raya'] },
+    { code: 'GER', name: 'Alemania', flag: 'linear-gradient(#000 33%,#dd0000 33% 66%,#ffce00 66%)', kit: kc('#f2f4f8', '#15171c', '#15171c', '#f2f4f8', '#15171c', 'band'), form: '4-2-3-1', st: { ATT: 86, DEF: 84, PAC: 82, STA: 87, PAS: 87, GK: 85 },
+      names: ['Neuer', 'Kimmich', 'Rüdiger', 'Tah', 'Raum', 'Andrich', 'Gündoğan', 'Sané', 'Musiala', 'Wirtz', 'Havertz', 'Schlotterbeck', 'Füllkrug', 'Gnabry', 'ter Stegen'] },
+    { code: 'ENG', name: 'Inglaterra', flag: 'linear-gradient(90deg,#fff 40%,#ce1124 40% 60%,#fff 60%)', kit: kc('#f2f4f8', '#1d3d8f', '#1d3d8f', '#f2f4f8', '#1d3d8f', 'plain'), form: '4-2-3-1', st: { ATT: 88, DEF: 85, PAC: 85, STA: 85, PAS: 86, GK: 84 },
+      names: ['Pickford', 'Walker', 'Stones', 'Guéhi', 'Shaw', 'Rice', 'Mainoo', 'Saka', 'Bellingham', 'Foden', 'Kane', 'Trippier', 'Palmer', 'Gordon', 'Ramsdale'] },
+    { code: 'POR', name: 'Portugal', flag: 'linear-gradient(90deg,#046a38 40%,#da291c 40%)', kit: kc('#a31b2b', '#1f7a45', '#1f7a45', '#a31b2b', '#f2f4f8', 'plain'), form: '4-3-3', st: { ATT: 87, DEF: 83, PAC: 85, STA: 84, PAS: 87, GK: 82 },
+      names: ['Costa', 'Cancelo', 'Dias', 'Pepe', 'Mendes', 'Vitinha', 'Bruno', 'Neves', 'Leão', 'Ronaldo', 'Bernardo', 'Danilo', 'Jota', 'Félix', 'Patrício'] },
+    { code: 'ITA', name: 'Italia', flag: 'linear-gradient(90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%)', kit: kc('#2a6fd6', '#ffffff', '#f2f4f8', '#2a6fd6', '#f2f4f8', 'plain'), form: '3-5-2', st: { ATT: 82, DEF: 89, PAC: 80, STA: 83, PAS: 86, GK: 87 },
+      names: ['Donnarumma', 'Bastoni', 'Calafiori', 'Buongiorno', 'Dimarco', 'Barella', 'Jorginho', 'Frattesi', 'Cambiaso', 'Retegui', 'Chiesa', 'Tonali', 'Scamacca', 'Pellegrini', 'Vicario'] },
+    { code: 'NED', name: 'Países Bajos', flag: 'linear-gradient(#ae1c28 33%,#fff 33% 66%,#21468b 66%)', kit: kc('#ff7a1a', '#15171c', '#15171c', '#ff7a1a', '#15171c', 'plain'), form: '4-3-3', st: { ATT: 85, DEF: 85, PAC: 84, STA: 85, PAS: 84, GK: 82 },
+      names: ['Verbruggen', 'Dumfries', 'De Vrij', 'Van Dijk', 'Aké', 'Reijnders', 'Koopmeiners', 'Schouten', 'Simons', 'Depay', 'Gakpo', 'Timber', 'Weghorst', 'Frimpong', 'Flekken'] },
+    { code: 'URU', name: 'Uruguay', flag: 'linear-gradient(#5aaeea 20%,#fff 20% 40%,#5aaeea 40% 60%,#fff 60% 80%,#5aaeea 80%)', kit: kc('#4aa3df', '#15171c', '#15171c', '#15171c', '#15171c', 'plain'), form: '4-4-2', st: { ATT: 83, DEF: 85, PAC: 84, STA: 89, PAS: 80, GK: 83 },
+      names: ['Rochet', 'Nández', 'Araújo', 'Giménez', 'Olivera', 'Valverde', 'Ugarte', 'Bentancur', 'De la Cruz', 'Núñez', 'Suárez', 'Viña', 'Darwin', 'Pellistri', 'Mele'] }
+  ];
+  TEAMS.forEach((t) => { const v = t.st; t.ovr = Math.round((v.ATT + v.DEF + v.PAC + v.STA + v.PAS + v.GK) / 6); });
+  const NEUTRAL = { pace: 1, att: 1, def: 0, sta: 1, gk: 0 };
+  const TM = [NEUTRAL, NEUTRAL];
+  const mulOf = (st) => ({ pace: 1 + (st.PAC - 84) * .006, att: 1 - (st.ATT - 84) * .02, def: (st.DEF - 84) * .012, sta: 1 - (st.STA - 84) * .014, gk: (st.GK - 84) * .014 });
+  let sel = { me: 0, opp: 1 };
+  try { const sv = JSON.parse(localStorage.getItem('pc6-team')); if (sv && TEAMS[sv.me] && TEAMS[sv.opp] && sv.me !== sv.opp) sel = sv; } catch (e) {}
+  // match bookkeeping (1.0.6)
+  let addMin = [0, 0, 0], addSet = [false, false, false], stopMin = [0, 0], subsLeft = [3, 3], subSwept = false;
+  let foulsN = [0, 0], yellowN = [0, 0], redN = [0, 0], offsN = [0, 0], injN = [0, 0], offs = null, curForm = ['4-4-2', '4-4-2'], rosters = [null, null];
+  let PART = null, NETS = [];
+
   /* ================= Views + menu ================= */
-  const views = { title: $('#v-title'), career: $('#v-career'), menu: $('#v-menu'), result: $('#v-result'), game: $('#v-game') };
+  const views = { title: $('#v-title'), teams: $('#v-teams'), career: $('#v-career'), menu: $('#v-menu'), result: $('#v-result'), game: $('#v-game') };
   let current = 'title';
   function show(n) {
     for (const k in views) views[k].hidden = k !== n;
     current = n;
     if (n !== 'game') state = 'idle';
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-    const b = n === 'title' ? $('#play') : n === 'menu' ? $('#kick') : n === 'result' ? $('#again') : null;
+    const b = n === 'title' ? $('#play') : n === 'teams' ? $('#tNext') : n === 'menu' ? $('#kick') : n === 'result' ? $('#again') : null;
     if (b) b.focus({ preventScroll: true });
     $('#wmFixed').hidden = n === 'game';
     if (n !== 'game') $('#pauseMenu').hidden = true;
@@ -772,7 +866,7 @@
       c.textBaseline = 'middle'; c.font = 'italic 800 38px "Barlow Condensed", Arial Narrow, sans-serif';
       c.fillStyle = '#ffd978'; c.fillText('PROJECT CHAMPION', 24, h / 2 + 1);
       c.fillStyle = '#eef2fb'; c.fillText('PLAY LIKE A LEGEND', 410, h / 2 + 1);
-      c.fillStyle = '#e5484d'; c.textAlign = 'right'; c.fillText('BETA 1.0.4', 1008, h / 2 + 1); c.textAlign = 'left';
+      c.fillStyle = '#e5484d'; c.textAlign = 'right'; c.fillText('BETA 1.0.5', 1008, h / 2 + 1); c.textAlign = 'left';
       c.fillStyle = '#ffd978';
       for (const x of [370, 830]) { c.beginPath(); c.moveTo(x, 18); c.lineTo(x + 14, 32); c.lineTo(x, 46); c.fill(); }
       c.fillStyle = 'rgba(255,255,255,.07)'; for (let y = 0; y < h; y += 4) c.fillRect(0, y, w, 1);
@@ -841,6 +935,7 @@
     });
     return kitCacheK[key];
   }
+  let curKit = [null, null];
   const teamCol = ['#e3b341', '#e5484d'];
   const SKINS = ['#f0cfa8', '#d9a577', '#b47b50', '#8a5a3a', '#5e3b26'];
   const HAIRS = ['#1b1410', '#2d1c10', '#5a3a1c', '#c9a15a', '#111'];
@@ -860,54 +955,73 @@
     const skin = SKINS[(k * 3 + 1) % SKINS.length], hairC = HAIRS[(k * 5 + 2) % HAIRS.length];
     const M = (c, r, m) => new THREE.MeshStandardMaterial({ color: C(c), roughness: r == null ? .78 : r, metalness: m || 0 });
     const jerseyMat = new THREE.MeshStandardMaterial({ map: kitTex(kitKey), roughness: .82 });
-    const sleeveMat = M(kit.base), trimMat = M(kit.trim), skinMat = M(skin, .65), hairMat = M(hairC, .9);
-    const shortsMat = M(kit.shorts), sockMat = M(kit.socks);
-    const bootC = ['#15181f', '#f2f4f8', '#ff7a1a', '#2fe0c0', '#ffd24a', '#e5484d'][(k * 7 + 3) % 6];
-    const bootMat = M(ref ? '#111111' : bootC, .45, .15), gloveMat = M('#d9ff3b', .7);
+    const sleeveMat = M(kit.base), trimMat = M(kit.trim), skinMat = M(skin, .6), hairMat = M(hairC, .9);
+    const shortsMat = M(kit.shorts, .85), sockMat = M(kit.socks, .88);
+    const BOOTS = ['#15181f', '#f2f4f8', '#ff7a1a', '#2fe0c0', '#ffd24a', '#e5484d'];
+    const bootC = BOOTS[(k * 7 + 3) % 6], accC = BOOTS[(k * 5 + 1) % 6];
+    const bootMat = M(ref ? '#111111' : bootC, .4, .18), soleMat = M('#0d0f13', .6), accMat = M(accC, .5), gloveMat = M('#d9ff3b', .7);
+    const eyeMat = M('#15110e', .4), lipMat = M('#7a3b32', .7);
     const ell = (rx, ry, rz, mat, sw, sh) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, sw || 12, sh || 9), mat); m.scale.set(rx, ry, rz); return m; };
     const cyl = (rt, rb, h, mat, seg) => new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 10), mat);
+    // tapered limb: profile = [[radius, y], ...] listed bottom to top
+    const lathe = (prof, mat, seg) => new THREE.Mesh(new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(p[0], p[1])), seg || 12), mat);
     const g = new THREE.Group(); g.rotation.order = 'YXZ';
     const body = new THREE.Group(); g.add(body);
     const pelvis = new THREE.Group(); pelvis.position.y = .96; body.add(pelvis);
-    pelvis.add(ell(.175, .115, .125, shortsMat));
+    pelvis.add(ell(.178, .115, .128, shortsMat, 14, 8));
     const mkLeg = (x) => {
       const th = new THREE.Group(); th.position.set(x, -.02, 0); pelvis.add(th);
-      const thigh = cyl(.07, .056, .44, skinMat, 8); thigh.position.y = -.22; th.add(thigh);
-      const sh = cyl(.092, .1, .25, shortsMat, 10); sh.position.y = -.1; th.add(sh);
+      const thigh = lathe([[.054, -.45], [.06, -.38], [.074, -.24], [.082, -.1], [.074, .02]], skinMat, 12); th.add(thigh);
+      const sh = lathe([[.106, -.23], [.099, -.14], [.092, -.03], [.08, .03]], shortsMat, 14); sh.position.y = -.02; th.add(sh);
       const kn = new THREE.Group(); kn.position.y = -.44; th.add(kn);
-      kn.add(ell(.058, .058, .06, skinMat, 8, 6));
-      const shin = cyl(.056, .045, .42, sockMat, 8); shin.position.y = -.21; kn.add(shin);
+      const sock = lathe([[.034, -.425], [.041, -.37], [.056, -.24], [.061, -.12], [.054, -.02], [.052, .03]], sockMat, 12); kn.add(sock);
+      const turn = new THREE.Mesh(new THREE.TorusGeometry(.057, .011, 5, 14), trimMat); turn.rotation.x = Math.PI / 2; turn.position.y = -.045; kn.add(turn);
       const bt = new THREE.Group(); bt.position.y = -.44; kn.add(bt);
-      const sole = new THREE.Mesh(new THREE.BoxGeometry(.095, .065, .24), bootMat); sole.position.set(0, -.03, .055); bt.add(sole);
-      const toe = ell(.048, .036, .06, bootMat, 8, 6); toe.position.set(0, -.03, .17); bt.add(toe);
+      const upper = ell(.05, .042, .115, bootMat, 10, 7); upper.position.set(0, -.022, .06); bt.add(upper);
+      const toe = ell(.047, .034, .062, bootMat, 10, 6); toe.position.set(0, -.032, .16); bt.add(toe);
+      const sole = new THREE.Mesh(new THREE.BoxGeometry(.1, .018, .27), soleMat); sole.position.set(0, -.065, .08); bt.add(sole);
+      const acc = new THREE.Mesh(new THREE.BoxGeometry(.104, .014, .07), accMat); acc.position.set(0, -.03, .06); bt.add(acc);
       return { th, kn };
     };
     const LL = mkLeg(-.095), LR = mkLeg(.095);
     const torso = new THREE.Group(); torso.position.y = .06; pelvis.add(torso);
+    torso.scale.set(.94 + (k % 3) * .04, 1, .96 + ((k >> 1) % 3) * .03);
     const abd = ell(.2, .17, .125, jerseyMat, 14, 8); abd.position.y = .1; torso.add(abd);
-    const chest = ell(.255, .235, .15, jerseyMat, 14, 9); chest.position.y = .36; torso.add(chest);
-    const neck = cyl(.045, .05, .1, skinMat, 8); neck.position.y = .62; torso.add(neck);
-    const collar = new THREE.Mesh(new THREE.TorusGeometry(.062, .014, 6, 14), trimMat); collar.rotation.x = Math.PI / 2; collar.position.y = .595; torso.add(collar);
+    const chest = ell(.258, .235, .152, jerseyMat, 16, 10); chest.position.y = .36; torso.add(chest);
+    const traps = ell(.2, .07, .11, jerseyMat, 12, 6); traps.position.y = .55; torso.add(traps);
+    const neck = lathe([[.05, .56], [.042, .62], [.04, .68]], skinMat, 10); torso.add(neck);
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(.066, .014, 6, 16), trimMat); collar.rotation.x = Math.PI / 2; collar.position.y = .597; collar.scale.set(1, 1.05, 1); torso.add(collar);
     const headG = new THREE.Group(); headG.position.y = .72; torso.add(headG);
-    const head = ell(.092, .118, .103, skinMat, 12, 9); head.position.y = .07; headG.add(head);
-    if (k % 7 !== 3) { const hair = ell(.098, .08, .108, hairMat, 12, 7); hair.position.set(0, .125, -.012); headG.add(hair); }
-    for (const sx of [-1, 1]) { const ear = ell(.018, .028, .014, skinMat, 6, 5); ear.position.set(sx * .093, .07, 0); headG.add(ear); }
-    const nose = ell(.014, .016, .02, skinMat, 6, 5); nose.position.set(0, .055, .105); headG.add(nose);
-    const mkArm = (x) => {
+    const head = ell(.093, .118, .104, skinMat, 14, 10); head.position.y = .07; headG.add(head);
+    const jaw = ell(.062, .05, .07, skinMat, 10, 6); jaw.position.set(0, -.002, .028); headG.add(jaw);
+    const hs = k % 5;
+    if (hs !== 3) {
+      const hair = ell(.099, hs === 1 ? .06 : .082, .109, hairMat, 14, 7); hair.position.set(0, hs === 1 ? .135 : .124, -.012); headG.add(hair);
+      if (hs === 2 || hs === 4) { const back = ell(.09, .075, .06, hairMat, 10, 6); back.position.set(0, .06, -.07); headG.add(back); }
+    }
+    for (const sx of [-1, 1]) {
+      const ear = ell(.018, .028, .014, skinMat, 6, 5); ear.position.set(sx * .094, .07, 0); headG.add(ear);
+      const eye = ell(.011, .009, .008, eyeMat, 6, 5); eye.position.set(sx * .036, .085, .098); headG.add(eye);
+    }
+    const nose = ell(.014, .018, .02, skinMat, 6, 5); nose.position.set(0, .06, .106); headG.add(nose);
+    const mouth = ell(.022, .004, .007, lipMat, 6, 4); mouth.position.set(0, .018, .1); headG.add(mouth);
+    if (k % 4 === 1 && hs !== 3) { const st = ell(.088, .05, .09, hairMat, 10, 6); st.position.set(0, .0, .018); st.material = st.material.clone(); st.material.transparent = true; st.material.opacity = .32; headG.add(st); }
+    const mkArm = (x, left) => {
       const sh = new THREE.Group(); sh.position.set(x, .5, 0); torso.add(sh);
-      sh.add(ell(.06, .06, .06, sleeveMat, 8, 6));
-      const arm = cyl(.04, .034, .27, skinMat, 8); arm.position.y = -.13; sh.add(arm);
-      const slv = cyl(.058, .052, .16, sleeveMat, 8); slv.position.y = -.07; sh.add(slv);
+      sh.add(ell(.062, .062, .062, sleeveMat, 10, 7));
+      const arm = lathe([[.034, -.28], [.04, -.2], [.045, -.08], [.04, .02]], skinMat, 10); sh.add(arm);
+      const slv = lathe([[.056, -.15], [.06, -.08], [.064, 0]], sleeveMat, 12); sh.add(slv);
       const el = new THREE.Group(); el.position.y = -.27; sh.add(el);
-      const fa = cyl(.034, .028, .25, skinMat, 8); fa.position.y = -.125; el.add(fa);
-      const hand = ell(gk ? .052 : .036, gk ? .06 : .048, gk ? .042 : .03, gk ? gloveMat : skinMat, 8, 6); hand.position.y = -.28; el.add(hand);
+      const fa = lathe([[.026, -.26], [.032, -.18], [.037, -.07], [.033, .01]], skinMat, 10); el.add(fa);
+      const hand = ell(gk ? .054 : .036, gk ? .064 : .05, gk ? .044 : .028, gk ? gloveMat : skinMat, 8, 6); hand.position.y = -.29; el.add(hand);
+      if (left && !gk && k % 3 === 0) { const band = new THREE.Mesh(new THREE.CylinderGeometry(.067, .067, .035, 12), M('#ffd24a', .6)); band.position.y = -.12; sh.add(band); }
       return { sh, el };
     };
-    const AL = mkArm(-.275), AR = mkArm(.275);
+    const AL = mkArm(-.277, true), AR = mkArm(.277, false);
     const nm = new THREE.Mesh(new THREE.PlaneGeometry(.3, .225), new THREE.MeshBasicMaterial({ map: makeNumTex(num, name, kit.num), transparent: true }));
-    nm.position.set(0, .34, -.155); nm.rotation.y = Math.PI; torso.add(nm);
+    nm.position.set(0, .34, -.158); nm.rotation.y = Math.PI; torso.add(nm);
     g.traverse((o) => { if (o.isMesh && o !== nm) o.castShadow = true; });
-    g.scale.setScalar(ref ? 1 : (gk ? 1.02 : .95 + (k % 5) * .018));
+    g.scale.setScalar(ref ? 1 : (gk ? 1.03 : .94 + (k % 6) * .018));
     return { g, nm, mats: { jersey: jerseyMat, sleeve: sleeveMat, trim: trimMat, shorts: shortsMat, sock: sockMat }, body, pelvis, torso, headG, thL: LL.th, knL: LL.kn, thR: LR.th, knR: LR.kn, shL: AL.sh, elL: AL.el, shR: AR.sh, elR: AR.el };
   }
 
@@ -955,15 +1069,35 @@
       }
       const bar = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, GHW * 2, 12), white);
       bar.rotation.x = Math.PI / 2; bar.position.set(s * HL, GH, 0); bar.castShadow = true; scene.add(bar);
-      const mk = (w, h, px, py, pz, ry, rx, rw, rh) => {
+      const mk = (w, h, px, py, pz, ry, rx, rw, rh, sw, sh) => {
         const t = netTex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rw, rh);
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: .5, side: THREE.DoubleSide, depthWrite: false }));
-        m.position.set(px, py, pz); m.rotation.y = ry || 0; m.rotation.x = rx || 0; scene.add(m);
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h, sw || 1, sh || 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: .5, side: THREE.DoubleSide, depthWrite: false }));
+        m.position.set(px, py, pz); m.rotation.y = ry || 0; m.rotation.x = rx || 0; scene.add(m); return m;
       };
-      mk(GHW * 2, GH, s * (HL + NETD), GH / 2, 0, Math.PI / 2, 0, 28, 10);
+      NETS.push({ m: mk(GHW * 2, GH, s * (HL + NETD), GH / 2, 0, Math.PI / 2, 0, 28, 10, 22, 8), s, r: null, base: null });
       mk(NETD, GH, s * (HL + NETD / 2), GH / 2, -GHW, 0, 0, 9, 10);
       mk(NETD, GH, s * (HL + NETD / 2), GH / 2, GHW, 0, 0, 9, 10);
       mk(NETD, GHW * 2, s * (HL + NETD / 2), GH, 0, 0, Math.PI / 2, 9, 28);
+    }
+    // net frame: diagonal stays from crossbar to ground at the back
+    for (const s2 of [-1, 1]) for (const z of [-GHW, GHW]) {
+      const L = Math.hypot(GH, NETD), st = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, L, 6), white);
+      st.position.set(s2 * (HL + NETD / 2), GH / 2, z); st.rotation.z = s2 * Math.atan2(NETD, GH); scene.add(st);
+    }
+    // technical areas: bench with a clear canopy and seated staff, on the near touchline
+    const benchMat = new THREE.MeshStandardMaterial({ color: C(0x1b2230), roughness: .7 });
+    const glassMat = new THREE.MeshBasicMaterial({ color: C(0x9fc4e8), transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false });
+    for (const bx of [-18, 18]) {
+      const bz = HW + 7.5;
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(9, .45, .7), benchMat); seat.position.set(bx, .45, bz); scene.add(seat);
+      const back = new THREE.Mesh(new THREE.BoxGeometry(9, .9, .12), benchMat); back.position.set(bx, 1, bz + .4); scene.add(back);
+      const can = new THREE.Mesh(new THREE.BoxGeometry(9.6, .08, 2), glassMat); can.position.set(bx, 2.2, bz + .1); can.rotation.x = -.18; scene.add(can);
+      for (const px of [-4.7, 4.7]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 2.2, 6), white); leg.position.set(bx + px, 1.1, bz + .4); scene.add(leg); }
+      for (let i = 0; i < 6; i++) {
+        const col = [0x2a6db0, 0xe3b341, 0x15181f, 0x8a95a8][i % 4];
+        const body = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 6), new THREE.MeshStandardMaterial({ color: C(col), roughness: .8 })); body.scale.set(.2, .32, .16); body.position.set(bx - 3.2 + i * 1.28, 1.0, bz + .1); scene.add(body);
+        const hd = new THREE.Mesh(new THREE.SphereGeometry(.11, 8, 6), new THREE.MeshStandardMaterial({ color: C(SKINS[i % 5]), roughness: .7 })); hd.position.set(bx - 3.2 + i * 1.28, 1.42, bz + .1); scene.add(hd);
+      }
     }
     // corner flags
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
@@ -1053,6 +1187,15 @@
         });
       });
     }
+    // particles
+    {
+      const N = 700, g = new THREE.BufferGeometry(), pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) pos[i * 3 + 1] = -50;
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: .28, vertexColors: true, transparent: true, opacity: .95, depthWrite: false }));
+      pts.frustumCulled = false; scene.add(pts);
+      PART = { N, pos, col, g, vx: new Float32Array(N), vy: new Float32Array(N), vz: new Float32Array(N), life: new Float32Array(N), i: 0 };
+    }
     // referee
     const rm = buildPlayer('ref', 'REF', 0, 'REF', 5);
     scene.add(rm.g);
@@ -1072,10 +1215,13 @@
   const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
   function nearestOpp(p) {
     let b = null, bd = 1e9;
-    for (const q of players) { if (q.team === p.team) continue; const d = dist(p, q); if (d < bd) { bd = d; b = q; } }
+    for (const q of players) { if (q.team === p.team || q.gone) continue; const d = dist(p, q); if (d < bd) { bd = d; b = q; } }
     return [b, bd];
   }
+  function spdMul(p) { return p.role === 'GK' ? 1 : TM[p.team].pace * (.78 + .22 * clamp(p.stam, 0, 1)) * (p.inj ? .55 : 1); }
   function steer(p, sx, sz, dt) {
+    if (p.gone) return;
+    if (p.team < 2) { const mm = spdMul(p); sx *= mm; sz *= mm; }
     const k = Math.min(1, dt * 7);
     p.vx += (sx - p.vx) * k; p.vz += (sz - p.vz) * k;
     const s = Math.hypot(p.vx, p.vz);
@@ -1091,6 +1237,8 @@
 
   /* ================= Kicks ================= */
   function kick(p, tx, tz, speed, lob, lift) {
+    if (!(setPiece && (setPiece.type === 'throw' || setPiece.type === 'goalkick' || setPiece.type === 'corner'))) markOffside(p); else offs = null;
+    ball.cv = 0;
     const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d;
     const h0 = p.role === 'GK' ? 1.0 : (setPiece && setPiece.type === 'throw') ? 2.0 : BR + .05;
     ball.x = p.x + ux * .6; ball.z = p.z + uz * .6; ball.y = h0;
@@ -1101,6 +1249,7 @@
       ball.vx = ux * speed; ball.vz = uz * speed; ball.vy = lift || 0;
     }
     STATS.kicks++;
+    if (Math.hypot(ball.vx, ball.vz) > 18) emit(ball.x, .1, ball.z, 5, 2, '#3f8a46', .5, 2.5);
     owner = null; lastTouch = p; lastTouchTeam = p.team; p.cd = .4; p.hold = 0; p.fx = ux; p.fz = uz;
     if (h0 === 2.0) { p.throwT = THROW_DUR; p.kickT = 0; }
     else { p.kickT = KICK_DUR; p.kickSide = Math.sin(p.phase || 0) > 0 ? 1 : 0; p.kickPower = clamp(Math.hypot(ball.vx, ball.vz) / 32, 0, 1); }
@@ -1113,7 +1262,7 @@
   }
   function doShoot(p, ch) {
     const T = teams[p.team];
-    if (setPiece) { setPieceAction(p, 'long'); return; }
+    if (setPiece) { setPieceAction(p, 'long', ch); return; }
     const toGoal = [T.goalX - p.x, -p.z], dg = Math.hypot(toGoal[0], toGoal[1]) || 1;
     const dot = (p.fx * toGoal[0] + p.fz * toGoal[1]) / dg;
     const [, iz] = readInput();
@@ -1121,18 +1270,19 @@
     if (dot > .3) {
       tx = T.goalX;
       tz = Math.abs(iz) > .25 ? clamp(iz * 3.3, -3.3, 3.3) : (p.z > 0 ? -1 : 1) * 2.6;
-      tz += (rnd() - .5) * (.4 + ch * ch * 2.2 + dg / 40);
+      tz += (rnd() - .5) * (.4 + ch * ch * 2.2 + dg / 40) * TM[p.team].att;
     } else { tx = p.x + p.fx * 25; tz = p.z + p.fz * 25; }
     const lift = ch > .72 ? (ch - .72) * 16 + rnd() : rnd() * .9;
     kick(p, tx, tz, 21 + ch * 14, false, lift);
     shots[p.team]++;
   }
   function pickMate(p, mode, aim) {
-    const T = teams[p.team];
+    const T = teams[p.team], offLine = offsideLine(p.team);
     let best = null, bs = -1e9;
     for (const q of players) {
-      if (q.team !== p.team || q === p) continue;
+      if (q.team !== p.team || q === p || q.gone) continue;
       if (q.role === 'GK' && mode !== 'back') continue;
+      if (p.team === 1 && q.x * T.dir > offLine + .2 && q.x * T.dir > p.x * T.dir + .5 && q.x * T.dir > 0) continue;
       const dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz);
       if (d < 4) continue;
       const ax = aim ? aim[0] : p.fx, az = aim ? aim[1] : p.fz;
@@ -1155,6 +1305,7 @@
   function doPass(p, mode) {
     if (setPiece) { setPieceAction(p, mode === 'lob' ? 'long' : 'short'); return; }
     const T = teams[p.team], aim = aimInput();
+    if (mode === 'lob' && Math.abs(p.z) > 19 && (T.goalX - p.x) * T.dir > 8 && (T.goalX - p.x) * T.dir < 34) { crossAI(p); return; }
     const mate = pickMate(p, mode, aim);
     if (!mate) {
       const ax = aim ? aim[0] : p.fx, az = aim ? aim[1] : p.fz;
@@ -1175,9 +1326,23 @@
     }
     passTarget = mate; passT = 2.2;
   }
-  function setPieceAction(p, kind) {
+  function setPieceAction(p, kind, ch) {
     const T = teams[p.team], sp = setPiece, type = sp.type;
     const aim = p.team === 0 ? aimInput() : null;
+    const ux = Math.sign(T.goalX - p.x) || 1, gdist = Math.abs(T.goalX - p.x);
+    if (type === 'pen' || (type === 'free' && kind === 'long' && gdist < 38)) {
+      const pw = ch == null ? .55 + rnd() * .3 : Math.max(ch, .35), sgn = aim ? (Math.sign(aim[1]) || 1) : (rnd() < .5 ? -1 : 1);
+      shots[p.team]++;
+      if (type === 'pen') {
+        const err = (rnd() - .5) * (p.team ? 2 * TM[1].att : 1.4) * (1.4 - pw);
+        kick(p, T.goalX, sgn * (2.3 + rnd() * 1.2) + err, 20 + pw * 13, false, rnd() * 1.1);
+      } else {
+        const spd = 21 + pw * 6, d = Math.hypot(T.goalX - p.x, -p.z), t = d / spd;
+        kick(p, T.goalX, sgn * 5.2 + (rnd() - .5) * 2 * TM[p.team].att, spd, false, (1.5 + 4.9 * t * t) / t);
+        ball.cv = 3.4 * -ux * sgn;
+      }
+      return;
+    }
     if (type === 'corner') {
       const tz = (aim ? aim[1] * 5 : (rnd() - .5) * 8);
       kick(p, T.goalX - T.dir * (6 + rnd() * 3), clamp(tz, -7, 7), 0, true);
@@ -1212,10 +1377,133 @@
     sfx.tackle();
   }
 
+
+  /* ================= 1.0.6 systems: events, fouls, offside, subs, fx ================= */
+  const feedEl = $('#feed');
+  const EV_ICON = { f: '●', o: '⚑', i: '✚', s: '⇄', t: '⏱', g: '⚽' };
+  function evt(k, txt) {
+    const d = document.createElement('div');
+    d.innerHTML = (k === 'y' || k === 'r' ? '<i class="cd ' + k + '"></i>' : '<b>' + (EV_ICON[k] || '•') + '</b>') + '<span></span>';
+    d.lastChild.textContent = txt; feedEl.appendChild(d);
+    while (feedEl.children.length > 4) feedEl.removeChild(feedEl.firstChild);
+    setTimeout(() => d.classList.add('out'), 4500); setTimeout(() => d.remove(), 5100);
+  }
+  function offsideLine(t) {
+    const dir = teams[t].dir, a = [];
+    for (const q of players) if (q.team !== t && !q.gone) a.push(q.x * dir);
+    a.sort((x, y) => y - x);
+    return Math.max(a.length > 1 ? a[1] : 0, 0);
+  }
+  function markOffside(p) {
+    const T = teams[p.team], dir = T.dir, line = offsideLine(p.team), set = new Set();
+    for (const q of players) {
+      if (q.team !== p.team || q === p || q.gone || q.role === 'GK') continue;
+      const f = q.x * dir;
+      if (f > line + .2 && f > p.x * dir + .5 && f > 0) set.add(q);
+    }
+    offs = set.size ? { set, team: p.team, t: 3 } : null;
+  }
+  function callOffside(p) {
+    if (state !== 'play') return;
+    offsN[p.team]++; offs = null; stopMin[half - 1] += .15; sfx.whistle();
+    evt('o', 'Offside · ' + p.name);
+    startRestart('free', 1 - p.team, clamp(p.x, -HL + 1, HL - 1), clamp(p.z, -HW + 1, HW - 1));
+  }
+  function kitNum(t, p) { return p.role === 'GK' ? KITS[t ? 'gkA' : 'gkH'].num : (curKit[t] ? curKit[t].num : '#fff'); }
+  function doSub(p) {
+    const t = p.team;
+    if (subsLeft[t] <= 0 || !rosters[t]) return false;
+    const used = 3 - subsLeft[t], nn = rosters[t][11 + used] || 'Sub', old = p.name;
+    subsLeft[t]--; p.name = nn; p.num = 12 + used; p.stam = 1; p.inj = false; p.yc = 0;
+    p.m.nm.material.map = makeNumTex(p.num, p.name, kitNum(t, p)); p.m.nm.material.needsUpdate = true;
+    stopMin[half - 1] += .3; evt('s', teams[t].code + ' · ' + old + ' ⇄ ' + nn);
+    return true;
+  }
+  function sweepSubs() { for (const p of players) if (p.inj && !p.gone) doSub(p); }
+  function autoSubs(t, thr, max) {
+    const c = players.filter((p) => p.team === t && p.role !== 'GK' && !p.gone && p.stam < thr).sort((a, b) => a.stam - b.stam);
+    let n = 0; for (const p of c) { if (n >= max || subsLeft[t] <= 0) break; if (doSub(p)) n++; }
+  }
+  function sendOff(f) {
+    f.gone = true; f.m.g.visible = false; f.x = 0; f.z = -HW - 15; f.vx = f.vz = 0;
+    if (owner === f) owner = null; if (ctrl === f) ctrl = null;
+  }
+  function callFoul(f, v, slide, behind) {
+    if (state !== 'play') return;
+    const sev = (slide ? .45 : .15) + (behind ? .25 : 0) + rnd() * .4;
+    foulsN[f.team]++; stopMin[half - 1] += .2; sfx.whistle(); sfx.oh();
+    let card = 0;
+    if (sev > .97 && f.role !== 'GK') card = 2; else if (sev > .74) { f.yc = (f.yc || 0) + 1; card = f.yc >= 2 && f.role !== 'GK' ? 3 : 1; }
+    if (card === 1) { yellowN[f.team]++; evt('y', f.name + ' · Yellow card'); stopMin[half - 1] += .1; }
+    else if (card === 2) { redN[f.team]++; evt('r', f.name + ' · Red card'); stopMin[half - 1] += .4; sendOff(f); }
+    else if (card === 3) { yellowN[f.team]++; redN[f.team]++; evt('r', f.name + ' · Second yellow'); stopMin[half - 1] += .4; sendOff(f); }
+    else evt('f', 'Foul · ' + f.name);
+    if (sev > .6 && rnd() < .32 && v.role !== 'GK') { v.inj = true; injN[v.team]++; stopMin[half - 1] += .7; evt('i', v.name + ' injured'); }
+    v.stun = Math.max(v.stun, 1.2); v.cd = 1; offs = null;
+    const T = teams[f.team];
+    const inBox = Math.abs(v.z) < 20.2 && Math.abs(v.x - T.ownX) < 16.5;
+    if (inBox) startRestart('pen', v.team, T.ownX - Math.sign(T.ownX) * 11, 0);
+    else startRestart('free', v.team, clamp(v.x, -HL + 1, HL - 1), clamp(v.z, -HW + 1, HW - 1));
+  }
+  function duel(p, v, ch, slide, stun) {
+    const behind = (p.fx * v.fx + p.fz * v.fz) > .4;
+    const fp = (slide ? .22 : .06) + (behind ? .2 : 0) + (p.stam < .25 ? .06 : 0);
+    if (rnd() < ch + TM[p.team].def) {
+      if (rnd() < fp * .3) { callFoul(p, v, slide, behind); return; }
+      steal(p);
+    } else {
+      if (rnd() < fp * 1.1) { callFoul(p, v, slide, behind); return; }
+      if (stun) p.stun = Math.max(p.stun, .4);
+    }
+  }
+  // particles + reactive nets
+  function emit(x, y, z, n, spd, hex, life, up) {
+    if (!PART) return;
+    const c = C(hex);
+    for (let k = 0; k < n; k++) {
+      const i = PART.i = (PART.i + 1) % PART.N, a = rnd() * 6.283, v = spd * (.4 + rnd() * .8);
+      PART.pos[i * 3] = x; PART.pos[i * 3 + 1] = y; PART.pos[i * 3 + 2] = z;
+      PART.vx[i] = Math.cos(a) * v; PART.vz[i] = Math.sin(a) * v; PART.vy[i] = (up || 2) * (.4 + rnd());
+      PART.col[i * 3] = c.r; PART.col[i * 3 + 1] = c.g; PART.col[i * 3 + 2] = c.b; PART.life[i] = life * (.6 + rnd() * .5);
+    }
+    PART.g.attributes.color.needsUpdate = true;
+  }
+  function updateParticles(dt) {
+    if (!PART) return;
+    const P = PART;
+    for (let i = 0; i < P.N; i++) {
+      if (P.life[i] <= 0) continue;
+      P.life[i] -= dt;
+      if (P.life[i] <= 0) { P.pos[i * 3 + 1] = -50; continue; }
+      P.vy[i] -= 9 * dt;
+      P.pos[i * 3] += P.vx[i] * dt; P.pos[i * 3 + 1] += P.vy[i] * dt; P.pos[i * 3 + 2] += P.vz[i] * dt;
+      if (P.pos[i * 3 + 1] < .05) { P.pos[i * 3 + 1] = .05; P.vy[i] *= -.3; P.vx[i] *= .7; P.vz[i] *= .7; }
+    }
+    P.g.attributes.position.needsUpdate = true;
+  }
+  function netHit(side, z, y, sp) {
+    for (const n of NETS) if (n.s === side) n.r = { t: 0, z, y, a: clamp(sp / 20, .35, 1.4) };
+    emit(side * (HL + 1.2), clamp(y, .3, GH), z, 14, 2, '#ffffff', .6, 2);
+  }
+  function updateNets(dt) {
+    for (const n of NETS) {
+      if (!n.r) continue;
+      const r = n.r, g = n.m.geometry, pa = g && g.attributes && g.attributes.position;
+      if (!pa) { n.r = null; continue; }
+      const a = pa.array; if (!n.base) n.base = a.slice();
+      r.t += dt;
+      for (let i = 0; i < pa.count; i++) {
+        const dz = -n.base[i * 3] - r.z, dy = n.base[i * 3 + 1] + GH / 2 - r.y, d2 = dz * dz + dy * dy;
+        a[i * 3 + 2] = r.t > 2.4 ? 0 : n.s * r.a * Math.exp(-d2 / 5) * Math.cos(r.t * 14 - Math.sqrt(d2) * 2.2) * Math.exp(-r.t * 2.6);
+      }
+      pa.needsUpdate = true; if (r.t > 2.4) n.r = null;
+    }
+  }
+
   /* ================= CPU brain ================= */
   function shootAI(p) {
     const T = teams[p.team], side = rnd() < .5 ? -1 : 1;
-    const tz = side * (1.9 + rnd() * 1.3) + (rnd() - .5) * (p.team ? D.err : 3);
+    const tz = side * (1.9 + rnd() * 1.3) + (rnd() - .5) * (p.team ? D.err : 3) * TM[p.team].att;
     kick(p, T.goalX, tz, 22 + rnd() * 9, false, rnd() * 1.3);
     shots[p.team]++;
   }
@@ -1252,16 +1540,20 @@
     let tx = gl + dir * 1.6, tz = clamp(ball.z * .28, -4.6, 4.6);
     const bdx = Math.abs(ball.x - gl);
     const bsp = Math.hypot(ball.vx, ball.vz);
-    if (!owner && bdx < 15 && Math.abs(ball.z) < 19 && bsp < 9) { tx = ball.x; tz = ball.z; }
+    if (!owner && bdx < 15 + TM[p.team].gk * 50 && Math.abs(ball.z) < 19 && bsp < 9 + TM[p.team].gk * 30) { tx = ball.x; tz = ball.z; }
     else if (owner && owner.team !== p.team && bdx < 28) { tx = gl + dir * clamp(bdx * .13, 1.6, 6); tz = clamp(ball.z * .35, -4.6, 4.6); }
+    if (owner && owner.team !== p.team) {
+      const od = Math.hypot(owner.x - gl, owner.z);
+      if (od < 15 && Math.abs(owner.z) < 14 && p.stun <= 0) { tx = gl + dir * clamp(od * .42, 1.8, 7.5); tz = clamp(owner.z * .62, -3.8, 3.8); }
+    }
     // incoming shot
     if (!owner && Math.abs(ball.vx) > 8 && (gl - ball.x) * ball.vx > 0) {
       const t = (gl - ball.x) / ball.vx;
-      if (t > 0 && t < 1.1) {
+      if (t > 0 && t < 1.1 + TM[p.team].gk * 2) {
         const zp = ball.z + ball.vz * t, yp = ball.y + ball.vy * t - .5 * G * t * t;
         if (Math.abs(zp) < GHW + 1.8 && yp < 3) {
           tz = clamp(zp, -GHW - .4, GHW + .4); tx = gl + dir * .8;
-          if (Math.abs(tz - p.z) > 1.3 && t < .6 && p.diveT <= 0 && p.stun <= 0) {
+          if (Math.abs(tz - p.z) > 1.3 && t < .6 + TM[p.team].gk * 2 && p.diveT <= 0 && p.stun <= 0) {
             p.diveT = .6; p.diveDir = Math.sign(tz - p.z) || 1; p.vz = p.diveDir * 8.5;
           }
         }
@@ -1278,6 +1570,8 @@
       if (p.hold > .5 + (p.team ? rnd() * .01 : 0.1)) {
         if (setPiece.type === 'corner') crossAI(p);
         else if (setPiece.type === 'goalkick') { rnd() < .5 ? setPieceAction(p, 'long') : setPieceAction(p, 'short'); }
+        else if (setPiece.type === 'pen') setPieceAction(p, 'long');
+        else if (setPiece.type === 'free') setPieceAction(p, Math.abs(T.goalX - p.x) < 34 && rnd() < .8 ? 'long' : (rnd() < .5 ? 'long' : 'short'));
         else setPieceAction(p, 'short');
       }
       return;
@@ -1302,7 +1596,17 @@
     const lim = p.role === 'DF' ? (own ? 14 : -4) : p.role === 'MF' ? 36 : 48;
     r = clamp(r, -HL + 4, lim);
     let z = p.bz * (own ? 1.05 : .8) + ball.z * .28;
+    if (own && owner && p !== owner && p.role !== 'DF' && state === 'play') {
+      const sx = owner.x * dir + (p.role === 'FW' ? 12 : 7), sz = owner.z + ((p.idx % 2) ? 11 : -11);
+      r = r * .7 + sx * .3; z = z * .7 + clamp(sz, -HW + 3, HW - 3) * .3;
+    }
+    if (own && p.role !== 'DF') r = Math.min(r, offsideLine(p.team) - 1.2);
     z = clamp(z, -HW + 3, HW - 3);
+    if (setPiece && setPiece.wall) { const w = setPiece.wall.find((e) => e.p === p); if (w) return [w.x, w.z]; }
+    if (setPiece && setPiece.type === 'pen' && p.role !== 'GK' && p !== owner) {
+      const att = teams[setPiece.team];
+      return [att.goalX - att.dir * 19.5, (p.idx - 5) * 3.6 + (p.team === setPiece.team ? 0 : 1.6)];
+    }
     // set pieces
     if (setPiece && setPiece.type === 'corner' && p.role !== 'GK') {
       const att = p.team === setPiece.team;
@@ -1335,7 +1639,7 @@
         moveP(p, tx, tz, sp * 1.12, dt);
         if (dist(p, owner) < 1.6 && p.cd <= 0 && owner.protect <= 0 && !setPiece) {
           p.cd = .75;
-          if (rnd() < (p.team ? D.tackle : .3)) steal(p);
+          duel(p, owner, p.team ? D.tackle : .3, false, false);
         }
         return;
       }
@@ -1364,7 +1668,7 @@
     if (owner && owner.team === 0 && owner.role !== 'GK') { if (ctrl !== owner) { ctrl = owner; } return; }
     let best = null, bd = 1e9;
     for (const p of players) {
-      if (p.team !== 0 || p.role === 'GK') continue;
+      if (p.team !== 0 || p.role === 'GK' || p.gone) continue;
       const d = dist(p, ball);
       if (d < bd) { bd = d; best = p; }
     }
@@ -1373,7 +1677,7 @@
   function manualSwitch() {
     let best = null, bd = 1e9;
     for (const p of players) {
-      if (p.team !== 0 || p.role === 'GK' || p === ctrl) continue;
+      if (p.team !== 0 || p.role === 'GK' || p === ctrl || p.gone) continue;
       const d = dist(p, ball);
       if (d < bd) { bd = d; best = p; }
     }
@@ -1383,7 +1687,6 @@
     const m = Math.hypot(ix, iz);
     const wantSprint = (keys.has('shift') || input.sprint) && m > .2 && p.stam > .03;
     p.sprinting = wantSprint;
-    p.stam = clamp(p.stam + (wantSprint ? -.2 : .12) * dt, 0, 1);
     const base = wantSprint ? SPRINT : RUN;
     const spd = base * (owner === p ? .93 : 1);
     if (m > .12) { const k = Math.min(1, m * 1.2); steer(p, ix / m * spd * k, iz / m * spd * k, dt); }
@@ -1392,10 +1695,11 @@
 
   /* ================= Ball ================= */
   function contact(p) {
+    if (offs) { if (p.team !== offs.team) offs = null; else if (offs.set.has(p)) { callOffside(p); return; } }
     const sp = Math.hypot(ball.vx, ball.vz);
     if (p.role === 'GK') {
       if (sp > 7) {
-        let chance = p.team ? D.gk : .6;
+        let chance = (p.team ? D.gk : .6) + TM[p.team].gk;
         chance -= Math.max(0, (sp - 24) / 14) * .35;
         if (p.diveT > 0) chance += .08;
         if (rnd() < chance) { owner = p; p.hold = 0; ball.vx = ball.vz = ball.vy = 0; lastTouch = p; lastTouchTeam = p.team; passTarget = null; sfx.save(); }
@@ -1413,6 +1717,9 @@
     const n = clamp(Math.ceil(sp * dt / .35), 1, 24), h = dt / n;
     for (let s = 0; s < n; s++) {
       ball.vy -= G * h;
+      if (ball.cv) {
+        if (ball.y > BR + .15) { const s2 = Math.hypot(ball.vx, ball.vz) || 1, ax = -ball.vz / s2 * ball.cv * h, az = ball.vx / s2 * ball.cv * h; ball.vx += ax; ball.vz += az; ball.cv *= Math.exp(-.3 * h); } else ball.cv = 0;
+      }
       ball.x += ball.vx * h; ball.y += ball.vy * h; ball.z += ball.vz * h;
       const drag = Math.exp(-.04 * h); ball.vx *= drag; ball.vz *= drag;
       if (ball.y < BR) {
@@ -1481,7 +1788,10 @@
   }
   function goal(team) {
     score[team]++; lastGoalTeam = team; scorer = lastTouchTeam === team ? lastTouch : null;
-    owner = null; passTarget = null; setPiece = null;
+    owner = null; passTarget = null; setPiece = null; offs = null; stopMin[half - 1] += .6;
+    evt('g', teams[team].code + ' · ' + (scorer ? scorer.name : 'Goal'));
+    netHit(Math.sign(teams[team].goalX), ball.z, ball.y, Math.hypot(ball.vx, ball.vz));
+    emit(teams[team].goalX * .93, 4, 0, 90, 7, teamCol[team], 2.4, 6); emit(teams[team].goalX * .93, 4, 0, 50, 7, '#ffffff', 2.2, 6); emit(teams[team].goalX * .93, 4, 0, 40, 7, '#f2c14e', 2.2, 6);
     sfx.goal(); hud();
     setState('goal', 4);
   }
@@ -1504,21 +1814,35 @@
     let taker = null, bd = 1e9;
     for (const p of players) {
       if (p.team !== team) continue;
+      if (p.gone) continue;
       if (type === 'goalkick') { if (p.role === 'GK') taker = p; continue; }
       if (p.role === 'GK') continue;
-      const d = Math.hypot(p.x - x, p.z - z);
+      let d = Math.hypot(p.x - x, p.z - z);
+      if (type === 'pen') d = p.role === 'FW' ? -p.idx : 1e3 - p.idx;
+      if (type === 'free' && p.inj) d += 50;
       if (d < bd) { bd = d; taker = p; }
     }
+    if (!taker) taker = players.find((q) => q.team === team && !q.gone);
     taker.x = x; taker.z = z; taker.vx = taker.vz = 0; taker.stun = 0; taker.slideT = 0; taker.tackleT = 0;
     const cx = x > 0 ? -1 : 1;
     if (type === 'throw') { taker.fx = 0; taker.fz = -Math.sign(z); }
     else if (type === 'corner') { taker.fx = cx; taker.fz = -Math.sign(z) * .4; }
+    else if (type === 'free' || type === 'pen') { taker.fx = Math.sign(teams[team].goalX - x) || 1; taker.fz = 0; }
     else { taker.fx = cx; taker.fz = 0; }
     const l = Math.hypot(taker.fx, taker.fz) || 1; taker.fx /= l; taker.fz /= l;
     ball.x = x; ball.z = z; ball.y = BR; ball.vx = ball.vy = ball.vz = 0;
     owner = taker; taker.hold = 0; taker.protect = 3; lastTouch = taker; lastTouchTeam = team; passTarget = null;
     if (team === 0 && taker.role !== 'GK') ctrl = taker;
-    setState('restart', 1.2);
+    if (type === 'free') {
+      const og = teams[1 - team].ownX, gdx = og - x, gdz = -z, gd = Math.hypot(gdx, gdz) || 1;
+      if (gd < 42) {
+        const ux = gdx / gd, uz = gdz / gd, cxw = x + ux * 9.4, czw = z + uz * 9.4;
+        const cand = players.filter((q) => q.team !== team && q.role !== 'GK' && !q.gone).sort((a, b) => Math.hypot(a.x - cxw, a.z - czw) - Math.hypot(b.x - cxw, b.z - czw)).slice(0, gd < 30 ? 4 : 2);
+        setPiece.wall = cand.map((q, k) => ({ p: q, x: cxw - uz * (k - (cand.length - 1) / 2) * .95, z: czw + ux * (k - (cand.length - 1) / 2) * .95 }));
+      }
+    }
+    sweepSubs();
+    setState('restart', type === 'pen' ? 2.4 : type === 'free' ? 1.7 : 1.2);
   }
 
   /* ================= Match flow ================= */
@@ -1532,22 +1856,28 @@
     let t = '', sub = '', small = false;
     if (state === 'kickoff') { t = half === 2 && clock > 1 ? 'Second half' : 'Kick off'; sub = teams[kickTeam].name + ' to start'; }
     else if (state === 'goal') { t = 'Goal!'; sub = teams[lastGoalTeam].name + ' scores · ' + score[0] + '–' + score[1]; }
-    else if (state === 'restart' && setPiece) { small = true; t = setPiece.type === 'throw' ? 'Throw-in' : setPiece.type === 'corner' ? 'Corner' : 'Goal kick'; sub = teams[setPiece.team].name; }
+    else if (state === 'restart' && setPiece) { small = true; t = ({ throw: 'Throw-in', corner: 'Corner', free: 'Free kick', pen: 'Penalty' })[setPiece.type] || 'Goal kick'; sub = teams[setPiece.team].name; }
     else if (state === 'ft') { t = 'Full time'; sub = score[0] + '–' + score[1]; }
     else if (state === 'paused') { t = 'Paused'; sub = 'Press P to resume'; }
-    banner.hidden = !t || state === 'paused'; banner.classList.toggle('small', small);
+    banner.hidden = !t || state === 'paused'; banner.classList.toggle('small', small); banner.classList.toggle('goal', state === 'goal');
+    banner.style.setProperty('--tc', state === 'goal' ? teamCol[lastGoalTeam] : '#f2c14e');
     $('#pauseMenu').hidden = state !== 'paused';
     $('#bT').textContent = t; $('#bS').textContent = sub;
   }
+  let lastClk = '', lastPer = '';
   function hud() {
     $('#sA').textContent = score[0]; $('#sB').textContent = score[1];
-    const m = state === 'ft' || clock >= MATCH ? 90 : Math.floor(clock / MATCH * 90);
-    $('#clk').textContent = m + "'";
+    const gs = Math.floor(clock / MATCH * 5400), mm = Math.floor(gs / 60);
+    const txt = half === 1 && mm >= 45 ? '45+' + (mm - 45) : half === 2 && mm >= 90 ? '90+' + (mm - 90) : String(mm).padStart(2, '0') + ':' + String(gs % 60).padStart(2, '0');
+    if (txt !== lastClk && state !== 'ft') { lastClk = txt; $('#clk').textContent = txt; }
+    const per = (state === 'ft' ? 'FT' : half === 2 ? '2nd' : '1st') + (state !== 'ft' && addSet[half] ? ' +' + addMin[half] : '');
+    if (per !== lastPer) { lastPer = per; $('#per').textContent = per; }
   }
   function placeKickoff(kt) {
-    const K = [[-50, 0], [-34, -24], [-36, -8], [-36, 8], [-34, 24], [-12, -25], [-14, -8], [-14, 8], [-12, 25], [-12, -5], [-12, 5]];
     for (const p of players) {
-      let [x, z] = K[p.idx];
+      if (p.gone) continue;
+      const fx0 = p.team ? -p.bx : p.bx, fz0 = p.team ? -p.bz : p.bz;
+      let x = Math.min(fx0 > 0 ? fx0 - 20 : fx0, -3), z = fz0;
       if (p.team === kt && p.idx === 9) { x = -.9; z = 0; }
       if (p.team === kt && p.idx === 10) { x = -3; z = 6; }
       p.x = p.team ? -x : x; p.z = p.team ? -z : z;
@@ -1556,9 +1886,9 @@
     }
     if (REF) { REF.x = 8; REF.z = 14; REF.vx = REF.vz = 0; }
     ball.x = 0; ball.z = 0; ball.y = BR; ball.vx = ball.vy = ball.vz = 0;
-    owner = players.find((p) => p.team === kt && p.idx === 9);
-    owner.protect = 2; lastTouch = owner; lastTouchTeam = kt; passTarget = null; setPiece = null;
-    if (kt === 0) ctrl = owner; else ctrl = players.find((p) => p.team === 0 && p.idx === 9);
+    owner = players.find((p) => p.team === kt && p.idx === 9 && !p.gone) || players.find((p) => p.team === kt && p.role !== 'GK' && !p.gone);
+    owner.x = -.9 * (kt ? -1 : 1); owner.z = 0; owner.protect = 2; lastTouch = owner; lastTouchTeam = kt; passTarget = null; setPiece = null;
+    if (kt === 0) ctrl = owner; else ctrl = players.find((p) => p.team === 0 && p.idx === 9 && !p.gone) || players.find((p) => p.team === 0 && p.role !== 'GK' && !p.gone);
     charge = 0;
   }
   function startKickoff(kt) { placeKickoff(kt); setState('kickoff', 1.8, kt); }
@@ -1568,9 +1898,19 @@
     const oc = matchCtx ? CLUBS[matchCtx.opp] : null;
     D = LEVELS[matchCtx ? matchCtx.lvl : levelIdx]; MATCH = matchMin * 60; half = 1; lastMin = -1;
     score = [0, 0]; clock = 0; shots = [0, 0]; poss = [0, 0];
-    teams[1].name = oc ? oc.name : 'CPU'; teams[1].code = oc ? oc.code : 'CPU';
+    addMin = [0, 0, 0]; addSet = [false, false, false]; stopMin = [0, 0]; subsLeft = [3, 3]; subSwept = false;
+    foulsN = [0, 0]; yellowN = [0, 0]; redN = [0, 0]; offsN = [0, 0]; injN = [0, 0]; offs = null;
+    $('#feed').innerHTML = '';
+    if (oc) {
+      configTeam(0, { name: 'Project Champion', code: 'PCH', kit: { base: KITS.home.base, trim: KITS.home.trim, shorts: KITS.home.shorts, socks: KITS.home.socks, num: KITS.home.num, pat: 'plain' }, form: '4-4-2', names: NAMES[0], st: null });
+      configTeam(1, { name: oc.name, code: oc.code, kit: oc.kit || KIT_AWAY, form: '4-4-2', names: NAMES[1], st: null });
+    } else {
+      const A = TEAMS[sel.me], B = TEAMS[sel.opp];
+      configTeam(0, { name: A.name, code: A.code, kit: A.kit, form: A.form, names: A.names, st: A.st });
+      const bk = clashing(A.kit.base, B.kit.base) ? { base: '#15171c', trim: B.kit.base, shorts: '#15171c', socks: '#15171c', num: B.kit.base, pat: 'band' } : B.kit;
+      configTeam(1, { name: B.name, code: B.code, kit: bk, form: B.form, names: B.names, st: B.st });
+    }
     $('#tA').textContent = teams[0].code; $('#tB').textContent = teams[1].code;
-    applyKit(1, oc ? oc.kit : KIT_AWAY);
     $('#pauseMenu').hidden = true;
     show('game');
     hud(); startKickoff(0); sfx.whistle();
@@ -1579,7 +1919,7 @@
   function showResult() {
     const a = score[0], b = score[1];
     const cm = matchCtx && matchCtx.career;
-    $('#rLevel').textContent = cm ? 'Matchday ' + (matchCtx.md + 1) + ' · ' + CLUBS[matchCtx.opp].name : D.name + ' level';
+    $('#rLevel').textContent = cm ? 'Matchday ' + (matchCtx.md + 1) + ' · ' + CLUBS[matchCtx.opp].name : teams[0].name + ' vs ' + teams[1].name + ' · ' + D.name;
     $('#rVerdict').textContent = a > b ? 'You win' : a < b ? 'You lose' : 'All square';
     $('#rTA').textContent = teams[0].code; $('#rTB').textContent = teams[1].code;
     $('#again').textContent = cm ? 'Continue' : 'Rematch';
@@ -1587,11 +1927,38 @@
     if (cm) { careerFinish(a, b); const pos = standings().indexOf(0) + 1; $('#rExtra').hidden = false; $('#rExtra').textContent = career.done ? 'Season complete · finished ' + ord(pos) + ' · ' + career.table[0].Pts + ' pts' : 'League position: ' + ord(pos) + ' · ' + career.table[0].Pts + ' pts'; }
     else $('#rExtra').hidden = true;
     $('#rA').textContent = a; $('#rB').textContent = b;
-    $('#rShots').textContent = shots[0] + ' – ' + shots[1];
     const tot = poss[0] + poss[1] || 1, pa = Math.round(poss[0] / tot * 100);
-    $('#rPoss').textContent = pa + '% – ' + (100 - pa) + '%';
+    const bar = (lab, x, y, fx, fy) => '<div class="bar"><div class="lab"><b>' + fx + '</b><span>' + lab + '</span><b>' + fy + '</b></div><div class="track"><i style="width:' + (x / ((x + y) || 1) * 100) + '%"></i><i style="width:' + (y / ((x + y) || 1) * 100) + '%"></i></div></div>';
+    $('#rBars').innerHTML = bar('Possession', pa, 100 - pa, pa + '%', (100 - pa) + '%') + bar('Shots', shots[0], shots[1], shots[0], shots[1]);
+    $('#rBars').innerHTML += bar('Fouls', foulsN[0], foulsN[1], foulsN[0], foulsN[1]) + bar('Cards', yellowN[0] + redN[0], yellowN[1] + redN[1], yellowN[0] + 'Y ' + redN[0] + 'R', yellowN[1] + 'Y ' + redN[1] + 'R') + bar('Offsides', offsN[0], offsN[1], offsN[0], offsN[1]);
     show('result');
   }
+
+  /* ================= National team select ================= */
+  function renderTeams() {
+    const g = $('#tgrid');
+    g.innerHTML = TEAMS.map((t, i) => '<button class="tcard" type="button" role="radio" aria-checked="' + (i === sel.me) + '" data-i="' + i + '"><span class="ovr">' + t.ovr + '</span>' + shirtHtml(t.kit) + '<span>' + t.code + '</span><span class="flag" style="background:' + t.flag + '"></span><small>' + t.name + '</small></button>').join('');
+    g.querySelectorAll('.tcard').forEach((b) => b.addEventListener('click', () => { sel.me = +b.dataset.i; if (sel.opp === sel.me) sel.opp = (sel.me + 1) % TEAMS.length; renderTeams(); }));
+    const t = TEAMS[sel.me], bar = (k) => '<div class="st"><span>' + k + '</span><i style="--v:' + t.st[k] + '"></i><b>' + t.st[k] + '</b></div>';
+    $('#tdet').innerHTML = '<div class="big">' + shirtHtml(t.kit).replace('class="shirt"', 'class="shirt big"') + '</div><div><h3>' + t.name + '</h3><p>Overall ' + t.ovr + ' &middot; ' + t.form + ' &middot; ' + t.names[9] + ', ' + t.names[10] + '</p><div class="stg">' + ['ATT', 'DEF', 'PAC', 'STA', 'PAS', 'GK'].map(bar).join('') + '</div></div>';
+    const o = $('#opprow');
+    o.innerHTML = '<span>Rival</span>' + TEAMS.map((x, i) => i === sel.me ? '' : '<button type="button" role="radio" aria-checked="' + (i === sel.opp) + '" data-i="' + i + '">' + x.code + '</button>').join('');
+    o.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { sel.opp = +b.dataset.i; renderTeams(); }));
+  }
+  function clashing(a, b) { const x = hexRGB(a), y = hexRGB(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) < 120; }
+  function configTeam(t, cfg) {
+    teams[t].name = cfg.name; teams[t].code = cfg.code; TM[t] = cfg.st ? mulOf(cfg.st) : NEUTRAL;
+    curForm[t] = cfg.form; rosters[t] = cfg.names;
+    const F = FORMS[cfg.form];
+    players.forEach((p) => {
+      if (p.team !== t) return;
+      const f = F[p.idx];
+      p.bx = t ? -f[0] : f[0]; p.bz = t ? -f[1] : f[1]; p.role = f[2]; p.num = NUMS[p.idx]; p.name = cfg.names[p.idx];
+      p.stam = 1; p.inj = false; p.gone = false; p.yc = 0; p.m.g.visible = true;
+    });
+    applyKit(t, cfg.kit);
+  }
+
   /* ================= Career mode ================= */
   const KIT_AWAY = { base: '#d6403f', trim: '#ffffff', shorts: '#f2f4f8', socks: '#d6403f', num: '#ffffff', pat: 'band' };
   const CLUBS = [
@@ -1655,23 +2022,34 @@
     if (career.md >= career.sched.length) { career.done = true; career.pos = standings().indexOf(0) + 1; if (career.pos === 1) career.titles++; }
     saveCareer();
   }
-  function dotHtml(i) { const k = CLUBS[i].kit || { base: '#e3b341', trim: '#0f1a38' }; return '<i class="dot" style="background:' + k.base + ';box-shadow:inset 0 0 0 2px ' + k.trim + '"></i>'; }
+  let shirtN = 0;
+  function shirtHtml(kit) {
+    const k = kit || { base: '#f2c14e', trim: '#11161d', pat: 'plain' }, id = 'sh' + (++shirtN);
+    let pat = '';
+    if (k.pat === 'stripes') for (let x = 6; x < 60; x += 12) pat += '<rect x="' + x + '" y="0" width="5" height="64" fill="' + k.trim + '" opacity=".6"/>';
+    else if (k.pat === 'hoops') for (let y = 14; y < 60; y += 13) pat += '<rect x="0" y="' + y + '" width="64" height="6" fill="' + k.trim + '" opacity=".6"/>';
+    else if (k.pat === 'band') pat = '<rect x="0" y="26" width="64" height="9" fill="' + k.trim + '" opacity=".75"/>';
+    else if (k.pat === 'sash') pat = '<path d="M0 54 40 4h12L12 58Z" fill="' + k.trim + '" opacity=".75"/>';
+    const d = 'M20 6 8 14 2 28l9 5 5-5v30h32V28l5 5 9-5-6-14L44 6c-2 5-6 8-12 8s-10-3-12-8Z';
+    return '<svg class="shirt" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="' + id + '"><path d="' + d + '"/></clipPath></defs><path d="' + d + '" fill="' + k.base + '"/><g clip-path="url(#' + id + ')">' + pat + '</g><path d="' + d + '" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="2" stroke-linejoin="round"/></svg>';
+  }
+  function dotHtml(i) { const k = CLUBS[i].kit || { base: '#f2c14e' }; return '<i class="dot" style="background:' + k.base + '"></i>'; }
   function renderCareer() {
     if (!career) career = loadCareer() || newCareer(null);
     $('#cSeason').textContent = 'Season ' + career.season;
-    $('#cMeta').innerHTML = '<span><b>' + career.titles + '</b> title' + (career.titles === 1 ? '' : 's') + '</span><span><b>' + career.rec.w + '-' + career.rec.d + '-' + career.rec.l + '</b> W-D-L</span>';
+    $('#cMeta').innerHTML = '<span>Titles<b>' + career.titles + '</b></span><span>Record<b>' + career.rec.w + '-' + career.rec.d + '-' + career.rec.l + '</b></span>';
     const fx = $('#cFix');
     if (career.done) {
       const champ = career.pos === 1;
-      fx.innerHTML = '<p class="eyebrow">Season complete</p><h3 class="big">' + (champ ? 'Champions!' : 'Finished ' + ord(career.pos)) + '</h3><p class="muted">' + (champ ? 'You won the league with ' + career.table[0].Pts + ' points.' : 'You ended on ' + career.table[0].Pts + ' points. Win the league next season.') + '</p><p class="muted">The next season brings tougher opponents.</p><button id="cNext" class="btn primary" type="button">Next season</button>';
+      fx.innerHTML = '<p class="eyebrow">Season complete</p><h3 class="big" style="color:' + (champ ? 'var(--accent)' : 'var(--ink)') + ';font-size:2.4rem;letter-spacing:.02em">' + (champ ? 'Champions' : 'Finished ' + ord(career.pos)) + '</h3><p class="muted">' + (champ ? 'You won the league with ' + career.table[0].Pts + ' points.' : 'You ended on ' + career.table[0].Pts + ' points. Win the league next season.') + '</p><p class="muted">The next season brings tougher opponents.</p><button id="cNext" class="btn primary" type="button">Next season</button>';
       $('#cNext').addEventListener('click', () => { career = newCareer(career); saveCareer(); renderCareer(); });
     } else {
       const opp = oppOf(career.sched[career.md]), L = LEVELS[clubLevel(opp)];
       let pips = ''; for (let k = 0; k < 5; k++) pips += '<i class="' + (k <= clubLevel(opp) ? 'on' : '') + '"></i>';
-      fx.innerHTML = '<p class="eyebrow">Matchday ' + (career.md + 1) + ' of ' + career.sched.length + '</p>'
-        + '<div class="vs"><div class="side"><i class="dot" style="background:#e3b341;box-shadow:inset 0 0 0 2px #0f1a38"></i><span>Project Champion</span></div><b>vs</b><div class="side">' + dotHtml(opp) + '<span>' + CLUBS[opp].name + '</span></div></div>'
-        + '<div class="diff"><span>' + L.name + '</span><span class="pips" aria-hidden="true">' + pips + '</span></div>'
-        + '<p class="muted">' + matchMin + ' minute match</p><button id="cPlay" class="btn primary" type="button">Play match</button>';
+      fx.innerHTML = '<p class="eyebrow">Next match &middot; Matchday ' + (career.md + 1) + ' of ' + career.sched.length + '</p>'
+        + '<div class="vs"><div class="side">' + shirtHtml(null) + '<span>Project Champion</span></div><b>VS</b><div class="side">' + shirtHtml(CLUBS[opp].kit) + '<span>' + CLUBS[opp].name + '</span></div></div>'
+        + '<div class="diff"><span><b>' + L.name + '</b> &middot; ' + matchMin + ' min</span><span class="pips" aria-hidden="true">' + pips + '</span></div>'
+        + '<button id="cPlay" class="btn primary" type="button">Play match</button>';
       $('#cPlay').addEventListener('click', startCareerMatch);
     }
     const order = standings(), T = career.table;
@@ -1681,7 +2059,13 @@
       rows += '<tr class="' + (i === 0 ? 'me' : '') + '"><td>' + (n + 1) + '</td><td class="nm">' + dotHtml(i) + CLUBS[i].name + '</td><td>' + r.P + '</td><td>' + r.W + '</td><td>' + r.D + '</td><td>' + r.L + '</td><td class="hide-s">' + (gd > 0 ? '+' : '') + gd + '</td><td><b>' + r.Pts + '</b></td></tr>';
     });
     $('#cTable').innerHTML = '<thead><tr><th>#</th><th class="nm">Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th class="hide-s">GD</th><th>Pts</th></tr></thead><tbody>' + rows + '</tbody>';
-    $('#cRes').innerHTML = career.log.length ? career.log.slice().reverse().map((g) => '<li><span class="badge ' + (g.ga > g.gb ? 'w' : g.ga < g.gb ? 'l' : 'd') + '">' + (g.ga > g.gb ? 'W' : g.ga < g.gb ? 'L' : 'D') + '</span><span>MD' + g.md + ' · vs ' + CLUBS[g.opp].name + '</span><b>' + g.ga + '–' + g.gb + '</b></li>').join('') : '<li class="muted">No matches played yet.</li>';
+    let fl = '';
+    career.sched.forEach((round, n) => {
+      const opp = oppOf(round), g = career.log[n];
+      if (g) fl += '<li><span class="when">MD' + (n + 1) + '</span><span><span class="badge ' + (g.ga > g.gb ? 'w' : g.ga < g.gb ? 'l' : 'd') + '">' + (g.ga > g.gb ? 'W' : g.ga < g.gb ? 'L' : 'D') + '</span>&ensp;' + CLUBS[opp].name + '</span><span class="sc">' + g.ga + '–' + g.gb + '</span></li>';
+      else fl += '<li class="' + (n === career.md ? 'next' : 'todo') + '"><span class="when">MD' + (n + 1) + '</span><span>' + CLUBS[opp].name + '</span><span class="when">' + (n === career.md ? 'NEXT' : '') + '</span></li>';
+    });
+    $('#cRes').innerHTML = fl;
   }
   function startCareerMatch() {
     if (!career || career.done) return;
@@ -1690,15 +2074,17 @@
     startMatch();
   }
   function applyKit(t, kit) {
-    teamCol[t] = kit.base;
+    teamCol[t] = kit.base; curKit[t] = kit;
     for (const p of players) {
-      if (p.team !== t || p.role === 'GK') continue;
+      if (p.team !== t) continue;
       const M = p.m.mats;
-      M.jersey.map = kitTexK(kit); M.jersey.needsUpdate = true;
-      M.sleeve.color.copy(C(kit.base)); M.trim.color.copy(C(kit.trim)); M.shorts.color.copy(C(kit.shorts)); M.sock.color.copy(C(kit.socks));
-      p.m.nm.material.map = makeNumTex(p.num, p.name, kit.num); p.m.nm.material.needsUpdate = true;
+      if (p.role !== 'GK') {
+        M.jersey.map = kitTexK(kit); M.jersey.needsUpdate = true;
+        M.sleeve.color.copy(C(kit.base)); M.trim.color.copy(C(kit.trim)); M.shorts.color.copy(C(kit.shorts)); M.sock.color.copy(C(kit.socks));
+      }
+      p.m.nm.material.map = makeNumTex(p.num, p.name, p.role === 'GK' ? KITS[t ? 'gkA' : 'gkH'].num : kit.num); p.m.nm.material.needsUpdate = true;
     }
-    const el = $(t ? '#tB' : '#tA'); if (el && t) { el.style.background = kit.base; el.style.color = kit.num; }
+    const el = $(t ? '#tB' : '#tA'); if (el) el.style.setProperty('--c', kit.base);
   }
   function togglePause() {
     if (state === 'paused') { state = prevState; updateBanner(); last = performance.now(); }
@@ -1723,7 +2109,7 @@
       let best = null, bd = 1e9;
       const list = [];
       for (const p of players) {
-        if (p.team !== t || p.role === 'GK') continue;
+        if (p.team !== t || p.role === 'GK' || p.gone) continue;
         const d = dist(p, ball);
         if (d < bd) { bd = d; best = p; }
         if (owner && owner.team !== t) list.push([dist(p, owner), p]);
@@ -1736,12 +2122,18 @@
   }
   function playerTimers(p, dt) {
     p.cd -= dt; p.stun -= dt; p.kickT -= dt; p.throwT -= dt; p.protect -= dt; p.diveT -= dt;
+    if (p.role !== 'GK') {
+      const sv = Math.hypot(p.vx, p.vz);
+      if (sv > 6.8) p.stam = Math.max(0, p.stam - (sv - 6.3) / 2 * .07 * TM[p.team].sta * dt);
+      else if (sv < 5) p.stam = Math.min(1, p.stam + (sv > 2 ? .03 : .06) * dt);
+    }
+    if (p.slideT > 0 && rnd() < .7) emit(p.x, .15, p.z, 2, 2.6, rnd() < .5 ? '#4b3a20' : '#2f6b34', .7, 2.6);
+    else if (p === ctrl && p.sprinting && rnd() < .3) emit(p.x - p.fx * .4, .1, p.z - p.fz * .4, 1, .8, '#86a56a', .5, 1);
     if (p.tackleT > 0) {
       p.tackleT -= dt; p.slideT -= dt;
       if (!p.tackleDone && owner && owner.team !== p.team && owner.protect <= 0 && dist(p, owner) < (p.slideT > -1 && p.slideT > 0 ? 1.5 : 1.2)) {
         p.tackleDone = true;
-        const ch = (p.slideT > 0 ? .7 : .55) * (owner.team ? 1 : 1);
-        if (rnd() < ch) steal(p); else p.stun = Math.max(p.stun, .4);
+        duel(p, owner, p.slideT > 0 ? .7 : .55, p.slideT > 0, true);
       }
       if (p.tackleT <= 0 && p.slideT <= 0 && !p.tackleDone) p.tackleDone = true;
       if (p.tackleT <= 0 && p.slideT > -.1 && p.vx * p.vx + p.vz * p.vz > 30) p.stun = Math.max(p.stun, .45);
@@ -1761,9 +2153,11 @@
       if (input.sw) { input.sw = false; manualSwitch(); }
     }
     if (passT > 0) { passT -= dt; if (passT <= 0) passTarget = null; }
+    if (offs) { offs.t -= dt; if (offs.t <= 0) offs = null; }
     // human set-piece safety net
     if (setPiece && owner && owner.team === 0 && owner === ctrl) { setPieceWait += dt; if (setPieceWait > 8) setPieceAction(ctrl, 'short'); }
     for (const p of players) {
+      if (p.gone) continue;
       playerTimers(p, dt);
       if (p.slideT > 0) { steer(p, p.fx * 9.5 * (p.slideT / .55 + .3), p.fz * 9.5 * (p.slideT / .55 + .3), dt); continue; }
       if (p.stun > 0 && p.diveT <= 0) { steer(p, 0, 0, dt); continue; }
@@ -1780,7 +2174,7 @@
     if (state === 'idle' || state === 'paused') return;
     if (state === 'kickoff') {
       stateT -= dt; clearActions(); moveRef(dt, true);
-      for (const p of players) { steer(p, 0, 0, dt); p.protect = Math.max(p.protect, .1); }
+      for (const p of players) { if (p.gone) continue; steer(p, 0, 0, dt); p.protect = Math.max(p.protect, .1); }
       holdBall();
       if (stateT <= 0) setState('play');
       return;
@@ -1801,6 +2195,7 @@
       stateT -= dt; clearActions();
       computeTeamInfo();
       for (const p of players) {
+        if (p.gone) continue;
         playerTimers(p, dt);
         if (p === owner) { steer(p, 0, 0, dt); continue; }
         if (p === ctrl && !TEST.auto) { steer(p, 0, 0, dt); continue; }
@@ -1813,8 +2208,18 @@
     clock += dt;
     const m = Math.floor(clock / MATCH * 90);
     if (m !== lastMin) { lastMin = m; hud(); }
-    if (half === 1 && clock >= MATCH / 2) { half = 2; sfx.longWhistle(); startKickoff(1); return; }
-    if (clock >= MATCH) { clock = MATCH; setState('ft', 1.8); sfx.longWhistle(); sfx.applause(); hud(); return; }
+    const hb = half === 1 ? MATCH / 2 : MATCH, mS = MATCH / 90;
+    if (!addSet[half] && clock >= hb) { addSet[half] = true; addMin[half] = clamp(Math.round(stopMin[half - 1] + .3), 1, 4); evt('t', '+' + addMin[half] + ' min added time'); }
+    if (!subSwept && half === 2 && clock >= MATCH * .75) { subSwept = true; autoSubs(0, .42, 2); autoSubs(1, .42, 2); }
+    if (addSet[half] && clock >= hb + addMin[half] * mS) {
+      if (half === 1) {
+        half = 2; clock = MATCH / 2; lastMin = -1; lastClk = '';
+        for (const p of players) p.stam = Math.min(1, p.stam + .45);
+        autoSubs(0, .35, 1); autoSubs(1, .35, 1);
+        sfx.longWhistle(); startKickoff(1); return;
+      }
+      setState('ft', 1.8); sfx.longWhistle(); sfx.applause(); hud(); return;
+    }
     simulate(dt);
   }
   function clearActions() { input.pass = input.through = input.lob = input.slide = input.sw = false; input.shootRel = false; }
@@ -1831,6 +2236,7 @@
     rctx.strokeRect(X(-HL), Z(-20), X(-HL + 16.5) - X(-HL), Z(20) - Z(-20));
     rctx.strokeRect(X(HL - 16.5), Z(-20), X(HL) - X(HL - 16.5), Z(20) - Z(-20));
     for (const p of players) {
+      if (p.gone) continue;
       rctx.fillStyle = teamCol[p.team];
       rctx.beginPath(); rctx.arc(X(p.x), Z(p.z), p === ctrl ? 7 : 5, 0, Math.PI * 2); rctx.fill();
       if (p === ctrl) { rctx.strokeStyle = '#fff'; rctx.lineWidth = 2; rctx.stroke(); }
@@ -1906,6 +2312,7 @@
     const list = REF ? players.concat([REF]) : players;
     for (const p of list) {
       const m = p.m;
+      if (p.gone) { m.g.visible = false; continue; }
       if (!p.w) { p.w = {}; p.mv = 0; p.accel = 0; p.angVel = 0; p.pvx = p.vx; p.pvz = p.vz; p.look = 0; }
       const sp = Math.hypot(p.vx, p.vz), amp = clamp(sp / 8.3, 0, 1), gk = p.role === 'GK';
       // heading, turn rate, acceleration
@@ -2058,6 +2465,7 @@
       ringMesh.position.set(ctrl.x, .04, ctrl.z); ringMesh.scale.setScalar(1 + Math.sin(ts / 220) * .06);
       arrowMesh.position.set(ctrl.x, 2.25 + Math.sin(ts / 200) * .1, ctrl.z);
     } else ringMesh.visible = arrowMesh.visible = false;
+    updateParticles(dt); updateNets(dt);
     updateCamera(dt);
     updateCrowd(dt);
     renderer.render(scene, cam);
@@ -2066,14 +2474,14 @@
     const pw = $('#power'), has = ctrl && owner === ctrl && charge > .02;
     pw.classList.toggle('on', !!has);
     if (has) $('#powerFill').style.width = (charge * 100) + '%';
-    if (ctrl) { $('#stamFill').style.width = (ctrl.stam * 100) + '%'; stamWrap.style.opacity = ctrl.stam < .97 ? '1' : '0'; }
+    if (ctrl) { $('#stamFill').style.width = (ctrl.stam * 100) + '%'; $('#stamFill').style.background = ctrl.stam < .25 ? '#e5372f' : ctrl.stam < .5 ? '#f2c14e' : '#6fd3a8'; stamWrap.style.opacity = ctrl.stam < .97 ? '1' : '0'; }
   }
 
   /* ================= Loop ================= */
   let last = performance.now();
   function frame(ts) {
     const dt = Math.min(.033, (ts - last) / 1000); last = ts;
-    if (current === 'game' && renderer) { update(dt); draw(dt, ts); crowdTick(dt); }
+    if (current === 'game' && renderer) { update(dt); draw(dt, ts); hud(); crowdTick(dt); }
     requestAnimationFrame(frame);
   }
 
@@ -2134,12 +2542,17 @@
   const shootUp = () => { if (input.shoot) { input.shoot = false; input.shootRel = true; } };
   tShoot.addEventListener('pointerup', shootUp); tShoot.addEventListener('pointercancel', shootUp);
 
+  const crestImg = $('#crestImg');
+  const crestOk = () => { if (crestImg.naturalWidth) { crestImg.hidden = false; const sv = $('.brand svg'); if (sv) sv.hidden = true; } };
+  crestImg.addEventListener('load', crestOk); if (crestImg.complete) crestOk();
   $('#mute').addEventListener('click', (e) => { audio(); setMuted(!muted); e.currentTarget.blur(); });
   addEventListener('pointerdown', audio, { once: false, passive: true });
   document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else ac.resume(); });
   setMuted(muted);
-  $('#play').addEventListener('click', () => { audio(); renderMenu(); show('menu'); });
-  $('#back').addEventListener('click', () => show('title'));
+  $('#play').addEventListener('click', () => { audio(); renderTeams(); show('teams'); });
+  $('#back').addEventListener('click', () => { renderTeams(); show('teams'); });
+  $('#tBack').addEventListener('click', () => show('title'));
+  $('#tNext').addEventListener('click', () => { try { localStorage.setItem('pc6-team', JSON.stringify(sel)); } catch (e) {} renderMenu(); show('menu'); });
   $('#kick').addEventListener('click', () => { matchCtx = null; startMatch(); });
   $('#again').addEventListener('click', () => { if (matchCtx && matchCtx.career) { renderCareer(); show('career'); } else startMatch(); });
   $('#playCareer').addEventListener('click', () => { audio(); matchCtx = null; renderCareer(); show('career'); });
@@ -2173,7 +2586,7 @@
     }
   }
   window.__pc = {
-    startMatch, TEST, STATS, startCareerMatch, renderCareer, get career() { return career; }, get matchCtx() { return matchCtx; },
+    callFoul, callOffside, markOffside, offsideLine, get x106() { return { foulsN, yellowN, redN, offsN, injN, subsLeft, addMin, half, offs: !!offs, setPiece }; }, setState, startMatch, TEST, STATS, startCareerMatch, renderCareer, get career() { return career; }, get matchCtx() { return matchCtx; },
     get state() { return state; }, get score() { return score.slice(); }, get shots() { return shots.slice(); }, get clock() { return clock; },
     step(n, dt) { for (let i = 0; i < n; i++) { update(dt || 1 / 60); } },
     get restarts() { return setPiece; },
