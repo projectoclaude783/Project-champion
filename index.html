@@ -251,6 +251,13 @@
   .lab button.pri { background: var(--accent); color: #11161d; border-color: var(--accent); }
   .lab .row { display: flex; gap: .35rem; flex-wrap: wrap; margin: .3rem 0; }
   .lab .row select { flex: 1; min-width: 0; }
+  .recbtn { position: absolute; top: 12px; right: 98px; z-index: 5; height: 34px; padding: 0 .6rem; display: flex; align-items: center; gap: .4rem; border-radius: 2px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(11, 14, 19, .6); color: var(--mute); font-family: var(--display); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .72rem; cursor: pointer; opacity: .75; }
+  .recbtn:hover { opacity: 1; border-color: var(--accent); color: var(--ink); }
+  .recbtn i { width: 9px; height: 9px; border-radius: 50%; background: #e5372f; }
+  .recbtn.on { opacity: 1; color: #fff; border-color: #e5372f; }
+  .recbtn.on i { animation: recblink 1s steps(2) infinite; }
+  @keyframes recblink { 50% { opacity: .25; } }
+  @media (max-width: 640px) { .recbtn { right: 94px; padding: 0 .45rem; } .recbtn span { display: none; } }
 </style>
 </head>
 <body>
@@ -378,12 +385,13 @@
       <div class="hud feed" id="feed"></div>
       <div class="hud stam"><i id="stamFill"></i></div>
       <div class="hud power" id="power"><i id="powerFill"></i></div>
+      <button id="recBtn" class="recbtn" type="button" aria-label="Grabar clip" title="Grabar clip"><i></i><span>Grabar Clip</span></button>
       <button id="pauseBtn" class="pausebtn" type="button" aria-label="Pause (P)" title="Pause (P)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
       <div id="banner" class="banner" hidden><b id="bT"></b><span id="bS"></span></div>
       <div id="pauseMenu" class="pausemenu" hidden>
         <div class="pm-card">
           <h3>Paused</h3>
-          <div class="pm-btns"><button id="resume" class="btn primary" type="button">Resume</button><button id="labBtn" class="btn ghost" type="button">Player Lab</button><button id="quit" class="btn ghost" type="button">Quit match</button></div>
+          <div class="pm-btns"><button id="resume" class="btn primary" type="button">Resume</button><button id="labBtn" class="btn ghost" type="button">Player Lab</button><button id="recPM" class="btn ghost" type="button">Grabar Clip</button><button id="dlClip" class="btn ghost" type="button" hidden>Descargar último clip</button><button id="quit" class="btn ghost" type="button">Quit match</button></div>
           <dl class="keys">
           <div><dt>Move</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dd></div>
           <div><dt>Sprint</dt><dd>Hold <kbd>Shift</kbd></dd></div>
@@ -506,7 +514,7 @@
   function show(n) {
     for (const k in views) views[k].hidden = k !== n;
     current = n;
-    if (n !== 'game') state = 'idle';
+    if (n !== 'game') { state = 'idle'; try { recStop(); } catch (e) {} }
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     const b = n === 'title' ? $('#play') : n === 'teams' ? $('#tNext') : n === 'menu' ? $('#kick') : n === 'result' ? $('#again') : null;
     if (b) b.focus({ preventScroll: true });
@@ -2717,6 +2725,52 @@
     if (current === 'game' && renderer) { update(dt); draw(dt, ts); hud(); crowdTick(dt); }
     requestAnimationFrame(frame);
   }
+
+
+  /* ================= Clip recorder (canvas.captureStream + MediaRecorder) ================= */
+  const REC = { mr: null, chunks: [], blob: null, url: null, t0: 0, timer: 0 };
+  function recSupported() { return !!(renderer && renderer.domElement && renderer.domElement.captureStream && window.MediaRecorder); }
+  function recMime() {
+    const c = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    return c.find((m) => { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } }) || '';
+  }
+  function saveClip() {
+    if (!REC.blob) return;
+    if (REC.url) URL.revokeObjectURL(REC.url);
+    REC.url = URL.createObjectURL(REC.blob);
+    const a = document.createElement('a'); a.href = REC.url; a.download = 'project-champion-clip-' + new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19) + '.webm';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function recUI() {
+    const on = !!REC.mr;
+    for (const id of ['#recBtn', '#recPM']) { const b = $(id); b.classList.toggle('on', on); }
+    $('#recBtn').lastChild.textContent = on ? 'Detener' : 'Grabar Clip';
+    $('#recPM').textContent = on ? 'Detener grabación' : 'Grabar Clip';
+    $('#dlClip').hidden = !REC.blob;
+  }
+  function recStart() {
+    if (REC.mr) return;
+    if (!recSupported()) { evt('t', 'Tu navegador no permite grabar clips'); return; }
+    try {
+      const stream = renderer.domElement.captureStream(30), mime = recMime();
+      const mr = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 5000000 } : { videoBitsPerSecond: 5000000 });
+      REC.chunks = [];
+      mr.ondataavailable = (e) => { if (e.data && e.data.size) REC.chunks.push(e.data); };
+      mr.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        REC.mr = null;
+        if (REC.chunks.length) { REC.blob = new Blob(REC.chunks, { type: 'video/webm' }); saveClip(); }
+        REC.chunks = []; recUI();
+      };
+      mr.start(1000); REC.mr = mr; REC.t0 = performance.now(); recUI(); evt('t', 'Grabando clip…');
+    } catch (e) { REC.mr = null; recUI(); evt('t', 'No se pudo iniciar la grabación'); }
+  }
+  function recStop() { if (REC.mr && REC.mr.state !== 'inactive') REC.mr.stop(); }
+  const recToggle = () => (REC.mr ? recStop() : recStart());
+  $('#recBtn').addEventListener('click', (e) => { e.stopPropagation(); recToggle(); e.currentTarget.blur(); });
+  $('#recPM').addEventListener('click', recToggle);
+  $('#dlClip').addEventListener('click', saveClip);
+  recUI();
 
   /* ================= Input wiring ================= */
   addEventListener('keydown', (e) => {
