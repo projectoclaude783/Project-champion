@@ -258,6 +258,17 @@
   .recbtn.on i { animation: recblink 1s steps(2) infinite; }
   @keyframes recblink { 50% { opacity: .25; } }
   @media (max-width: 640px) { .recbtn { right: 94px; padding: 0 .45rem; } .recbtn span { display: none; } }
+  /* ---- 1.0.8: characters, voices ---- */
+  .chars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .4rem; margin-top: .5rem; }
+  .chc { width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .3rem .2rem .35rem; background: var(--s2); border: 1px solid var(--line-2); color: var(--ink); cursor: pointer; font-family: var(--display); font-weight: 700; font-size: .66rem; letter-spacing: .03em; text-transform: uppercase; overflow: hidden; }
+  .chc canvas { width: 100%; height: auto; aspect-ratio: 1; display: block; }
+  .chc small { color: var(--mute); font-size: .6rem; letter-spacing: .1em; }
+  .chc:hover { border-color: var(--accent); }
+  .chc[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); background: linear-gradient(180deg, rgba(242, 193, 78, .14), var(--s2)); }
+  .lblrow { margin: .8rem 0 0; font-family: var(--display); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; color: var(--mute); }
+  .pm-voice { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .7rem 0; font-size: .82rem; color: var(--mute); }
+  .pm-voice input { accent-color: #f2c14e; }
+  @media (max-width: 640px) { .chars { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -289,7 +300,7 @@
         <div class="brand">
           <svg viewBox="0 0 120 132" role="img" aria-label="Project Champion crest"><use href="#emblem"/></svg>
           <img id="crestImg" src="assets/crest.png" alt="" hidden>
-          <span>Football &middot; beta 1.0.7</span>
+          <span>Football &middot; beta 1.0.8</span>
         </div>
         <h1>Project <em>Champion</em></h1>
         <div class="rule"></div>
@@ -337,6 +348,8 @@
       </div>
       <div id="tgrid" class="tgrid" role="radiogroup" aria-label="Your national team"></div>
       <div id="tdet" class="tdet"></div>
+      <p class="lblrow">Your player</p>
+      <div id="chars" class="chars" role="radiogroup" aria-label="Your player"></div>
       <div id="opprow" class="opprow" role="radiogroup" aria-label="Opponent"></div>
       <div class="panel-foot">
         <button id="tBack" class="btn ghost" type="button">Back</button>
@@ -379,7 +392,7 @@
     <div class="stage" id="stage">
       <div id="gl"></div>
       <div class="hud bug" aria-live="polite"><span class="tm a" id="tA">PCH</span><b id="sA">0</b><b id="sB">0</b><span class="tm b" id="tB">CPU</span><div class="time"><span class="clk" id="clk">00:00</span><span class="per" id="per">1st</span></div></div>
-      <div class="hud wm"><span>Project Champion</span><b>beta 1.0.7</b></div>
+      <div class="hud wm"><span>Project Champion</span><b>beta 1.0.8</b></div>
       <div class="tag" id="tag" hidden></div>
       <canvas id="radar" class="hud" width="300" height="200"></canvas>
       <div class="hud feed" id="feed"></div>
@@ -392,6 +405,7 @@
         <div class="pm-card">
           <h3>Paused</h3>
           <div class="pm-btns"><button id="resume" class="btn primary" type="button">Resume</button><button id="labBtn" class="btn ghost" type="button">Player Lab</button><button id="recPM" class="btn ghost" type="button">Grabar Clip</button><button id="dlClip" class="btn ghost" type="button" hidden>Descargar último clip</button><button id="quit" class="btn ghost" type="button">Quit match</button></div>
+          <div class="pm-voice"><button id="voxBtn" class="btn ghost" type="button">Voces: Sí</button><button id="voxTest" class="btn ghost" type="button">Probar</button><label>Volumen <input id="voxVol" type="range" min="0" max="1" step=".05" value="1"></label></div>
           <dl class="keys">
           <div><dt>Move</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dd></div>
           <div><dt>Sprint</dt><dd>Hold <kbd>Shift</kbd></dd></div>
@@ -423,7 +437,7 @@
 
 <button id="mute" class="mutebtn" type="button" aria-label="Sound on/off (M)" aria-pressed="false" title="Sound on/off (M)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 
-<div class="wm wm-fixed" id="wmFixed"><span>Project Champion</span><b>beta 1.0.7</b></div>
+<div class="wm wm-fixed" id="wmFixed"><span>Project Champion</span><b>beta 1.0.8</b></div>
 
 <script src="lib/three.min.js"></script><script>if(!window.THREE){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');}</script>
 <script>
@@ -514,7 +528,7 @@
   function show(n) {
     for (const k in views) views[k].hidden = k !== n;
     current = n;
-    if (n !== 'game') { state = 'idle'; try { recStop(); } catch (e) {} }
+    if (n !== 'game') { state = 'idle'; try { recStop(); } catch (e) {} try { voxStop(); } catch (e) {} }
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     const b = n === 'title' ? $('#play') : n === 'teams' ? $('#tNext') : n === 'menu' ? $('#kick') : n === 'result' ? $('#again') : null;
     if (b) b.focus({ preventScroll: true });
@@ -1204,20 +1218,20 @@
       const bt = new THREE.Group(); bt.position.y = -.44; kn.add(bt);
       const upper = ell(.05, .042, .115, bootMat, 10, 7); upper.position.set(0, -.022, .06); bt.add(upper);
       const toe = ell(.047, .034, .062, bootMat, 10, 6); toe.position.set(0, -.032, .16); bt.add(toe);
-      const sole = new THREE.Mesh(new THREE.BoxGeometry(.1, .018, .27), soleMat); sole.position.set(0, -.065, .08); bt.add(sole);
-      const acc = new THREE.Mesh(new THREE.BoxGeometry(.104, .014, .07), accMat); acc.position.set(0, -.03, .06); bt.add(acc);
+      const sole = ell(.054, .012, .142, soleMat, 12, 6); sole.position.set(0, -.063, .082); bt.add(sole);
+      const acc = ell(.053, .01, .042, accMat, 8, 5); acc.position.set(0, -.026, .07); bt.add(acc);
       return { th, kn };
     };
     const LL = mkLeg(-.095), LR = mkLeg(.095);
     const torso = new THREE.Group(); torso.position.y = .06; pelvis.add(torso);
     torso.scale.set(.94 + (k % 3) * .04, 1, .96 + ((k >> 1) % 3) * .03);
-    const abd = ell(.2, .17, .125, jerseyMat, 14, 8); abd.position.y = .1; torso.add(abd);
-    const chest = ell(.258, .235, .152, jerseyMat, 16, 10); chest.position.y = .36; torso.add(chest);
+    const abd = ell(.2, .17, .125, jerseyMat, 16, 10); abd.position.y = .1; torso.add(abd);
+    const chest = ell(.258, .235, .152, jerseyMat, 20, 13); chest.position.y = .36; torso.add(chest);
     const traps = ell(.2, .07, .11, jerseyMat, 12, 6); traps.position.y = .55; torso.add(traps);
     const neck = lathe([[.05, .56], [.042, .62], [.04, .68]], skinMat, 10); torso.add(neck);
     const collar = new THREE.Mesh(new THREE.TorusGeometry(.066, .014, 6, 16), trimMat); collar.rotation.x = Math.PI / 2; collar.position.y = .597; collar.scale.set(1, 1.05, 1); torso.add(collar);
     const headG = new THREE.Group(); headG.position.y = .72; torso.add(headG);
-    const head = ell(.093, .118, .104, skinMat, 14, 10); head.position.y = .07; headG.add(head);
+    const head = ell(.093, .118, .104, skinMat, 20, 14); head.position.y = .07; headG.add(head);
     const jaw = ell(.062, .05, .07, skinMat, 10, 6); jaw.position.set(0, -.002, .028); headG.add(jaw);
     const hairG = new THREE.Group(); headG.add(hairG);
     { const [hst, hhx] = pickLook(ref ? 'crop' : null, ref ? HAIR_COLORS.black : null); setHair(hairG, hst, hhx, skin, k * 7.3); }
@@ -1236,15 +1250,17 @@
       const el = new THREE.Group(); el.position.y = -.27; sh.add(el);
       const fa = lathe([[.026, -.26], [.032, -.18], [.037, -.07], [.033, .01]], skinMat, 10); el.add(fa);
       const hand = ell(gk ? .054 : .036, gk ? .064 : .05, gk ? .044 : .028, gk ? gloveMat : skinMat, 8, 6); hand.position.y = -.29; el.add(hand);
+      { const thumb = ell(.011, .024, .011, gk ? gloveMat : skinMat, 6, 5); thumb.position.set(left ? .03 : -.03, -.283, .02); thumb.rotation.z = left ? -.35 : .35; el.add(thumb); }
       if (left && !gk && k % 3 === 0) { const band = new THREE.Mesh(new THREE.CylinderGeometry(.067, .067, .035, 12), M('#ffd24a', .6)); band.position.y = -.12; sh.add(band); }
       return { sh, el };
     };
     const AL = mkArm(-.277, true), AR = mkArm(.277, false);
-    const nm = new THREE.Mesh(new THREE.PlaneGeometry(.3, .225), new THREE.MeshBasicMaterial({ map: makeNumTex(num, name, kit.num), transparent: true }));
-    nm.position.set(0, .34, -.158); nm.rotation.y = Math.PI; torso.add(nm);
+    // back number: a curved patch that hugs the chest ellipsoid (no flat card)
+    const nm = new THREE.Mesh(new THREE.CylinderGeometry(.262, .262, .225, 18, 1, true, Math.PI - .58, 1.16), new THREE.MeshBasicMaterial({ map: makeNumTex(num, name, kit.num), transparent: true, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+    nm.scale.z = .6; nm.position.set(0, .34, -.004); torso.add(nm);
     g.traverse((o) => { if (o.isMesh && o !== nm) o.castShadow = true; });
-    g.scale.setScalar(ref ? 1 : (gk ? 1.03 : .94 + (k % 6) * .018));
-    return { g, nm, mats: { jersey: jerseyMat, sleeve: sleeveMat, trim: trimMat, shorts: shortsMat, sock: sockMat }, body, pelvis, torso, headG, thL: LL.th, knL: LL.kn, thR: LR.th, knR: LR.kn, shL: AL.sh, elL: AL.el, shR: AR.sh, elR: AR.el, skin: skinMat, hairG, skinHex: skin, tsx: torso.scale.x, tsz: torso.scale.z };
+    const bs = ref ? 1 : (gk ? 1.03 : .94 + (k % 6) * .018); g.scale.setScalar(bs);
+    return { g, nm, mats: { jersey: jerseyMat, sleeve: sleeveMat, trim: trimMat, shorts: shortsMat, sock: sockMat }, body, pelvis, torso, headG, thL: LL.th, knL: LL.kn, thR: LR.th, knR: LR.kn, shL: AL.sh, elL: AL.el, shR: AR.sh, elR: AR.el, skin: skinMat, hairG, skinHex: skin, tsx: torso.scale.x, tsz: torso.scale.z, baseScale: bs, boots: bootMat };
   }
 
   function buildScene() {
@@ -1440,7 +1456,7 @@
     for (const q of players) { if (q.team === p.team || q.gone) continue; const d = dist(p, q); if (d < bd) { bd = d; b = q; } }
     return [b, bd];
   }
-  function spdMul(p) { return p.role === 'GK' ? 1 : TM[p.team].pace * (.78 + .22 * clamp(p.stam, 0, 1)) * (p.inj ? .55 : 1); }
+  function spdMul(p) { return p.role === 'GK' ? 1 : (p.pm || 1) * TM[p.team].pace * (.78 + .22 * clamp(p.stam, 0, 1)) * (p.inj ? .55 : 1); }
   function steer(p, sx, sz, dt) {
     if (p.gone) return;
     if (p.team < 2) { const mm = spdMul(p); sx *= mm; sz *= mm; }
@@ -1496,7 +1512,7 @@
     } else { tx = p.x + p.fx * 25; tz = p.z + p.fz * 25; }
     const lift = ch > .72 ? (ch - .72) * 16 + rnd() : rnd() * .9;
     kick(p, tx, tz, 21 + ch * 14, false, lift);
-    shots[p.team]++;
+    shots[p.team]++; noteShot(p);
   }
   function pickMate(p, mode, aim) {
     const T = teams[p.team], offLine = offsideLine(p.team);
@@ -1554,7 +1570,7 @@
     const ux = Math.sign(T.goalX - p.x) || 1, gdist = Math.abs(T.goalX - p.x);
     if (type === 'pen' || (type === 'free' && kind === 'long' && gdist < 38)) {
       const pw = ch == null ? .55 + rnd() * .3 : Math.max(ch, .35), sgn = aim ? (Math.sign(aim[1]) || 1) : (rnd() < .5 ? -1 : 1);
-      shots[p.team]++;
+      shots[p.team]++; noteShot(p);
       if (type === 'pen') {
         const err = (rnd() - .5) * (p.team ? 2 * TM[1].att : 1.4) * (1.4 - pw);
         kick(p, T.goalX, sgn * (2.3 + rnd() * 1.2) + err, 20 + pw * 13, false, rnd() * 1.1);
@@ -1628,7 +1644,7 @@
   function callOffside(p) {
     if (state !== 'play') return;
     offsN[p.team]++; offs = null; stopMin[half - 1] += .15; sfx.whistle();
-    evt('o', 'Offside · ' + p.name);
+    evt('o', 'Offside · ' + p.name); noteOffside(p);
     startRestart('free', 1 - p.team, clamp(p.x, -HL + 1, HL - 1), clamp(p.z, -HW + 1, HW - 1));
   }
   function kitNum(t, p) { return p.role === 'GK' ? KITS[t ? 'gkA' : 'gkH'].num : (curKit[t] ? curKit[t].num : '#fff'); }
@@ -1638,7 +1654,7 @@
     const used = 3 - subsLeft[t], nn = rosters[t][11 + used] || 'Sub', old = p.name;
     subsLeft[t]--; p.name = nn; p.num = 12 + used; p.stam = 1; p.inj = false; p.yc = 0;
     p.m.nm.material.map = makeNumTex(p.num, p.name, kitNum(t, p)); p.m.nm.material.needsUpdate = true;
-    stopMin[half - 1] += .3; evt('s', teams[t].code + ' · ' + old + ' ⇄ ' + nn);
+    stopMin[half - 1] += .3; evt('s', teams[t].code + ' · ' + old + ' ⇄ ' + nn); noteSub(t, old, nn);
     return true;
   }
   function sweepSubs() { for (const p of players) if (p.inj && !p.gone) doSub(p); }
@@ -1660,7 +1676,8 @@
     else if (card === 2) { redN[f.team]++; evt('r', f.name + ' · Red card'); stopMin[half - 1] += .4; sendOff(f); }
     else if (card === 3) { yellowN[f.team]++; redN[f.team]++; evt('r', f.name + ' · Second yellow'); stopMin[half - 1] += .4; sendOff(f); }
     else evt('f', 'Foul · ' + f.name);
-    if (sev > .6 && rnd() < .32 && v.role !== 'GK') { v.inj = true; injN[v.team]++; stopMin[half - 1] += .7; evt('i', v.name + ' injured'); }
+    noteFoul(f, v, card);
+    if (sev > .6 && rnd() < .32 && v.role !== 'GK') { v.inj = true; injN[v.team]++; stopMin[half - 1] += .7; evt('i', v.name + ' injured'); noteInjury(v); }
     v.stun = Math.max(v.stun, 1.2); v.cd = 1; offs = null;
     const T = teams[f.team];
     const inBox = Math.abs(v.z) < 20.2 && Math.abs(v.x - T.ownX) < 16.5;
@@ -1727,7 +1744,7 @@
     const T = teams[p.team], side = rnd() < .5 ? -1 : 1;
     const tz = side * (1.9 + rnd() * 1.3) + (rnd() - .5) * (p.team ? D.err : 3) * TM[p.team].att;
     kick(p, T.goalX, tz, 22 + rnd() * 9, false, rnd() * 1.3);
-    shots[p.team]++;
+    shots[p.team]++; noteShot(p);
   }
   function passAI(p) {
     const T = teams[p.team];
@@ -1924,8 +1941,8 @@
         let chance = (p.team ? D.gk : .6) + TM[p.team].gk;
         chance -= Math.max(0, (sp - 24) / 14) * .35;
         if (p.diveT > 0) chance += .08;
-        if (rnd() < chance) { owner = p; p.hold = 0; ball.vx = ball.vz = ball.vy = 0; lastTouch = p; lastTouchTeam = p.team; passTarget = null; sfx.save(); }
-        else { ball.vx = -ball.vx * .35 + (rnd() - .5) * 4; ball.vz += (rnd() - .5) * 8; ball.vy = 1 + rnd() * 3; p.cd = .6; lastTouch = p; lastTouchTeam = p.team; sfx.save(); }
+        if (rnd() < chance) { owner = p; p.hold = 0; ball.vx = ball.vz = ball.vy = 0; lastTouch = p; lastTouchTeam = p.team; passTarget = null; sfx.save(); noteSave(p, true); }
+        else { ball.vx = -ball.vx * .35 + (rnd() - .5) * 4; ball.vz += (rnd() - .5) * 8; ball.vy = 1 + rnd() * 3; p.cd = .6; lastTouch = p; lastTouchTeam = p.team; sfx.save(); noteSave(p, false); }
       } else { owner = p; p.hold = 0; ball.vx = ball.vz = ball.vy = 0; lastTouch = p; lastTouchTeam = p.team; passTarget = null; }
       return;
     }
@@ -2011,7 +2028,7 @@
   function goal(team) {
     score[team]++; lastGoalTeam = team; scorer = lastTouchTeam === team ? lastTouch : null;
     owner = null; passTarget = null; setPiece = null; offs = null; stopMin[half - 1] += .6;
-    evt('g', teams[team].code + ' · ' + (scorer ? scorer.name : 'Goal'));
+    evt('g', teams[team].code + ' · ' + (scorer ? scorer.name : 'Goal')); noteGoal(team, scorer);
     netHit(Math.sign(teams[team].goalX), ball.z, ball.y, Math.hypot(ball.vx, ball.vz));
     emit(teams[team].goalX * .93, 4, 0, 90, 7, teamCol[team], 2.4, 6); emit(teams[team].goalX * .93, 4, 0, 50, 7, '#ffffff', 2.2, 6); emit(teams[team].goalX * .93, 4, 0, 40, 7, '#f2c14e', 2.2, 6);
     sfx.goal(); hud();
@@ -2029,6 +2046,7 @@
       if (lastTouchTeam === attackers) { sfx.oh(); type = 'goalkick'; team = 1 - attackers; x = side * (HL - 5.5); z = (ball.z > 0 ? 1 : -1) * 9; }
       else { type = 'corner'; team = attackers; x = side * (HL - .4); z = (ball.z > 0 ? 1 : -1) * (HW - .4); }
     }
+    noteOut(type, team);
     startRestart(type, team, x, z);
   }
   function startRestart(type, team, x, z) {
@@ -2063,6 +2081,7 @@
         setPiece.wall = cand.map((q, k) => ({ p: q, x: cxw - uz * (k - (cand.length - 1) / 2) * .95, z: czw + ux * (k - (cand.length - 1) / 2) * .95 }));
       }
     }
+    if (type === 'pen' || type === 'free') noteRestart(type, team, taker);
     sweepSubs();
     setState('restart', type === 'pen' ? 2.4 : type === 'free' ? 1.7 : 1.2);
   }
@@ -2136,8 +2155,10 @@
     }
     $('#tA').textContent = teams[0].code; $('#tB').textContent = teams[1].code;
     $('#pauseMenu').hidden = true;
+    applyCaptain();
+    voxStop();
     show('game');
-    hud(); startKickoff(0); sfx.whistle();
+    hud(); startKickoff(0); sfx.whistle(); noteStart();
     camFocus.x = 0; camFocus.z = 0;
   }
   function showResult() {
@@ -2158,6 +2179,221 @@
     show('result');
   }
 
+
+  /* ================= 1.0.8: characters, commentary voices, soft contact shadows ================= */
+  const SH = { dx: -.5, dz: -.6, len: .8 };
+  const CHARS = [
+    { n: 'Maestro', tag: 'Creativo', skin: '#e8b894', hair: ['fade', 'black'], h: 1, w: 1, boots: '#f2f4f8' },
+    { n: 'Rayo', tag: 'Veloz', skin: '#a8704a', hair: ['mohawk', 'platinum'], h: .97, w: .92, boots: '#2fe0c0', pm: 1.05 },
+    { n: 'Muralla', tag: 'Fuerte', skin: '#6b4528', hair: ['crop', 'black'], h: 1.06, w: 1.12, boots: '#15181f' },
+    { n: 'Crack', tag: 'Técnico', skin: '#d9a273', hair: ['long', 'darkbrown'], h: 1, w: .98, boots: '#ff7a1a' },
+    { n: 'Fénix', tag: 'Garra', skin: '#f1c9a5', hair: ['fade', 'ginger'], h: .98, w: .96, boots: '#e5484d' },
+    { n: 'Gaucho', tag: 'Pase largo', skin: '#c68e63', hair: ['long', 'chestnut'], h: 1.02, w: 1, boots: '#ffd24a' },
+    { n: 'Samba', tag: 'Regate', skin: '#3f2a1c', hair: ['afro', 'black'], h: 1.03, w: 1.02, boots: '#2fe0c0', pm: 1.02 },
+    { n: 'Titán', tag: 'Potencia', skin: '#f1c9a5', hair: ['crop', 'blond'], h: 1.08, w: 1.1, boots: '#15181f' }
+  ];
+  let charSel = 0;
+  try { const v = +localStorage.getItem('pc8-char'); if (v >= 0 && v < CHARS.length) charSel = v; } catch (e) {}
+  function portrait(ch) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 72;
+    const c = cv.getContext('2d'), g = c.createLinearGradient(0, 0, 0, 72); g.addColorStop(0, '#1a2233'); g.addColorStop(1, '#0b0e13'); c.fillStyle = g; c.fillRect(0, 0, 72, 72);
+    c.fillStyle = TEAMS[sel.me].kit.base; c.beginPath(); c.ellipse(36, 78, 30, 22, 0, 0, 6.3); c.fill();
+    c.fillStyle = ch.skin; c.fillRect(31, 44, 10, 12);
+    const hx = HAIR_COLORS[ch.hair[1]], st = ch.hair[0];
+    c.fillStyle = hx;
+    if (st === 'afro') { c.beginPath(); c.arc(36, 27, 24, 0, 6.3); c.fill(); }
+    if (st === 'long') { c.beginPath(); c.ellipse(36, 40, 22, 28, 0, 0, 6.3); c.fill(); }
+    c.fillStyle = ch.skin; c.beginPath(); c.ellipse(36, 34, 14, 18, 0, 0, 6.3); c.fill();
+    c.fillStyle = hx;
+    if (st === 'fade' || st === 'crop' || st === 'long') { c.beginPath(); c.ellipse(36, st === 'fade' ? 25 : 23, 15, st === 'fade' ? 9 : 12, 0, Math.PI, 6.3); c.fill(); }
+    if (st === 'afro') { c.beginPath(); c.ellipse(36, 22, 17, 9, 0, Math.PI, 6.3); c.fill(); }
+    if (st === 'mohawk') { c.beginPath(); c.ellipse(36, 24, 14, 6, 0, Math.PI, 6.3); c.fill(); c.fillRect(33, 5, 6, 20); }
+    c.fillStyle = '#15110e'; c.fillRect(29, 34, 3, 2); c.fillRect(40, 34, 3, 2); c.fillRect(32, 44, 8, 1.5);
+    return cv;
+  }
+  function renderChars() {
+    const box = $('#chars'); box.innerHTML = '';
+    CHARS.forEach((ch, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chc'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(i === charSel));
+      b.appendChild(portrait(ch));
+      const n = document.createElement('span'); n.textContent = ch.n; b.appendChild(n);
+      const t = document.createElement('small'); t.textContent = ch.tag; b.appendChild(t);
+      b.addEventListener('click', () => { charSel = i; try { localStorage.setItem('pc8-char', String(i)); } catch (e) {} renderChars(); });
+      box.appendChild(b);
+    });
+  }
+  function applyCharacter(p, ch) {
+    const m = p.m; if (!m || !m.skin) return;
+    m.skin.color.copy(C(ch.skin)); m.skinHex = ch.skin;
+    setHair(m.hairG, ch.hair[0], HAIR_COLORS[ch.hair[1]], ch.skin, 11.3); p.hairStyle = ch.hair[0];
+    if (m.boots) m.boots.color.copy(C(ch.boots));
+    const b = m.baseScale || 1; m.g.scale.set(b * ch.w, b * ch.h, b * ch.w);
+    p.name = ch.n; p.pm = ch.pm || 1;
+    m.nm.material.map = makeNumTex(p.num, p.name, kitNum(p.team, p)); m.nm.material.needsUpdate = true;
+  }
+  function applyCaptain() { const p = players.find((q) => q.team === 0 && q.idx === 9 && !q.gone); if (p) applyCharacter(p, CHARS[charSel]); }
+
+  // soft contact shadows under every player (also the only shadow on low-end devices where shadow maps are off)
+  function blobTex() {
+    if (TEX.blob) return TEX.blob;
+    return (TEX.blob = canvasTex(64, 64, (c) => { const g = c.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(0,0,0,.75)'); g.addColorStop(.55, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); }));
+  }
+  function updateBlobs() {
+    const a = COARSE ? .45 : .3, sc = 1 + SH.len * .35;
+    for (const p of players) {
+      if (!p.blob) {
+        const b = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.15), new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }));
+        b.rotation.x = -Math.PI / 2; b.renderOrder = 1; scene.add(b); p.blob = b;
+      }
+      p.blob.visible = !p.gone; if (p.gone) continue;
+      p.blob.position.set(p.x + SH.dx * .3, .03, p.z + SH.dz * .3); p.blob.scale.set(sc, sc, 1); p.blob.material.opacity = a;
+    }
+  }
+
+  // ---- commentary: play-by-play (relator) + analyst (comentarista), real speech via the Web Speech API ----
+  const VOX = { has: ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window), on: true, vol: 1, rel: null, com: null, relCfg: { pitch: 1.05, rate: 1.2 }, comCfg: { pitch: .86, rate: .98 }, q: [], busy: false, cur: null, cd: {}, idle: 0, shot: null };
+  try { const sv = JSON.parse(localStorage.getItem('pc8-vox')); if (sv) { VOX.on = sv.on !== false; VOX.vol = sv.vol == null ? 1 : sv.vol; } } catch (e) {}
+  function voxPick() {
+    if (!VOX.has) return;
+    let vs = []; try { vs = speechSynthesis.getVoices(); } catch (e) {}
+    if (!vs.length) return;
+    const es = vs.filter((v) => /^es/i.test(v.lang)), pool = es.length ? es : vs;
+    const male = /jorge|diego|pablo|juan|carlos|raul|raúl|enrique|miguel|alvaro|álvaro|david|male|hombre/i, fem = /monica|mónica|paulina|helena|laura|lucia|lucía|sabina|marisol|elena|female|mujer/i;
+    const sc = (v, langRe) => (langRe.test(v.lang) ? 3 : 0) + (male.test(v.name) ? 2 : 0) - (fem.test(v.name) ? 2 : 0);
+    const rel = pool.slice().sort((a, b) => sc(b, /es[-_](UY|AR|MX|US|419)/i) - sc(a, /es[-_](UY|AR|MX|US|419)/i))[0];
+    const rest = pool.filter((v) => v !== rel);
+    const com = (rest.length ? rest.slice().sort((a, b) => sc(b, /es[-_]ES/i) - sc(a, /es[-_]ES/i))[0] : rel);
+    VOX.rel = rel; VOX.com = com;
+    VOX.relCfg = com === rel ? { pitch: 1.12, rate: 1.22 } : { pitch: 1.02, rate: 1.2 };
+    VOX.comCfg = com === rel ? { pitch: .8, rate: .95 } : { pitch: .92, rate: .97 };
+  }
+  if (VOX.has) { voxPick(); try { speechSynthesis.onvoiceschanged = voxPick; } catch (e) {} }
+  const pk = (a) => { let i = (rnd() * a.length) | 0; if (a.length > 1 && i === a._l) i = (i + 1) % a.length; a._l = i; return a[i]; };
+  function voxStop() { VOX.q.length = 0; VOX.busy = false; VOX.cur = null; try { if (VOX.has) speechSynthesis.cancel(); } catch (e) {} }
+  function voxPump() {
+    if (VOX.busy || !VOX.q.length || !VOX.on || state === 'paused') return;
+    const nowT = performance.now();
+    while (VOX.q.length && nowT - VOX.q[0].t > (VOX.q[0].pri >= 2 ? 7000 : 2500)) VOX.q.shift();
+    if (!VOX.q.length) return;
+    const it = VOX.q.shift(), c = it.who === 'rel' ? VOX.relCfg : VOX.comCfg, v = it.who === 'rel' ? VOX.rel : VOX.com;
+    const u = new SpeechSynthesisUtterance(it.text);
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
+    u.pitch = clamp(c.pitch * (it.ex ? 1.1 : 1), .1, 2); u.rate = clamp(c.rate * (it.ex ? 1.12 : 1), .5, 2); u.volume = clamp(VOX.vol, 0, 1);
+    VOX.cur = u; VOX.busy = true;
+    const done = () => { if (VOX.cur !== u) return; VOX.busy = false; VOX.cur = null; setTimeout(voxPump, 140); };
+    u.onend = done; u.onerror = done;
+    try { speechSynthesis.speak(u); } catch (e) { done(); }
+    setTimeout(() => { try { if (VOX.cur === u && !speechSynthesis.speaking) done(); } catch (e) {} }, 9000);
+  }
+  function say(who, text, pri, key, cd, ex) {
+    if (!VOX.has || !VOX.on || muted || VOX.vol <= 0) return;
+    const now = performance.now();
+    if (key) { if (VOX.cd[key] && now - VOX.cd[key] < (cd || 6000)) return; VOX.cd[key] = now; }
+    if (pri >= 2) VOX.idle = 0;
+    if (pri >= 3) { VOX.q.length = 0; if (VOX.busy) { try { speechSynthesis.cancel(); } catch (e) {} VOX.busy = false; VOX.cur = null; } }
+    else if (pri <= 1 && (VOX.busy || VOX.q.length)) return;
+    VOX.q.push({ who, text, pri, ex: !!ex, t: now });
+    while (VOX.q.length > 3) { const i = VOX.q.findIndex((x) => x.pri < 2); VOX.q.splice(i < 0 ? 0 : i, 1); }
+    pri >= 3 ? setTimeout(voxPump, 70) : voxPump();
+  }
+  const tn = (t) => teams[t].name;
+  function noteStart() { say('rel', 'Muy buenas noches. Comienza el partido entre ' + tn(0) + ' y ' + tn(1) + '.', 2); say('com', 'Dos equipos que salen con ' + curForm[0] + ' y ' + curForm[1] + '. Atentos a la intensidad desde el primer minuto.', 2); }
+  function noteGoal(team, scorer) {
+    const n = scorer ? scorer.name : 'el equipo', T = tn(team), d = score[team] - score[1 - team], tot = score[0] + score[1];
+    say('rel', pk(['¡Gooool, gol, gol, goool! ¡' + n + '! ¡Gol de ' + T + '!', '¡Goooool de ' + T + '! ¡' + n + ' la mandó a guardar!', '¡Qué golazo de ' + n + '! ¡Gol, gol, goool!']), 3, null, 0, true);
+    const ctx = tot === 1 ? 'Se abre el marcador.' : d === 0 ? 'Se empata el partido.' : d === 1 ? 'Pasa adelante ' + T + '.' : pk(['Gran definición.', 'Muy bien trabajada la jugada.', 'No tuvo ninguna chance el arquero.']);
+    say('com', ctx + ' ' + tn(0) + ' ' + score[0] + ', ' + tn(1) + ' ' + score[1] + '.', 2);
+  }
+  function noteShot(p) { VOX.shot = { p, t: performance.now() }; say('rel', pk(['¡Dispara ' + p.name + '!', 'Remate de ' + p.name + '.', p.name + ' se anima de afuera.']), 1, 'shot', 5000); }
+  function noteSave(gk, caught) {
+    say('rel', pk(['¡Atajó ' + gk.name + '!', '¡Qué atajada de ' + gk.name + '!', '¡Se la sacó ' + gk.name + '!']), 2, 'save', 3500, true);
+    say('com', pk(['Gran reflejo del arquero.', 'Muy bien parado, achicó bien el ángulo.', 'Tenía destino de gol, pero apareció el arquero.']), 1, 'savec', 9000);
+  }
+  function noteOut(type, team) {
+    const recent = VOX.shot && performance.now() - VOX.shot.t < 2500;
+    if (recent && type === 'goalkick') say('rel', pk(['¡Y se va afuera por muy poco!', 'Pasó cerca del palo.', '¡Qué cerca! Se fue desviado.']), 2, 'wide', 4000);
+    else if (type === 'corner') say('rel', 'Córner para ' + tn(team) + '.', 1, 'cor', 8000);
+    else if (type === 'throw' && rnd() < .2) say('rel', 'Lateral para ' + tn(team) + '.', 1, 'thr', 12000);
+  }
+  function noteRestart(type, team, taker) {
+    if (type === 'pen') { say('rel', '¡Penal! El árbitro marca el punto penal. Se perfila ' + taker.name + '.', 3, null, 0, true); say('com', 'Tensión máxima. Todo se define desde los doce pasos.', 2); }
+    else if (type === 'free' && Math.abs(teams[team].goalX - taker.x) < 30) say('rel', 'Tiro libre peligroso para ' + tn(team) + '. ' + taker.name + ' se prepara.', 2, 'free', 7000);
+  }
+  function noteFoul(f, v, card) {
+    if (card === 1) { say('rel', 'Tarjeta amarilla para ' + f.name + '.', 2); say('com', pk(['Era para amarilla, sin dudas.', 'Fue una entrada fuerte, el árbitro lo había advertido.']), 1, 'ycom', 8000); }
+    else if (card === 2) { say('rel', '¡Tarjeta roja directa para ' + f.name + '!', 3, null, 0, true); say('com', tn(f.team) + ' se queda con uno menos, se le complica mucho.', 2); }
+    else if (card === 3) { say('rel', '¡Segunda amarilla y expulsado ' + f.name + '!', 3, null, 0, true); say('com', 'Doble amarilla. Ahora ' + tn(f.team) + ' tendrá que defenderse con diez.', 2); }
+    else say('rel', pk(['Falta de ' + f.name + ' sobre ' + v.name + '.', 'El árbitro sanciona la falta de ' + f.name + '.']), 2, 'foul', 5000);
+  }
+  function noteInjury(v) { say('rel', v.name + ' queda tendido en el césped, parece dolorido.', 2, 'inj', 8000); say('com', 'Esperemos que no sea nada grave.', 1, 'injc', 12000); }
+  function noteOffside(p) { say('rel', 'Fuera de juego de ' + p.name + '. El línea levantó la bandera.', 2, 'off', 5000); say('com', pk(['Estaba adelantado por muy poco.', 'Bien la línea defensiva, subió justo.']), 1, 'offc', 9000); }
+  function noteSub(t, old, nn) { say('rel', 'Cambio en ' + tn(t) + '. Sale ' + old + ' y entra ' + nn + '.', 2, 'sub' + t, 4000); }
+  function noteAdded(n) { say('rel', 'El cuarto árbitro indica ' + n + (n === 1 ? ' minuto' : ' minutos') + ' de adición.', 2, 'add', 5000); }
+  function noteHT() {
+    VOX.q.length = 0;
+    say('rel', 'Se termina el primer tiempo. ' + tn(0) + ' ' + score[0] + ', ' + tn(1) + ' ' + score[1] + '.', 3);
+    say('com', score[0] === score[1] ? 'Primer tiempo muy parejo, se define todo en el segundo.' : (score[0] > score[1] ? tn(0) : tn(1)) + ' se va al descanso con ventaja merecida.', 2);
+    setTimeout(() => say('rel', 'Arranca el segundo tiempo.', 2), 6500);
+  }
+  function noteFT() {
+    const a = score[0], b = score[1];
+    say('rel', '¡Final del partido! ' + tn(0) + ' ' + a + ', ' + tn(1) + ' ' + b + '.', 3, null, 0, true);
+    say('com', a === b ? 'Reparto de puntos en un partido muy disputado.' : 'Victoria merecida de ' + (a > b ? tn(0) : tn(1)) + '. Fue más contundente cuando tuvo que serlo.', 2);
+  }
+  // live play-by-play: watches the ball and the players every frame and narrates what is happening right now
+  const VP = { last: null, since: 0, chain: 0, zone: 0 };
+  function zoneOf(p) {
+    const T = teams[p.team];
+    if (Math.abs(T.goalX - p.x) < 16.5 && Math.abs(p.z) < 20.2) return 3;
+    return p.x * T.dir > HL * .33 ? 2 : p.x * T.dir > -HL * .2 ? 1 : 0;
+  }
+  function voxTick(dt) {
+    if (state !== 'play') { VP.last = null; VP.chain = 0; VP.zone = 0; return; }
+    if (!VOX.on || !VOX.has) return;
+    VOX.idle += dt; VP.since += dt;
+    const o = owner;
+    if (o && o !== VP.last) {
+      const prev = VP.last;
+      if (prev && o.team === prev.team) {
+        VP.chain++;
+        if (VP.chain % 4 === 0) say('com', tn(o.team) + ' toca con paciencia, ' + VP.chain + ' pases seguidos.', 1, 'chain', 9000);
+        else say('rel', pk([prev.name + ' para ' + o.name + '.', o.name + ' recibe.', 'Toque de ' + prev.name + ', la tiene ' + o.name + '.', 'Se la juega a ' + o.name + '.']), 1, 'pass', 2200);
+      } else if (prev) {
+        VP.chain = 0;
+        say('rel', pk(['¡Corte de ' + o.name + '!', 'Recupera ' + o.name + '.', 'Pierde ' + prev.name + ', la agarra ' + o.name + '.', '¡Se la quita ' + o.name + '!']), 2, 'turn', 2500);
+        if (rnd() < .35) say('com', pk(['Mucha intensidad en esa pelea.', 'Así se recupera, con presión.', 'Se equivocó en la salida y lo pagó.']), 1, 'turnc', 9000);
+      } else say('rel', o.name + ' tiene la pelota.', 1, 'first', 4000);
+      VP.last = o; VP.since = 0; VP.zone = zoneOf(o);
+    }
+    if (o) {
+      const z = zoneOf(o);
+      if (z > VP.zone) {
+        VP.zone = z;
+        if (z === 3) say('rel', '¡Dentro del área ' + o.name + '!', 2, 'box', 4000, true);
+        else if (z === 2) say('rel', tn(o.team) + ' ataca por ' + (Math.abs(o.z) > 18 ? 'la banda' : 'el centro') + ', ' + o.name + '.', 1, 'att', 6000);
+      } else if (z < VP.zone) VP.zone = z;
+      if (VP.since > 2.4 && Math.hypot(o.vx, o.vz) > 4.5) { VP.since = -3; say('rel', pk([o.name + ' conduce, va encarando.', o.name + ' se la lleva por la derecha.', 'Arranca ' + o.name + ' con pelota dominada.']), 1, 'drib', 6000); }
+    } else if (VP.last && Math.hypot(ball.vx, ball.vz) > 17) say('rel', pk(['Pelota larga.', 'Balón en profundidad.', 'Pase largo buscando espacios.']), 1, 'long', 4500);
+    if (VOX.idle < 9 || VOX.busy || VOX.q.length) return;
+    VOX.idle = 0;
+    const tired = players.filter((p) => p.role !== 'GK' && !p.gone && p.stam < .3).sort((a, b) => a.stam - b.stam)[0];
+    const tot = poss[0] + poss[1] || 1, pa = Math.round(poss[0] / tot * 100), c = [];
+    if (tired) c.push(['com', 'Se nota el cansancio de ' + tired.name + ', le cuesta llegar a las pelotas.']);
+    c.push(['com', pa > 56 ? tn(0) + ' maneja la pelota, ' + pa + ' por ciento de posesión.' : pa < 44 ? tn(1) + ' tiene más la pelota, ' + (100 - pa) + ' por ciento.' : 'El partido está muy parejo, mucha lucha en el mediocampo.']);
+    c.push(['com', pk(['Hay que ver cómo se acomodan en defensa.', 'Atención a los espacios que dejan por las bandas.', 'Se está jugando con mucho ritmo.'])]);
+    const x = pk(c); say(x[0], x[1], 1);
+  }
+  function voxUI() {
+    $('#voxBtn').textContent = 'Voces: ' + (VOX.on ? 'Sí' : 'No'); $('#voxVol').value = VOX.vol;
+    $('#voxBtn').disabled = $('#voxTest').disabled = $('#voxVol').disabled = !VOX.has;
+    if (!VOX.has) $('#voxBtn').textContent = 'Voces no disponibles';
+  }
+  function voxSave() { try { localStorage.setItem('pc8-vox', JSON.stringify({ on: VOX.on, vol: VOX.vol })); } catch (e) {} }
+  $('#voxBtn').addEventListener('click', () => { VOX.on = !VOX.on; if (!VOX.on) voxStop(); voxSave(); voxUI(); });
+  $('#voxVol').addEventListener('input', (e) => { VOX.vol = +e.target.value; voxSave(); });
+  $('#voxTest').addEventListener('click', () => { voxStop(); const was = VOX.on; VOX.on = true; say('rel', '¡Buenas noches, amigos! Soy el relator del partido.', 3); say('com', 'Y yo soy el comentarista. Será un gran encuentro.', 2); VOX.on = was; });
+  voxUI();
+
   /* ================= National team select ================= */
   function renderTeams() {
     const g = $('#tgrid');
@@ -2165,6 +2401,7 @@
     g.querySelectorAll('.tcard').forEach((b) => b.addEventListener('click', () => { sel.me = +b.dataset.i; if (sel.opp === sel.me) sel.opp = (sel.me + 1) % TEAMS.length; renderTeams(); }));
     const t = TEAMS[sel.me], bar = (k) => '<div class="st"><span>' + k + '</span><i style="--v:' + t.st[k] + '"></i><b>' + t.st[k] + '</b></div>';
     $('#tdet').innerHTML = '<div class="big">' + shirtHtml(t.kit).replace('class="shirt"', 'class="shirt big"') + '</div><div><h3>' + t.name + '</h3><p>Overall ' + t.ovr + ' &middot; ' + t.form + ' &middot; ' + t.names[9] + ', ' + t.names[10] + '</p><div class="stg">' + ['ATT', 'DEF', 'PAC', 'STA', 'PAS', 'GK'].map(bar).join('') + '</div></div>';
+    renderChars();
     const o = $('#opprow');
     o.innerHTML = '<span>Rival</span>' + TEAMS.map((x, i) => i === sel.me ? '' : '<button type="button" role="radio" aria-checked="' + (i === sel.opp) + '" data-i="' + i + '">' + x.code + '</button>').join('');
     o.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { sel.opp = +b.dataset.i; renderTeams(); }));
@@ -2312,7 +2549,7 @@
   }
   function togglePause() {
     if (state === 'paused') { state = prevState; updateBanner(); last = performance.now(); }
-    else if (['play', 'kickoff', 'restart'].includes(state)) { prevState = state; state = 'paused'; updateBanner(); }
+    else if (['play', 'kickoff', 'restart'].includes(state)) { prevState = state; state = 'paused'; updateBanner(); voxStop(); }
   }
 
   /* ================= Update ================= */
@@ -2433,17 +2670,19 @@
     const m = Math.floor(clock / MATCH * 90);
     if (m !== lastMin) { lastMin = m; hud(); }
     const hb = half === 1 ? MATCH / 2 : MATCH, mS = MATCH / 90;
-    if (!addSet[half] && clock >= hb) { addSet[half] = true; addMin[half] = clamp(Math.round(stopMin[half - 1] + .3), 1, 4); evt('t', '+' + addMin[half] + ' min added time'); }
+    if (!addSet[half] && clock >= hb) { addSet[half] = true; addMin[half] = clamp(Math.round(stopMin[half - 1] + .3), 1, 4); evt('t', '+' + addMin[half] + ' min added time'); noteAdded(addMin[half]); }
     if (!subSwept && half === 2 && clock >= MATCH * .75) { subSwept = true; autoSubs(0, .42, 2); autoSubs(1, .42, 2); }
     if (addSet[half] && clock >= hb + addMin[half] * mS) {
       if (half === 1) {
+        noteHT();
         half = 2; clock = MATCH / 2; lastMin = -1; lastClk = '';
         for (const p of players) p.stam = Math.min(1, p.stam + .45);
         autoSubs(0, .35, 1); autoSubs(1, .35, 1);
         sfx.longWhistle(); startKickoff(1); return;
       }
-      setState('ft', 1.8); sfx.longWhistle(); sfx.applause(); hud(); return;
+      setState('ft', 1.8); sfx.longWhistle(); sfx.applause(); hud(); noteFT(); return;
     }
+    voxTick(dt);
     simulate(dt);
   }
   function clearActions() { input.pass = input.through = input.lob = input.slide = input.sw = false; input.shootRel = false; }
@@ -2655,7 +2894,12 @@
     cam.position.set(camFocus.x, Math.sin(el) * distC, camFocus.z + Math.cos(el) * distC);
     cam.lookAt(camFocus.x, 0, camFocus.z);
     cam.updateProjectionMatrix();
-    sun.position.set(camFocus.x + 24, 60, camFocus.z + 30);
+    {
+      const tt = clamp(clock / Math.max(1, MATCH), 0, 1), az = -.7 + tt * 1.5, el = 1.05 - tt * .5, cx = Math.cos(el);
+      sun.position.set(camFocus.x + Math.sin(az) * cx * 72, Math.sin(el) * 72, camFocus.z + Math.cos(az) * cx * 72);
+      sun.color.setRGB(1, 1 - tt * .1, 1 - tt * .28); sun.intensity = .85 + tt * .1;
+      SH.dx = -Math.sin(az) * cx; SH.dz = -Math.cos(az) * cx; SH.len = 1 / Math.tan(el);
+    }
     sun.target.position.set(camFocus.x, 0, camFocus.z);
     sun.target.updateMatrixWorld();
   }
@@ -2694,6 +2938,7 @@
       ballMesh.rotateOnWorldAxis(new THREE.Vector3(ax / l, 0, az / l), sp * dt / BR);
     }
     if (ballShadow) ballShadow.position.set(ball.x, .02, ball.z);
+    updateBlobs();
     if (sp > 13 && !owner) trail.push([ball.x, ball.y, ball.z]); else if (trail.length) trail.shift();
     while (trail.length > 15) trail.shift();
     if (trailGeo) {
@@ -2710,6 +2955,7 @@
     updateCamera(dt);
     updateCrowd(dt);
     renderer.render(scene, cam);
+    if (REC.mr) recFrame(ts);
     updateTag();
     drawRadar();
     const pw = $('#power'), has = ctrl && owner === ctrl && charge > .02;
@@ -2728,10 +2974,17 @@
 
 
   /* ================= Clip recorder (canvas.captureStream + MediaRecorder) ================= */
-  const REC = { mr: null, chunks: [], blob: null, url: null, t0: 0, timer: 0 };
-  function recSupported() { return !!(renderer && renderer.domElement && renderer.domElement.captureStream && window.MediaRecorder); }
+  const REC = { mr: null, chunks: [], bytes: 0, blob: null, url: null, t0: 0, cv: null, cx: null, track: null, last: 0, tick: 0, tier: null, prev: 0, acc: 0, ema: 16, lvl: 0, lvlT: 0 };
+  // Tier chosen from the device: tiny machines (<=2 GB, <=2 cores, touch) record 480p with a small bitrate, a hard time cap and a memory cap.
+  function recTier() {
+    const mem = navigator.deviceMemory || 4, cores = navigator.hardwareConcurrency || 4;
+    return (mem <= 2 || cores <= 2 || COARSE)
+      ? { name: 'lite', w: 854, h: 480, fps: 30, bps: 1200000, maxS: 45, maxB: 28e6, slice: 2000 }
+      : { name: 'std', w: 1280, h: 720, fps: 30, bps: 2800000, maxS: 120, maxB: 90e6, slice: 1500 };
+  }
+  function recSupported() { return !!(renderer && renderer.domElement && window.MediaRecorder && (HTMLCanvasElement.prototype.captureStream)); }
   function recMime() {
-    const c = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    const c = ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm'];   // VP8 first: far cheaper to encode than VP9 on weak CPUs
     return c.find((m) => { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } }) || '';
   }
   function saveClip() {
@@ -2740,30 +2993,67 @@
     REC.url = URL.createObjectURL(REC.blob);
     const a = document.createElement('a'); a.href = REC.url; a.download = 'project-champion-clip-' + new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19) + '.webm';
     document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => { if (REC.url) { URL.revokeObjectURL(REC.url); REC.url = null; } }, 60000);
   }
   function recUI() {
-    const on = !!REC.mr;
-    for (const id of ['#recBtn', '#recPM']) { const b = $(id); b.classList.toggle('on', on); }
-    $('#recBtn').lastChild.textContent = on ? 'Detener' : 'Grabar Clip';
+    const on = !!REC.mr, left = on ? Math.max(0, REC.tier.maxS - Math.floor((performance.now() - REC.t0) / 1000)) : 0;
+    for (const id of ['#recBtn', '#recPM']) $(id).classList.toggle('on', on);
+    $('#recBtn').lastChild.textContent = on ? 'Detener · ' + left + 's' : 'Grabar Clip';
     $('#recPM').textContent = on ? 'Detener grabación' : 'Grabar Clip';
     $('#dlClip').hidden = !REC.blob;
+  }
+  // called right after renderer.render(): copy the frame to the small canvas (GPU blit) at most 30 times a second, then push it to the encoder
+  function recFrame(ts) {
+    const T = REC.tier, dt = REC.prev ? ts - REC.prev : 16; REC.prev = ts;
+    // game-side smoothness first: track the game's own frame time and lower the render resolution while recording if it drops
+    REC.ema += (Math.min(dt, 120) - REC.ema) * .08;
+    if (ts - REC.lvlT > 2000 && REC.lvl < 2 && REC.ema > 37) { recLevel(REC.lvl + 1); REC.lvlT = ts; }
+    // pace capture with an accumulator: even spacing, never a burst after a hitch
+    REC.acc = Math.min(REC.acc + dt, 100);
+    const step = 1000 / T.fps;
+    if (REC.acc < step - 1) return;
+    REC.acc -= step; if (REC.acc > step) REC.acc = 0;
+    if (dt > 55) return;                       // the game just hitched: skip this capture rather than add work to a slow frame
+    REC.cx.drawImage(renderer.domElement, 0, 0, T.w, T.h);
+    if (REC.track && REC.track.requestFrame) REC.track.requestFrame();
+  }
+  const PR0 = () => Math.min(window.devicePixelRatio || 1, COARSE ? 1.5 : 2);
+  function recLevel(n) {
+    REC.lvl = n;
+    const pr = n === 0 ? (REC.tier.name === 'lite' ? 1 : Math.min(PR0(), 1.25)) : n === 1 ? .8 : .6;
+    renderer.setPixelRatio(pr); resize();
+    if (n > 0) evt('t', 'Grabación: resolución de render ajustada para mantener la fluidez');
   }
   function recStart() {
     if (REC.mr) return;
     if (!recSupported()) { evt('t', 'Tu navegador no permite grabar clips'); return; }
     try {
-      const stream = renderer.domElement.captureStream(30), mime = recMime();
-      const mr = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 5000000 } : { videoBitsPerSecond: 5000000 });
-      REC.chunks = [];
-      mr.ondataavailable = (e) => { if (e.data && e.data.size) REC.chunks.push(e.data); };
+      const T = recTier(), src = renderer.domElement, ar = src.width / Math.max(1, src.height);
+      T.h = Math.round(T.w / ar / 2) * 2;      // keep the pitch's aspect ratio
+      REC.tier = T; REC.blob = null; REC.chunks = []; REC.bytes = 0; REC.prev = 0; REC.acc = 0; REC.ema = 16; REC.lvlT = performance.now() + 1500; recLevel(0);
+      REC.cv = document.createElement('canvas'); REC.cv.width = T.w; REC.cv.height = T.h;
+      REC.cx = REC.cv.getContext('2d', { alpha: false, desynchronized: true });
+      const manual = typeof CanvasCaptureMediaStreamTrack !== 'undefined' && 'requestFrame' in CanvasCaptureMediaStreamTrack.prototype;
+      const stream = REC.cv.captureStream(manual ? 0 : T.fps);   // 0 = frames are pushed only when drawn: no idle encoding
+      REC.track = manual ? stream.getVideoTracks()[0] : null;
+      const mime = recMime();
+      const mr = new MediaRecorder(stream, Object.assign({ videoBitsPerSecond: T.bps }, mime ? { mimeType: mime } : {}));
+      mr.ondataavailable = (e) => {
+        if (!e.data || !e.data.size) return;
+        REC.chunks.push(e.data); REC.bytes += e.data.size;
+        if (REC.bytes >= T.maxB) recStop();
+      };
       mr.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop());
-        REC.mr = null;
+        clearInterval(REC.tick); stream.getTracks().forEach((t) => t.stop());
+        renderer.setPixelRatio(PR0()); resize();
+        REC.mr = null; REC.track = null; REC.cv.width = REC.cv.height = 1; REC.cv = REC.cx = null;   // free the pixel buffer
         if (REC.chunks.length) { REC.blob = new Blob(REC.chunks, { type: 'video/webm' }); saveClip(); }
         REC.chunks = []; recUI();
       };
-      mr.start(1000); REC.mr = mr; REC.t0 = performance.now(); recUI(); evt('t', 'Grabando clip…');
-    } catch (e) { REC.mr = null; recUI(); evt('t', 'No se pudo iniciar la grabación'); }
+      mr.start(T.slice); REC.mr = mr; REC.t0 = performance.now(); REC.last = 0;
+      REC.tick = setInterval(() => { if (performance.now() - REC.t0 >= T.maxS * 1000) recStop(); else recUI(); }, 1000);
+      recUI(); evt('t', 'Grabando · ' + T.w + '×' + T.h + ' · máx ' + T.maxS + 's');
+    } catch (e) { REC.mr = null; REC.cv = REC.cx = null; try { renderer.setPixelRatio(PR0()); resize(); } catch (e2) {} recUI(); evt('t', 'No se pudo iniciar la grabación'); }
   }
   function recStop() { if (REC.mr && REC.mr.state !== 'inactive') REC.mr.stop(); }
   const recToggle = () => (REC.mr ? recStop() : recStart());
@@ -2875,7 +3165,7 @@
     }
   }
   window.__pc = {
-    callFoul, callOffside, markOffside, offsideLine, get x106() { return { foulsN, yellowN, redN, offsN, injN, subsLeft, addMin, half, offs: !!offs, setPiece }; }, setState, startMatch, TEST, STATS, startCareerMatch, renderCareer, get career() { return career; }, get matchCtx() { return matchCtx; },
+    VOX, say, noteGoal, callFoul, callOffside, markOffside, offsideLine, get x106() { return { foulsN, yellowN, redN, offsN, injN, subsLeft, addMin, half, offs: !!offs, setPiece }; }, setState, startMatch, TEST, STATS, startCareerMatch, renderCareer, get career() { return career; }, get matchCtx() { return matchCtx; },
     get state() { return state; }, get score() { return score.slice(); }, get shots() { return shots.slice(); }, get clock() { return clock; },
     step(n, dt) { for (let i = 0; i < n; i++) { update(dt || 1 / 60); } },
     get restarts() { return setPiece; },
