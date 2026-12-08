@@ -1,4 +1,4 @@
-# Project Champion — beta 1.0.8
+# Project Champion — beta 1.0.9F
 
 Juego de fútbol 3D en el navegador: 10 selecciones (Argentina, Brasil, Francia, España, Alemania, Inglaterra, Portugal, Italia, Países Bajos, Uruguay), modo Carrera, faltas, tarjetas, lesiones, fuera de juego, penales y tiempo añadido, reloj de partido, sonido y música generados por código.
 

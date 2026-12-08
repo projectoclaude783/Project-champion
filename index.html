@@ -269,6 +269,7 @@
   .pm-voice { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .7rem 0; font-size: .82rem; color: var(--mute); }
   .pm-voice input { accent-color: #f2c14e; }
   @media (max-width: 640px) { .chars { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 56%,rgba(0,0,0,.4) 100%)}
 </style>
 </head>
 <body>
@@ -300,7 +301,7 @@
         <div class="brand">
           <svg viewBox="0 0 120 132" role="img" aria-label="Project Champion crest"><use href="#emblem"/></svg>
           <img id="crestImg" src="assets/crest.png" alt="" hidden>
-          <span>Football &middot; beta 1.0.8</span>
+          <span>Football &middot; beta 1.0.9F</span>
         </div>
         <h1>Project <em>Champion</em></h1>
         <div class="rule"></div>
@@ -392,7 +393,8 @@
     <div class="stage" id="stage">
       <div id="gl"></div>
       <div class="hud bug" aria-live="polite"><span class="tm a" id="tA">PCH</span><b id="sA">0</b><b id="sB">0</b><span class="tm b" id="tB">CPU</span><div class="time"><span class="clk" id="clk">00:00</span><span class="per" id="per">1st</span></div></div>
-      <div class="hud wm"><span>Project Champion</span><b>beta 1.0.8</b></div>
+      <div id="vig"></div>
+      <div class="hud wm"><span>Project Champion</span><b>beta 1.0.9F</b></div>
       <div class="tag" id="tag" hidden></div>
       <canvas id="radar" class="hud" width="300" height="200"></canvas>
       <div class="hud feed" id="feed"></div>
@@ -405,6 +407,7 @@
         <div class="pm-card">
           <h3>Paused</h3>
           <div class="pm-btns"><button id="resume" class="btn primary" type="button">Resume</button><button id="labBtn" class="btn ghost" type="button">Player Lab</button><button id="recPM" class="btn ghost" type="button">Grabar Clip</button><button id="dlClip" class="btn ghost" type="button" hidden>Descargar último clip</button><button id="quit" class="btn ghost" type="button">Quit match</button></div>
+          <div class="pm-voice"><button id="gfxBtn" class="btn ghost" type="button">Gráficos: Ultra</button></div>
           <div class="pm-voice"><button id="voxBtn" class="btn ghost" type="button">Voces: Sí</button><button id="voxTest" class="btn ghost" type="button">Probar</button><label>Volumen <input id="voxVol" type="range" min="0" max="1" step=".05" value="1"></label></div>
           <dl class="keys">
           <div><dt>Move</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dd></div>
@@ -437,7 +440,7 @@
 
 <button id="mute" class="mutebtn" type="button" aria-label="Sound on/off (M)" aria-pressed="false" title="Sound on/off (M)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 
-<div class="wm wm-fixed" id="wmFixed"><span>Project Champion</span><b>beta 1.0.8</b></div>
+<div class="wm wm-fixed" id="wmFixed"><span>Project Champion</span><b>beta 1.0.9F</b></div>
 
 <script src="lib/three.min.js"></script><script>if(!window.THREE){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');}</script>
 <script>
@@ -805,6 +808,52 @@
     t.anisotropy = MAXANISO;
     if (!linear) t.encoding = THREE.sRGBEncoding;
     return t;
+  }
+  // ---- 1.0.9 graphics: ultra-realistic grass + filmic look (switchable for weak devices) ----
+  let GFX = 'ultra'; try { GFX = localStorage.getItem('pc9-gfx') || (COARSE ? 'normal' : 'ultra'); } catch (e) {}
+  let pitchU = null, envTex = null;
+  function makeDetailTex() {
+    if (TEX.det) return TEX.det;
+    const t = canvasTex(256, 256, (c, w, h) => {
+      c.fillStyle = '#808080'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 2600; i++) {
+        const x = rnd() * w, y = rnd() * h, l = 6 + rnd() * 10, a = (rnd() - .5) * .5, v = rnd() < .5 ? 255 : 0;
+        c.strokeStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + (.1 + rnd() * .18) + ')'; c.lineWidth = 1 + rnd();
+        for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) { c.beginPath(); c.moveTo(x + ox, y + oy); c.lineTo(x + ox + a * l, y + oy - l); c.stroke(); }
+      }
+    });
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.LinearEncoding; t.anisotropy = MAXANISO; t.needsUpdate = true;
+    return (TEX.det = t);
+  }
+  function makeEnv() {
+    if (envTex) return envTex;
+    try {
+      const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene();
+      const tx = canvasTex(8, 128, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#79a8e0'); g.addColorStop(.48, '#c9dcf0'); g.addColorStop(.52, '#2f5a30'); g.addColorStop(1, '#1b3a1d'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+      es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 16, 12), new THREE.MeshBasicMaterial({ map: tx, side: THREE.BackSide })));
+      envTex = pm.fromScene(es, .04).texture; pm.dispose();
+    } catch (e) { envTex = null; }
+    return envTex;
+  }
+  function applyGfx() {
+    if (!renderer || !scene) return;
+    const ul = GFX === 'ultra';
+    renderer.toneMapping = ul ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping; renderer.toneMappingExposure = 1.22;
+    scene.environment = ul && !COARSE ? makeEnv() : null;
+    if (pitchU) pitchU.uK.value = ul ? 1 : .45;
+    const v = document.getElementById('vig'); if (v) v.style.display = ul ? '' : 'none';
+    scene.traverse((o) => { if (o.material) { const m = Array.isArray(o.material) ? o.material : [o.material]; m.forEach((x) => { x.needsUpdate = true; }); } });
+    const b = document.getElementById('gfxBtn'); if (b) b.textContent = 'Gráficos: ' + (ul ? 'Ultra' : 'Normal');
+  }
+  function makePitchMat() {
+    const m = new THREE.MeshStandardMaterial({ map: makePitchTexture(), roughness: .96, envMapIntensity: .3 });
+    pitchU = { uDet: { value: makeDetailTex() }, uK: { value: 1 } };
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uDet = pitchU.uDet; sh.uniforms.uK = pitchU.uK;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uDet;\nuniform float uK;')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n float n1 = texture2D(uDet, vUv * vec2(150., 105.)).g; float n2 = texture2D(uDet, vUv * vec2(21., 15.) + .37).g; float n3 = texture2D(uDet, vUv * vec2(5.3, 3.7) + .11).g;\n diffuseColor.rgb *= 1. + uK * ((n1 - .5) * .95 + (n2 - .5) * .75 + (n3 - .5) * .5);\n diffuseColor.rgb += uK * vec3(.012, .03, .0) * smoothstep(.5, .75, n2);');
+    };
+    return m;
   }
   function makePitchTexture() {
     const PWm = 125, PHm = 88, S = 24.5;
@@ -1290,11 +1339,12 @@
 
     // pitch
     const bump = makeNoiseTex(); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(52, 36);
-    const pitch = new THREE.Mesh(new THREE.PlaneGeometry(125, 88), new THREE.MeshStandardMaterial({ map: makePitchTexture(), bumpMap: bump, bumpScale: .35, roughness: 1 }));
+    const pitch = new THREE.Mesh(new THREE.PlaneGeometry(125, 88), makePitchMat());
     pitch.rotation.x = -Math.PI / 2; pitch.receiveShadow = true; scene.add(pitch);
     const apron = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), new THREE.MeshStandardMaterial({ color: C(0x14261b), roughness: 1 }));
     apron.rotation.x = -Math.PI / 2; apron.position.y = -.05; scene.add(apron);
 
+    applyGfx();
     // goals
     const white = new THREE.MeshStandardMaterial({ color: C(0xffffff), roughness: .35, metalness: .1 });
     const netTex = makeNetTex();
@@ -1387,7 +1437,7 @@
     }
 
     // ball + trail
-    ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BR, 24, 16), new THREE.MeshStandardMaterial({ map: makeBallTex(), roughness: .45 }));
+    ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BR, 24, 16), new THREE.MeshPhysicalMaterial({ map: makeBallTex(), roughness: .4, clearcoat: .6, clearcoatRoughness: .25 }));
     ballMesh.castShadow = true; scene.add(ballMesh);
     const bt = blobTex();
     if (COARSE) {
@@ -2273,14 +2323,14 @@
   function voxPump() {
     if (VOX.busy || !VOX.q.length || !VOX.on || state === 'paused') return;
     const nowT = performance.now();
-    while (VOX.q.length && nowT - VOX.q[0].t > (VOX.q[0].pri >= 2 ? 7000 : 2500)) VOX.q.shift();
+    while (VOX.q.length && nowT - VOX.q[0].t > (VOX.q[0].pri >= 2 ? 3500 : 1300)) VOX.q.shift();
     if (!VOX.q.length) return;
     const it = VOX.q.shift(), c = it.who === 'rel' ? VOX.relCfg : VOX.comCfg, v = it.who === 'rel' ? VOX.rel : VOX.com;
     const u = new SpeechSynthesisUtterance(it.text);
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
-    u.pitch = clamp(c.pitch * (it.ex ? 1.1 : 1), .1, 2); u.rate = clamp(c.rate * (it.ex ? 1.12 : 1), .5, 2); u.volume = clamp(VOX.vol, 0, 1);
-    VOX.cur = u; VOX.busy = true;
-    const done = () => { if (VOX.cur !== u) return; VOX.busy = false; VOX.cur = null; setTimeout(voxPump, 140); };
+    u.pitch = clamp(c.pitch * (it.ex ? 1.1 : 1), .1, 2); u.rate = clamp(c.rate * (it.ex ? 1.12 : 1) * (VOX.q.length ? 1.12 : 1.04), .5, 2); u.volume = clamp(VOX.vol, 0, 1);
+    VOX.cur = u; VOX.busy = true; VOX.curPri = it.pri; VOX.curT = nowT;
+    const done = () => { if (VOX.cur !== u) return; VOX.busy = false; VOX.cur = null; setTimeout(voxPump, 40); };
     u.onend = done; u.onerror = done;
     try { speechSynthesis.speak(u); } catch (e) { done(); }
     setTimeout(() => { try { if (VOX.cur === u && !speechSynthesis.speaking) done(); } catch (e) {} }, 9000);
@@ -2291,6 +2341,7 @@
     if (key) { if (VOX.cd[key] && now - VOX.cd[key] < (cd || 6000)) return; VOX.cd[key] = now; }
     if (pri >= 2) VOX.idle = 0;
     if (pri >= 3) { VOX.q.length = 0; if (VOX.busy) { try { speechSynthesis.cancel(); } catch (e) {} VOX.busy = false; VOX.cur = null; } }
+    else if (pri === 2 && VOX.busy && (VOX.curPri || 0) < 2) { VOX.q.length = 0; VOX.busy = false; VOX.cur = null; try { speechSynthesis.cancel(); } catch (e) {} setTimeout(voxPump, 50); }
     else if (pri <= 1 && (VOX.busy || VOX.q.length)) return;
     VOX.q.push({ who, text, pri, ex: !!ex, t: now });
     while (VOX.q.length > 3) { const i = VOX.q.findIndex((x) => x.pri < 2); VOX.q.splice(i < 0 ? 0 : i, 1); }
@@ -2357,7 +2408,7 @@
       if (prev && o.team === prev.team) {
         VP.chain++;
         if (VP.chain % 4 === 0) say('com', tn(o.team) + ' toca con paciencia, ' + VP.chain + ' pases seguidos.', 1, 'chain', 9000);
-        else say('rel', pk([prev.name + ' para ' + o.name + '.', o.name + ' recibe.', 'Toque de ' + prev.name + ', la tiene ' + o.name + '.', 'Se la juega a ' + o.name + '.']), 1, 'pass', 2200);
+        else say('rel', pk([prev.name + ' para ' + o.name + '.', o.name + ' recibe.', 'Toque de ' + prev.name + ', la tiene ' + o.name + '.', 'Se la juega a ' + o.name + '.']), 1, 'pass', 1400);
       } else if (prev) {
         VP.chain = 0;
         say('rel', pk(['¡Corte de ' + o.name + '!', 'Recupera ' + o.name + '.', 'Pierde ' + prev.name + ', la agarra ' + o.name + '.', '¡Se la quita ' + o.name + '!']), 2, 'turn', 2500);
@@ -2372,7 +2423,7 @@
         if (z === 3) say('rel', '¡Dentro del área ' + o.name + '!', 2, 'box', 4000, true);
         else if (z === 2) say('rel', tn(o.team) + ' ataca por ' + (Math.abs(o.z) > 18 ? 'la banda' : 'el centro') + ', ' + o.name + '.', 1, 'att', 6000);
       } else if (z < VP.zone) VP.zone = z;
-      if (VP.since > 2.4 && Math.hypot(o.vx, o.vz) > 4.5) { VP.since = -3; say('rel', pk([o.name + ' conduce, va encarando.', o.name + ' se la lleva por la derecha.', 'Arranca ' + o.name + ' con pelota dominada.']), 1, 'drib', 6000); }
+      if (VP.since > 2.4 && Math.hypot(o.vx, o.vz) > 4.5) { VP.since = -3; say('rel', pk([o.name + ' conduce, va encarando.', o.name + ' se la lleva por la derecha.', 'Arranca ' + o.name + ' con pelota dominada.']), 1, 'drib', 4500); }
     } else if (VP.last && Math.hypot(ball.vx, ball.vz) > 17) say('rel', pk(['Pelota larga.', 'Balón en profundidad.', 'Pase largo buscando espacios.']), 1, 'long', 4500);
     if (VOX.idle < 9 || VOX.busy || VOX.q.length) return;
     VOX.idle = 0;
@@ -2383,6 +2434,7 @@
     c.push(['com', pk(['Hay que ver cómo se acomodan en defensa.', 'Atención a los espacios que dejan por las bandas.', 'Se está jugando con mucho ritmo.'])]);
     const x = pk(c); say(x[0], x[1], 1);
   }
+  $('#gfxBtn').addEventListener('click', () => { GFX = GFX === 'ultra' ? 'normal' : 'ultra'; try { localStorage.setItem('pc9-gfx', GFX); } catch (e) {} applyGfx(); });
   function voxUI() {
     $('#voxBtn').textContent = 'Voces: ' + (VOX.on ? 'Sí' : 'No'); $('#voxVol').value = VOX.vol;
     $('#voxBtn').disabled = $('#voxTest').disabled = $('#voxVol').disabled = !VOX.has;
